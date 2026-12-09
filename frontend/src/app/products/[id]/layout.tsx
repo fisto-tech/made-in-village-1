@@ -20,12 +20,12 @@ export async function generateMetadata(
   return {
     title: product.name,
     description: product.description,
-    keywords: [product.name, product.category, 'village made organics', 'organic products', 'buy ' + product.name],
+    keywords: [product.name, product.category, 'made in village organics', 'organic products', 'buy ' + product.name],
     alternates: {
       canonical: `/products/${product.id}`,
     },
     openGraph: {
-      title: `${product.name} | Village Made Organics`,
+      title: `${product.name} | Made in Village Organics`,
       description: product.description,
     },
   };

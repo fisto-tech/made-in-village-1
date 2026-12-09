@@ -162,15 +162,12 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
         highlighted ? 'scale-[1.02] border-[#C56C4F]' : ''
       }`}
     >
-      {/* Product Video Area — lazy-load: only play when visible */}
-      <div className={`w-full relative overflow-hidden bg-black ${heroMode ? 'aspect-video' : 'aspect-square'}`} ref={videoWrapRef}>
-        <video 
-          ref={videoRef}
-          muted 
-          loop 
-          playsInline 
-          preload="none"
-          className="object-cover w-full h-full"
+      {/* Product Image Area */}
+      <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'aspect-square'}`} ref={videoWrapRef}>
+        <img
+          src="/images/products/raagi-malt-pouch.jpg"
+          alt={product.name}
+          className="object-contain w-full h-full p-3 transition-transform duration-300 hover:scale-105"
         />
         
         {/* Best Seller Badge */}

@@ -4,15 +4,12 @@ import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { X } from 'lucide-react';
-import HeroSection from '@/components/Hero/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import WhyChooseSection from '@/components/WhyChooseSection';
+import Navbar from '@/components/Navbar';
+import HeroCarousel from '@/components/Hero/HeroCarousel';
 import ProductsSection from '@/components/ProductsSection';
+import ProductMenuSection from '@/components/ProductMenuSection';
 import GallerySection from '@/components/GallerySection';
-import CertificationSection from '@/components/CertificationSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
-import MaltBannerSection from '@/components/MaltBannerSection';
-import OurProcessSection from '@/components/OurProcessSection';
 import Footer from '@/components/Footer';
 import { useApp } from '@/lib/context/AppContext';
 import { PRODUCTS } from '@/data/products-list';
@@ -111,26 +108,20 @@ export default function Home() {
 
   return (
     <main className="relative w-full min-h-screen text-warm-cream">
-      <HeroSection />
+      <Navbar />
 
-      {/*<AboutSection />*/}
-      
-      {/*<WhyChooseSection />*/}
-      
-      {/*<ProductsSection />*/}
+      <HeroCarousel />
 
-      {/*<OurProcessSection />*/}
-      
-      {/*<GallerySection />*/}
-      
-      {/*<CertificationSection />*/}
-      
-      {/*<TestimonialsSection />*/}
+      <ProductsSection />
 
-      {/*<MaltBannerSection />*/}
+      <ProductMenuSection />
+
+      <GallerySection />
+
+      <TestimonialsSection />
 
       {/* Slide-up bottom-right reviews reminder popup */}
-      {/*
+     
       {promptProduct && (
         <div className="fixed bottom-6 right-6 z-[9999] bg-[#FAF9F5] border-2 border-[#eeddb9] rounded-2xl p-6 shadow-2xl max-w-sm w-full animate-slide-up text-stone-900 font-jakarta border-l-4 border-l-[#384401]">
           <button
@@ -176,7 +167,7 @@ export default function Home() {
             </button>
           </div>
         </div>
-      )}*/}
+      )}
 
       <Footer />
     </main>

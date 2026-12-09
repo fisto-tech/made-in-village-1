@@ -391,8 +391,8 @@ export default function ProductDetailPage({
   const handleShare = async () => {
     if (!product) return;
     const shareData = {
-      title: `Village Made Organics - ${product.name}`,
-      text: `Check out ${product.name} on Village Made Organics!`,
+      title: `Made in Village Organics - ${product.name}`,
+      text: `Check out ${product.name} on Made in Village Organics!`,
       url: window.location.href
     };
     try {

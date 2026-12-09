@@ -1026,7 +1026,7 @@ export default function AdminPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-poetsen text-3xl font-medium tracking-relaxed text-stone-900">
-                <span className="lg:hidden">Village Made Organics Admin panel</span>
+                <span className="lg:hidden">Made in Village Organics Admin panel</span>
                 <span className="hidden lg:inline">Admin Control Panel</span>
               </h1>
             </div>
@@ -1079,7 +1079,7 @@ export default function AdminPage() {
             <div className="hidden lg:flex flex-col gap-1.5 px-2 mb-4">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5.5 h-5.5 text-[#384401]" />
-                <span className="font-poetsen text-lg text-[#3E2C1C]">Village Made</span>
+                <span className="font-poetsen text-lg text-[#3E2C1C]">Made in Village</span>
               </div>
               <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider">Admin Workspace</span>
             </div>

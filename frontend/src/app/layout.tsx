@@ -44,23 +44,23 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
   title: {
-    default: "Village Made Organics | Premium Organic Village Goods",
-    template: "%s | Village Made Organics",
+    default: "Made in Village Organics | Premium Organic Village Goods",
+    template: "%s | Made in Village Organics",
   },
   description: "An immersive cinematic e-commerce experience showcasing authentic village products, millets, natural health mixes, and organic snacks.",
-  keywords: ["organic", "village made organics", "millets", "health mix", "natural products", "ecommerce"],
-  authors: [{ name: "Village Made Organics Team" }],
+  keywords: ["organic", "made in village organics", "millets", "health mix", "natural products", "ecommerce"],
+  authors: [{ name: "Made in Village Organics Team" }],
   openGraph: {
-    title: "Village Made Organics | Premium Organic Village Goods",
+    title: "Made in Village Organics | Premium Organic Village Goods",
     description: "An immersive cinematic e-commerce experience showcasing authentic village products.",
     url: "/",
-    siteName: "Village Made Organics",
+    siteName: "Made in Village Organics",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Village Made Organics | Premium Organic Village Goods",
+    title: "Made in Village Organics | Premium Organic Village Goods",
     description: "An immersive cinematic e-commerce experience showcasing authentic village products.",
   },
   alternates: {

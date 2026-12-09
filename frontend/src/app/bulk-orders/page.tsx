@@ -187,7 +187,7 @@ export default function BulkOrdersPage() {
       <section className="pt-20 pb-6 md:pt-25 md:pb-8 px-4 text-center">
         <div className="max-w-4xl mx-auto space-y-2.5">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#C56C4F]">
-            Village Made Organics
+            Made in Village Organics
           </span>
 
           <h1 
@@ -444,7 +444,7 @@ export default function BulkOrdersPage() {
 
                 {/* Direct WhatsApp Action Button */}
                 <a
-                  href={`https://wa.me/919876543210?text=${encodeURIComponent('Hi Village Made Organics, I would like to inquire about bulk ordering / corporate gifting.')}`}
+                  href={`https://wa.me/919876543210?text=${encodeURIComponent('Hi Made in Village Organics, I would like to inquire about bulk ordering / corporate gifting.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-3 shadow-md transition-all cursor-pointer"

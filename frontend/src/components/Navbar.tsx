@@ -106,10 +106,10 @@ export default function Navbar({
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: isHero ? '#' : '/' },
-    { label: 'Products', href: isHero ? '#' : '/' },
-    { label: 'Bulk Orders', href: isHero ? '#' : '/' },
-    { label: 'Contact', href: isHero ? '#' : '/' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Products', href: '/products' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   const displayCount = mounted ? cartCount : 0;
@@ -137,14 +137,14 @@ export default function Navbar({
               if (onReturnClick) onReturnClick();
             }}
           >
-            VILLAGE MADE ORGANICS
+            MADE IN VILLAGE
           </a>
         ) : (
           <Link
             href="/"
             className="font-display text-xl md:text-2xl tracking-[0.22em] font-semibold cursor-pointer select-none text-[#4f5a30] hover:text-[#3e2c1c] transition-colors duration-300"
           >
-            VILLAGE MADE ORGANICS
+            MADE IN VILLAGE
           </Link>
         )}
       </div>
@@ -157,7 +157,7 @@ export default function Navbar({
               : 'text-[#5d5449] hover:text-[#4f5a30]'
             }`;
 
-          if (item.isExternal || !isHero) {
+          if (!isHero) {
             return (
               <Link key={item.label} href={item.href} className={linkClassName}>
                 {item.label}

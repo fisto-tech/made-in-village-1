@@ -419,7 +419,7 @@ export default function CartPage() {
         key: razorpayOrderData.keyId,
         amount: razorpayOrderData.amount,
         currency: 'INR',
-        name: 'Village Made Organics',
+        name: 'Made in Village Organics',
         description: 'Purchase Transaction Settlement',
         order_id: razorpayOrderData.orderId,
         prefill: {

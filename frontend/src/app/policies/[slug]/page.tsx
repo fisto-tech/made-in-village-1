@@ -45,7 +45,7 @@ const POLICIES: Record<string, Policy> = {
     sections: [
       {
         heading: '1. General Terms',
-        content: 'By browsing the Village Made Organics marketplace, you acknowledge and agree to comply with our conditions of use. Our services are intended for personal, non-commercial culinary consumption.',
+        content: 'By browsing the Made in Village Organics marketplace, you acknowledge and agree to comply with our conditions of use. Our services are intended for personal, non-commercial culinary consumption.',
       },
       {
         heading: '2. Product Descriptions',
@@ -110,7 +110,7 @@ const POLICIES: Record<string, Policy> = {
       },
       {
         heading: '3. Automated Cancellations',
-        content: 'Village Made Organics reserves the right to cancel orders due to stock shortages, incorrect pricing info, or bulk commercial transactions that exceed retail limits.',
+        content: 'Made in Village Organics reserves the right to cancel orders due to stock shortages, incorrect pricing info, or bulk commercial transactions that exceed retail limits.',
       },
     ],
   },
@@ -135,7 +135,7 @@ const POLICIES: Record<string, Policy> = {
   },
   'sitemap': {
     title: 'Sitemap',
-    tagline: 'Complete index of pages and links on the Village Made Organics portal.',
+    tagline: 'Complete index of pages and links on the Made in Village Organics portal.',
     icon: Map,
     sections: [
       {

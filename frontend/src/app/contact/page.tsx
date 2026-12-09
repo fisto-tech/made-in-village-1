@@ -62,7 +62,7 @@ export default function ContactPage() {
           {/* Left Column: Contact Cards */}
           <div className="lg:col-span-5 space-y-6">
             <h2 className="text-2xl font-bold font-display text-stone-900 mb-6">
-              Village Made Organics Headquarters
+              Made in Village Organics Headquarters
             </h2>
 
             {/* Phone Card */}
@@ -127,7 +127,7 @@ export default function ContactPage() {
                 <CheckCircle2 className="w-12 h-12 text-[#5a6a34]" />
                 <h4 className="text-lg font-bold">Message Sent Successfully!</h4>
                 <p className="text-stone-600 text-sm">
-                  Thank you for contacting Village Made Organics. We appreciate your inquiry and will respond as soon as possible.
+                  Thank you for contacting Made in Village Organics. We appreciate your inquiry and will respond as soon as possible.
                 </p>
               </div>
             ) : (
