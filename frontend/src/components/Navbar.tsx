@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect, useRef } from 'react';
-import { Menu, X, ShoppingCart, User as UserIcon, Bell, ShieldCheck, CheckCheck, Trash2, Info, Package, Shield, BellOff } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { Menu, X, ShoppingCart, User as UserIcon, Bell, ShieldCheck, CheckCheck, Trash2, Info, Package, Shield, BellOff, Search, ChevronDown, ChevronRight } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
+import { PRODUCTS } from '@/data/products-list';
 import LanguageSelector from '@/components/Language/LanguageSelector';
 import gsap from 'gsap';
 // import DealOfTheDayBanner from '@/components/DealOfTheDayBanner';
@@ -85,6 +87,22 @@ export default function Navbar({
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showProductsMenu, setShowProductsMenu] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const categoryMap = useMemo(() => {
+    const map: Record<string, typeof PRODUCTS> = {};
+    for (const product of PRODUCTS) {
+      const cat = product.category || 'Other';
+      if (!map[cat]) map[cat] = [];
+      map[cat].push(product);
+    }
+    return map;
+  }, []);
+  const categories = useMemo(() => Object.keys(categoryMap), [categoryMap]);
   const {
     cartCount,
     user,
@@ -107,10 +125,20 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Products', href: '/products' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Products', href: '/products', hasDropdown: true },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact Us', href: '/contact' },
   ];
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (q) {
+      router.push(`/products?search=${encodeURIComponent(q)}`);
+    } else {
+      router.push('/products');
+    }
+  };
 
   const displayCount = mounted ? cartCount : 0;
   const isTransparent = isHero && !isScrolled && !isOpen;
@@ -119,75 +147,158 @@ export default function Navbar({
     <>
       <header
         translate="no"
-        className={`notranslate fixed top-0 left-0 right-0 z-[150] flex items-center justify-between px-6 py-3 md:px-10 md:py-4 transition-all duration-300 ${isTransparent
+        className={`notranslate fixed top-0 left-0 right-0 z-[150] flex items-center justify-between gap-4 px-5 py-2.5 md:px-10 md:py-3 transition-all duration-300 ${isTransparent
             ? 'bg-black/25 backdrop-blur-xs border-b border-white/5 text-white'
-            : 'bg-[#fcf9f2]/95 backdrop-blur-md border-b border-[#eeddb9]/50 shadow-md text-[#3d2b1f]'
+            : 'bg-[#fef7f1] shadow-[-1px_2px_10px_0px_rgba(0,0,0,0.12)] text-black'
           }`}
       >
         {/* Left Side: Logo & Phase Indicator */}
         <div className="flex items-center gap-3">
-        {isHero ? (
-          <a
-            href="#"
-            className={`font-display text-xl md:text-2xl tracking-[0.22em] font-semibold cursor-pointer select-none transition-colors duration-300 ${isTransparent ? 'text-warm-cream' : 'text-[#4f5a30] hover:text-[#3e2c1c]'
-              }`}
-            onClick={(e) => {
+        <Link
+          href="/"
+          className="flex items-center cursor-pointer select-none"
+          onClick={(e) => {
+            if (isHero) {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
               if (onReturnClick) onReturnClick();
-            }}
-          >
-            MADE IN VILLAGE
-          </a>
-        ) : (
-          <Link
-            href="/"
-            className="font-display text-xl md:text-2xl tracking-[0.22em] font-semibold cursor-pointer select-none text-[#4f5a30] hover:text-[#3e2c1c] transition-colors duration-300"
-          >
-            MADE IN VILLAGE
-          </Link>
-        )}
+            }
+          }}
+        >
+          <img
+            src="/images/figma/logo.png"
+            alt="Village Made"
+            className="h-10 md:h-12 w-auto object-contain"
+          />
+        </Link>
       </div>
 
-      {/* Center: Brand Navigation Items */}
-      <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-xs font-body tracking-[0.15em] uppercase font-semibold">
-        {navLinks.map((item) => {
-          const linkClassName = `transition-all duration-300 py-1.5 border-b-2 border-transparent hover:border-current ${isTransparent
-              ? 'text-white/80 hover:text-white'
-              : 'text-[#5d5449] hover:text-[#4f5a30]'
-            }`;
+      {/* Divider after Logo */}
+      <div className="hidden lg:block h-9 w-[1px] bg-black/40 shrink-0" />
 
-          if (!isHero) {
+      {/* Center: Brand Navigation Items */}
+      <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] font-body font-bold tracking-normal">
+        {navLinks.map((item) => {
+          const isActive = item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+          const linkClassName = isActive
+            ? 'inline-flex items-center gap-1 bg-[#f7c331] text-black px-5 py-1.5 rounded-[23px] font-bold transition-all duration-200 whitespace-nowrap'
+            : `inline-flex items-center gap-1 transition-all duration-200 py-1.5 whitespace-nowrap ${isTransparent
+                ? 'text-white/90 hover:text-white'
+                : 'text-black hover:text-[#4f5a30]'
+              }`;
+
+          if (item.hasDropdown) {
             return (
-              <Link key={item.label} href={item.href} className={linkClassName}>
-                {item.label}
-              </Link>
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => {
+                  setShowProductsMenu(true);
+                  if (!activeCategory && categories.length > 0) {
+                    setActiveCategory(categories[0]);
+                  }
+                }}
+                onMouseLeave={() => {
+                  setShowProductsMenu(false);
+                  setActiveCategory(null);
+                }}
+              >
+                <Link href={item.href} className={linkClassName}>
+                  <span>{item.label}</span>
+                  <ChevronDown className={`w-4 h-4 opacity-70 transition-transform duration-200 ${showProductsMenu ? 'rotate-180' : ''}`} />
+                </Link>
+
+                {showProductsMenu && (
+                  <div className="absolute left-0 top-full pt-3 z-[200]">
+                    <div className="flex bg-[#fef7f1] border border-[#eeddb9] rounded-2xl shadow-2xl overflow-visible min-w-[240px]">
+                      {/* Categories Column */}
+                      <div className="w-[250px] py-3 px-2 flex flex-col gap-0.5">
+                        <Link
+                          href="/products"
+                          onClick={() => setShowProductsMenu(false)}
+                          className="flex items-center justify-between px-4 py-2.5 text-xs uppercase tracking-wider font-bold text-[#384401] hover:bg-[#f7c331]/25 rounded-lg transition-colors border-b border-[#eeddb9]/50 mb-1.5"
+                        >
+                          <span>All Products</span>
+                          <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
+                        </Link>
+                        {categories.map((cat) => {
+                          const isHovered = activeCategory === cat;
+                          return (
+                            <div
+                              key={cat}
+                              onMouseEnter={() => setActiveCategory(cat)}
+                              className={`flex items-center justify-between px-4 py-2.5 text-sm font-semibold rounded-lg cursor-pointer transition-colors ${
+                                isHovered
+                                  ? 'bg-[#f7c331]/30 text-[#384401]'
+                                  : 'text-black hover:bg-[#f7c331]/15'
+                              }`}
+                            >
+                              <Link
+                                href={`/products?category=${encodeURIComponent(cat)}`}
+                                onClick={() => setShowProductsMenu(false)}
+                                className="flex-1 truncate"
+                              >
+                                {cat}
+                              </Link>
+                              <ChevronRight className={`w-4 h-4 shrink-0 ml-2 transition-transform duration-150 ${isHovered ? 'translate-x-0.5 text-[#384401]' : 'opacity-50'}`} />
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Sub-dropdown: Products in Hovered Category */}
+                      {activeCategory && categoryMap[activeCategory] && (
+                        <div className="w-[300px] py-3 px-3 border-l border-[#eeddb9]/60 bg-white/95 rounded-r-2xl flex flex-col gap-1 max-h-[440px] overflow-y-auto">
+                          <div className="px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-[#b65a3a] border-b border-[#eeddb9]/40 mb-1.5">
+                            {activeCategory}
+                          </div>
+                          {categoryMap[activeCategory].map((prod) => (
+                            <Link
+                              key={prod.id}
+                              href={`/products/${prod.id}`}
+                              onClick={() => setShowProductsMenu(false)}
+                              className="group/item flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-stone-800 hover:bg-[#fef7f1] hover:text-[#384401] rounded-lg transition-colors"
+                            >
+                              <span className="truncate">{prod.name}</span>
+                              <ChevronRight className="w-4 h-4 shrink-0 ml-3 text-stone-400 group-hover/item:text-[#384401] group-hover/item:translate-x-0.5 transition-all" />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
             );
           }
 
           return (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => {
-                if (item.href === '#') {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                  return;
-                }
-                const target = document.querySelector(item.href);
-                if (target) {
-                  e.preventDefault();
-                  target.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className={linkClassName}
-            >
-              {item.label}
-            </a>
+            <Link key={item.label} href={item.href} className={linkClassName}>
+              <span>{item.label}</span>
+              {item.hasDropdown && <ChevronDown className="w-4 h-4 opacity-70" />}
+            </Link>
           );
         })}
       </nav>
+
+      {/* Search Bar (Desktop) */}
+      <form
+        onSubmit={handleSearchSubmit}
+        className="hidden lg:flex items-center gap-2.5 bg-white border border-black/25 rounded-full px-4 py-2 w-[260px] xl:w-[320px] shrink-0 focus-within:border-[#f7c331] transition-colors"
+      >
+        <Search className="w-4 h-4 text-stone-500 shrink-0" />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search for products..."
+          aria-label="Search for products"
+          className="w-full bg-transparent text-sm text-black placeholder:text-stone-400 focus:outline-none font-normal"
+        />
+      </form>
+
+      {/* Divider before Right Icons */}
+      <div className="hidden lg:block h-9 w-[1px] bg-black/40 shrink-0" />
 
       {/* Right Side Actions */}
       <div className="flex items-center gap-2 md:gap-4">
@@ -238,44 +349,25 @@ export default function Navbar({
             </Link>
           )}*/}
 
-          {/* User Account Button (Desktop) - ONLY RENDER IF NOT ADMIN */}
-         {/* {mounted && (!user || user.role !== 'admin' || !isAdminAuth) && (
-            <Link
-              href={mounted && user ? "/account" : "/login"}
-              className={`w-9 h-9 flex items-center justify-center rounded-full border transition-all duration-300 text-xs font-bold font-jakarta cursor-pointer shadow-xs ${
-                mounted && user
-                  ? isTransparent
-                    ? 'border-[#C56C4F]/30 bg-[#C56C4F] text-white hover:bg-[#C56C4F]/80'
-                    : 'border-[#eeddb9] bg-[#4f5a30] text-[#fcf9f2] hover:bg-[#384401]'
-                  : isTransparent
-                    ? 'border-white/20 bg-black/40 text-white/95 hover:bg-white/10'
-                    : 'border-[#eeddb9] bg-[#fcf9f2] text-[#3d2b1f] hover:bg-[#ebdcc1]'
-              }`}
-              aria-label="User Account"
-            >
-              {mounted && user ? (
-                <span>{getInitials(user)}</span>
-              ) : (
-                <UserIcon className="w-4.5 h-4.5" />
-              )}
-            </Link>
-          )}*/}
+          {/* User Account Button (Desktop) */}
+          <Link
+            href={mounted && user ? "/account" : "/login"}
+            className="w-9 h-9 flex items-center justify-center rounded-full text-black hover:bg-black/5 transition-colors cursor-pointer"
+            aria-label="User Account"
+          >
+            <UserIcon className="w-6 h-6 stroke-[1.75]" />
+          </Link>
         </div>
 
         {/* Notifications Bell Dropdown */}
-        <div className="relative hidden">
+        <div className="relative">
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className={`w-9 h-9 flex items-center justify-center rounded-full border transition-all duration-300 text-sm cursor-pointer shadow-xs relative ${isTransparent
-                ? 'border-white/20 bg-black/40 text-white/95 hover:bg-white/10'
-                : 'p-2 hover:bg-stone-200/50 text-[#3d2b1f] hover:text-[#4f5a30]'
-              }`}
+            className="w-9 h-9 flex items-center justify-center rounded-full text-black hover:bg-black/5 transition-colors cursor-pointer relative"
             aria-label="View Notifications"
           >
-            <Bell className="w-4.5 h-4.5" />
-            {mounted && user?.notifications && user.notifications.some(n => !n.read) && (
-              <span className="absolute top-1.5 right-1.5 bg-[#C56C4F] rounded-full w-2 h-2 border border-[#fcf9f2] animate-pulse"></span>
-            )}
+            <Bell className="w-6 h-6 stroke-[1.75]" />
+            <span className="absolute top-1.5 right-1.5 bg-[#ef4444] rounded-full w-2 h-2 border border-[#fef7f1]"></span>
           </button>
 
           {showNotifications && (
@@ -394,18 +486,13 @@ export default function Navbar({
         {/* Cart Button */}
         <Link
           href="/cart"
-          className={`relative w-9 h-9 flex items-center justify-center hidden rounded-full border transition-all duration-300 text-sm cursor-pointer shadow-xs ${isTransparent
-              ? 'border-white/20 bg-black/40 text-white/95 hover:bg-white/10'
-              : 'p-2 hover:bg-stone-200/50 text-[#3d2b1f] hover:text-[#4f5a30]'
-            }`}
+          className="relative w-9 h-9 flex items-center justify-center rounded-full text-black hover:bg-black/5 transition-colors cursor-pointer"
           aria-label="Shopping Cart"
         >
-          <ShoppingCart className="w-4.5 h-4.5" />
-          {displayCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-[#C56C4F] text-white text-[9px] font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center border border-[#fcf9f2] animate-scale-up">
-              {displayCount}
-            </span>
-          )}
+          <ShoppingCart className="w-6 h-6 stroke-[1.75]" />
+          <span className="absolute -top-0.5 -right-0.5 bg-[#f7c331] text-black text-[11px] font-bold rounded-full w-5 h-5 flex items-center justify-center leading-none">
+            {displayCount}
+          </span>
         </Link>
 
          {/*User Account Button (Mobile) - ONLY RENDER IF NOT ADMIN */}

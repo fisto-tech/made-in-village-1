@@ -27,7 +27,7 @@ export default function CertificationSection() {
             className="w-10 h-9 sm:w-14 sm:h-13 lg:w-16 lg:h-15 shrink-0 rotate-[-12deg]"
           />
           <h2 
-            className="text-xl sm:text-3xl lg:text-[48px] text-[#4a3525] leading-tight text-center"
+            className="text-2xl sm:text-3xl lg:text-[54px] text-[#462617] leading-tight text-center"
             style={{ fontFamily: "'Poetsen One', sans-serif" }}
           >
             Quality & Certification

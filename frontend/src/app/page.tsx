@@ -9,7 +9,10 @@ import HeroCarousel from '@/components/Hero/HeroCarousel';
 import ProductsSection from '@/components/ProductsSection';
 import ProductMenuSection from '@/components/ProductMenuSection';
 import GallerySection from '@/components/GallerySection';
+import OurProcessSection from '@/components/OurProcessSection';
+import CertificationSection from '@/components/CertificationSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
+import MaltBannerSection from '@/components/MaltBannerSection';
 import Footer from '@/components/Footer';
 import { useApp } from '@/lib/context/AppContext';
 import { PRODUCTS } from '@/data/products-list';
@@ -118,7 +121,13 @@ export default function Home() {
 
       <GallerySection />
 
+      <OurProcessSection />
+
+      <CertificationSection />
+
       <TestimonialsSection />
+
+      <MaltBannerSection />
 
       {/* Slide-up bottom-right reviews reminder popup */}
      

@@ -99,7 +99,7 @@ export default function GallerySection() {
   };
 
   return (
-    <section ref={sectionRef} id="gallery" className="w-full bg-[#bf964f] py-20 relative overflow-hidden">
+    <section ref={sectionRef} id="gallery" className="w-full bg-[#fdebce] py-16 md:py-20 relative overflow-hidden">
       {/* Import Google Font Splash */}
       <link href="https://fonts.googleapis.com/css2?family=Splash&display=swap" rel="stylesheet" />
 
@@ -114,29 +114,20 @@ export default function GallerySection() {
         />
       </div>
 
-      {/* Header aligned flush to the left screen edge */}
-      <div className="w-full mb-6 relative">
-        {/* Horizontal line starting from the very left edge of the screen */}
-        <div className="hidden md:block absolute left-0 top-[20px] sm:top-[24px] lg:top-[28px] w-[30%] lg:w-[38%] h-[1px] bg-stone-900/30"></div>
-        
-        {/* Heading */}
-        <div className="ml-0 md:ml-[35%] lg:ml-[40%] text-center md:text-left px-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-[48px] flex flex-col sm:flex-row items-center sm:items-baseline justify-center sm:justify-start gap-1 sm:gap-3 leading-tight sm:leading-none">
-            <span 
-              className="normal-case text-[#384401]"
-              style={{ fontFamily: "'Splash', cursive", fontSize: '42px', fontWeight: 'normal' }}
-            >
-              Our Village
-            </span>
-            <span className="font-poetsen text-stone-900 font-normal">Gallery</span>
-          </h2>
-        </div>
+      {/* Header centered to match updated-homepage Figma */}
+      <div className="w-full mb-4 text-center px-4 relative z-10">
+        <p className="text-[#462617] text-2xl sm:text-3xl md:text-[38px] font-medium mb-1" style={{ fontFamily: "'Splash', cursive" }}>
+          from soil to kitchen
+        </p>
+        <h2 className="font-poetsen text-[#384401] text-3xl sm:text-4xl lg:text-[58px] leading-[1.2] font-normal">
+          A Taste of What We Stand For
+        </h2>
       </div>
 
       {/* Subtitle centered below */}
-      <div className="w-full mb-12 text-center px-4">
-        <p className="text-stone-900 font-body text-sm sm:text-base font-semibold leading-relaxed max-w-4xl mx-auto text-[#3d2b1f]/90">
-          Explore our journey through videos of our village, our process and the love we put into every product.
+      <div className="w-full mb-10 md:mb-12 text-center px-4 relative z-10">
+        <p className="text-[#474747] font-body text-sm sm:text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto">
+          Every Product Has a Story. Every Ingredient Has a Purpose.
         </p>
       </div>
 
@@ -176,7 +167,7 @@ export default function GallerySection() {
                   min-w-[280px]"
               >
                 {/* Video wrapper */}
-                <div className="relative w-full min-h-[500px] rounded-[28px] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.15)] hover:shadow-[0_28px_55px_rgba(0,0,0,0.22)] hover:-translate-y-1 transition-all duration-300 border border-white/25 bg-black">
+                <div className="relative w-full min-h-[500px] rounded-[39px] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_28px_55px_rgba(0,0,0,0.2)] hover:-translate-y-1 transition-all duration-300 border border-[#808080]/60 bg-black">
                   {videoId ? (
                     <iframe
                       src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playlist=${videoId}&loop=1&controls=0&modestbranding=1&rel=0`}
