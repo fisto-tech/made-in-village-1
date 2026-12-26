@@ -52,21 +52,21 @@ export default function ContactPage() {
       <Navbar />
 
       {/* Hero Banner Section */}
-      <section className="relative w-full pt-16 md:pt-20 overflow-hidden">
-        <div className="relative w-full min-h-[260px] sm:min-h-[320px] md:min-h-[380px] flex items-start">
-          <img
-            src="/images/contact-hero-banner.webp"
-            alt="Village farming landscape"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-10 sm:pt-14 md:pt-16 pb-10">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-poetsen text-[#3c4d14] tracking-tight mb-3">
+      <section className="relative w-full pt-14 md:pt-16 overflow-hidden">
+        <img
+          src="/images/contact-hero-banner.webp"
+          alt="Village farming landscape"
+          className="w-full h-auto block min-h-[220px] object-cover object-center"
+        />
+        <div className="absolute inset-0 pt-14 md:pt-16 z-10 flex items-start">
+          <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-6 sm:pt-10 md:pt-14">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-poetsen text-[#3c4d14] tracking-tight mb-2 sm:mb-3">
               Contact Us
             </h1>
-            <p className="text-stone-900 font-body font-bold text-base sm:text-lg mb-1.5">
+            <p className="text-stone-900 font-body font-bold text-sm sm:text-lg mb-1">
               We&apos;d love to hear from you!
             </p>
-            <p className="text-stone-800 font-body text-sm sm:text-base max-w-md leading-relaxed">
+            <p className="text-stone-800 font-body text-xs sm:text-base max-w-md leading-relaxed">
               Have a question about our products, orders, or partnership?
               <br className="hidden sm:block" /> Get in touch with us - our team is here to help.
             </p>
@@ -75,8 +75,8 @@ export default function ContactPage() {
       </section>
 
       {/* Main Content Section */}
-      <section className="relative bg-white py-12 sm:py-16 md:py-20 px-6 sm:px-10 lg:px-16">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <section className="relative bg-white pt-10 sm:pt-14 md:pt-16 pb-6 sm:pb-8 lg:pb-0 px-6 sm:px-10 lg:px-16">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start relative z-10">
           {/* Left Column: Get in Touch */}
           <div className="lg:col-span-5">
             <h2 className="text-3xl sm:text-4xl font-bold font-poetsen text-[#3c4d14] mb-8">
@@ -140,7 +140,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Send Us a Message Card */}
-          <div className="lg:col-span-7 bg-[#faecd9] rounded-2xl p-6 sm:p-8 md:p-10 shadow-[0_8px_28px_rgba(0,0,0,0.08)]">
+          <div className="lg:col-span-7 bg-[#faecd9] rounded-2xl p-6 sm:p-8 md:p-10 shadow-[0_8px_28px_rgba(0,0,0,0.08)] relative z-20 lg:-mb-24 xl:-mb-28">
             <h2 className="text-2xl sm:text-3xl font-bold font-poetsen text-[#3c4d14] mb-6">
               Send Us a Message
             </h2>

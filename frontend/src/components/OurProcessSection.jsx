@@ -90,7 +90,7 @@ export default function OurProcessSection() {
                 </div>
                 <div className="flex items-start gap-3 w-full max-w-[330px]">
                   <div className="flex flex-col items-center shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-[#384401] text-white font-poetsen text-xl flex items-center justify-center shadow-md ring-2 ring-[#384401]/20">
+                    <div className="w-14 h-14 rounded-full bg-[#384401] text-white font-poetsen text-[26px] flex items-center justify-center border-[3px] border-white shadow-[0_4px_12px_rgba(0,0,0,0.22)]">
                       {step.number}
                     </div>
                   </div>
@@ -108,24 +108,24 @@ export default function OurProcessSection() {
           </div>
 
           {/* Dashed Timeline Connector — aligned directly under circle centers */}
-          <div className="grid grid-cols-3 gap-6 relative h-12 my-1">
+          <div className="grid grid-cols-3 gap-6 relative h-16 my-1">
             {/* Horizontal dashed line */}
-            <div className="absolute left-[24px] right-[calc(33.333%-130px)] top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#384401]" />
+            <div className="absolute left-[28px] right-[calc((100%-48px)/3-134px)] top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#2c1f14]" />
 
-            {TOP_STEPS.map((step, i) => (
+            {TOP_STEPS.map((step) => (
               <div key={step.number} className="relative h-full">
                 {/* Top stem from 01 / 03 / 05 circle center */}
-                <div className="absolute left-[24px] -translate-x-1/2 top-0 h-1/2 flex flex-col items-center">
+                <div className="absolute left-[28px] -translate-x-1/2 top-0 h-1/2 flex flex-col items-center">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#1a110a] shrink-0" />
-                  <span className="flex-1 border-l-2 border-dashed border-[#384401]" />
+                  <span className="flex-1 border-l-2 border-dashed border-[#2c1f14]" />
                 </div>
 
                 {/* Bottom stem to 02 / 04 / 06 circle center */}
                 <div
                   className="absolute -translate-x-1/2 bottom-0 h-1/2 flex flex-col items-center"
-                  style={{ left: '130px' }}
+                  style={{ left: '134px' }}
                 >
-                  <span className="flex-1 border-l-2 border-dashed border-[#384401]" />
+                  <span className="flex-1 border-l-2 border-dashed border-[#2c1f14]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#1a110a] shrink-0" />
                 </div>
               </div>
@@ -138,7 +138,7 @@ export default function OurProcessSection() {
               <div key={step.number} className="flex flex-col items-start">
                 <div className="flex items-start gap-3 w-full max-w-[330px] mb-3 pl-[106px]">
                   <div className="flex flex-col items-center shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-[#384401] text-white font-poetsen text-xl flex items-center justify-center shadow-md ring-2 ring-[#384401]/20">
+                    <div className="w-14 h-14 rounded-full bg-[#384401] text-white font-poetsen text-[26px] flex items-center justify-center border-[3px] border-white shadow-[0_4px_12px_rgba(0,0,0,0.22)]">
                       {step.number}
                     </div>
                   </div>

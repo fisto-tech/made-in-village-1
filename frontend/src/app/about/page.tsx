@@ -48,51 +48,53 @@ export default function AboutPage() {
       <Navbar />
 
       {/* 1. Hero Section */}
-      <section
-        className="relative w-full min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] flex items-center pt-16 overflow-hidden bg-[#fdf3d7]"
-        style={{
-          backgroundImage: "url('/images/about-us/about-us-hero-bg.webp')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12 py-12 relative z-10">
-          <div className="max-w-lg">
-            <h1
-              className="text-4xl sm:text-5xl lg:text-[64px] font-bold text-[#384401] leading-tight mb-3"
-              style={{ fontFamily: "'Poetsen One', sans-serif" }}
-            >
-              About Us
-            </h1>
-            <p className="font-jakarta text-lg sm:text-xl lg:text-2xl text-[#2c1f14] leading-snug">
-              Rooted in Tradition,
-              <br />
-              <span className="font-bold">Committed to Goodness.</span>
-            </p>
+      <section className="relative w-full pt-14 md:pt-16 overflow-hidden bg-[#fdf3d7]">
+        <img
+          src="/images/about-us/about-us-hero-bg.webp"
+          alt="Made in Village organic products banner"
+          className="w-full h-auto block min-h-[260px] max-h-[540px] lg:max-h-[600px] xl:max-h-[680px] object-cover object-bottom"
+        />
+        <div className="absolute inset-0 pt-14 md:pt-16 flex items-start z-10">
+          <div className="w-full px-6 sm:px-12 lg:px-16 xl:px-20 pt-6 sm:pt-10 md:pt-14 lg:pt-20 xl:pt-24">
+            <div className="max-w-xl">
+              <h1
+                className="text-4xl sm:text-6xl lg:text-[82px] xl:text-[96px] font-bold text-[#384401] leading-[1.05] mb-2 sm:mb-4"
+                style={{ fontFamily: "'Poetsen One', sans-serif" }}
+              >
+                About Us
+              </h1>
+              <p className="font-jakarta text-sm sm:text-xl lg:text-2xl xl:text-[28px] text-[#2c1f14] leading-snug">
+                Rooted in Tradition,
+                <br />
+                <span className="font-bold">Committed to Goodness.</span>
+              </p>
+              <div className="w-28 sm:w-44 lg:w-56 h-1 bg-[#e5b343] rounded-full mt-2 sm:mt-3" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* 2. Our Story + Mission / Vision / Values */}
-      <section className="relative w-full py-14 md:py-20 px-6 sm:px-10 lg:px-12 bg-[#faf3e5] overflow-hidden">
+      <section className="relative w-full py-12 md:py-16 px-6 sm:px-10 lg:px-12 bg-[#faf3e5] overflow-hidden">
         {/* Subtle decorative leaf watermark */}
         <img
           src="/images/about-us/our-story-bg-leaf.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute left-[28%] bottom-6 w-64 opacity-60 object-contain"
+          className="pointer-events-none select-none hidden md:block absolute left-[12%] top-20 w-[420px] opacity-55 object-contain"
         />
 
-        <div className="max-w-[1240px] mx-auto relative z-10">
+        <div className="max-w-[1280px] mx-auto relative z-10">
           {/* Our Story Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-14 md:mb-16">
-            <div className="max-w-lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12 md:mb-14">
+            <div className="lg:col-span-5 max-w-md">
               <h2
-                className="text-3xl sm:text-4xl font-bold text-[#384401] mb-4"
+                className="text-3xl sm:text-4xl font-bold text-[#384401] mb-2"
                 style={{ fontFamily: "'Poetsen One', sans-serif" }}
               >
                 Our Story
               </h2>
+              <div className="w-28 h-1 bg-gradient-to-r from-[#e5b343] to-transparent rounded-full mb-5" />
               <p className="font-jakarta text-sm sm:text-base text-[#3d352e] leading-relaxed">
                 Made in Village was born from a simple belief &ndash; to bring the authentic taste
                 and purity of traditional, village-grown foods to modern homes. We work closely
@@ -101,11 +103,11 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="flex justify-center lg:justify-end">
+            <div className="lg:col-span-7 flex justify-center lg:justify-end">
               <img
                 src="/images/about-us/our-story-image.webp"
                 alt="Traditional stone grinding in our village"
-                className="w-full max-w-[520px] h-auto object-contain"
+                className="w-full max-w-[640px] h-auto object-contain"
               />
             </div>
           </div>
@@ -138,23 +140,26 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Why Choose Made in Village? */}
-      <section
-        className="relative w-full min-h-[420px] md:min-h-[480px] lg:min-h-[540px] flex items-center bg-white overflow-hidden"
-        style={{
-          backgroundImage: "url('/images/about-us/why-choose-image.webp')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'bottom center',
-        }}
-      >
-        <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12 py-12 md:py-16 relative z-10">
-          <div className="lg:ml-auto lg:w-[58%] text-center lg:text-left">
+      <section className="relative w-full bg-white py-10 md:py-14 overflow-hidden">
+        <div className="max-w-[1360px] mx-auto w-full px-6 sm:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Grain leaf artwork */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-start">
+            <img
+              src="/images/about-us/why-choose-image.webp"
+              alt="Fresh organic grains held in farmer's hands"
+              className="w-full max-w-[460px] h-auto object-contain"
+            />
+          </div>
+
+          {/* Right: Heading + 5 Features */}
+          <div className="lg:col-span-7 text-center lg:text-left">
             <h2
               className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3d2314] leading-tight"
               style={{ fontFamily: "'Poetsen One', sans-serif" }}
             >
               Why Choose Made in Village?
             </h2>
-            <div className="w-24 h-1 bg-[#d8a24a] rounded-full mt-3 mb-8 mx-auto lg:mx-0" />
+            <div className="w-28 h-1 bg-[#d8a24a] rounded-full mt-3 mb-8 mx-auto lg:mx-0" />
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 md:gap-0 md:divide-x md:divide-[#e2d4ba]">
               {WHY_CHOOSE.map(({ label, Icon }) => (
