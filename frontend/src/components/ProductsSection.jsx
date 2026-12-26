@@ -117,7 +117,7 @@ export default function ProductsSection() {
         {/* Section Heading */}
         <div className="flex items-center justify-center mb-14 reveal">
           <h2
-            className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#384401] text-center"
+            className="text-3xl sm:text-4xl lg:text-[46px] font-normal text-[#384401] text-center"
             style={{ fontFamily: "'Poetsen One', sans-serif" }}
           >
             Top Selling Products

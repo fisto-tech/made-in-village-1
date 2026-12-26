@@ -115,7 +115,7 @@ export default function ProductMenuSection() {
             Explore Our
           </p>
           <h2
-            className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#384401] leading-tight"
+            className="text-2xl sm:text-3xl lg:text-[40px] font-normal text-[#384401] leading-tight"
             style={{ fontFamily: "'Poetsen One', sans-serif" }}
           >
             Village Goodness
@@ -166,7 +166,7 @@ export default function ProductMenuSection() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2">
               <div className="flex flex-wrap items-center gap-3">
                 <h3
-                  className="text-2xl sm:text-3xl font-bold text-[#384401]"
+                  className="text-2xl sm:text-3xl font-normal text-[#384401]"
                   style={{ fontFamily: "'Poetsen One', sans-serif" }}
                 >
                   {activeCategory}

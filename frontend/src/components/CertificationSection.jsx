@@ -18,7 +18,7 @@ export default function CertificationSection() {
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2
-          className="text-3xl sm:text-4xl font-bold text-[#3d2314] mb-10"
+          className="text-3xl sm:text-4xl font-normal text-[#3d2314] mb-10"
           style={{ fontFamily: "'Poetsen One', sans-serif" }}
         >
           Quality &amp; Certification

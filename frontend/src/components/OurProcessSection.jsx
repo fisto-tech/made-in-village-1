@@ -81,11 +81,11 @@ export default function OurProcessSection() {
           <div className="grid grid-cols-3 gap-6 items-end">
             {TOP_STEPS.map((step) => (
               <div key={step.number} className="flex flex-col items-start">
-                <div className="w-full h-[155px] flex items-end justify-center mb-3">
+                <div className="w-full h-[195px] flex items-end justify-center mb-2">
                   <img
                     src={step.image}
                     alt={step.title}
-                    className="max-h-full max-w-full object-contain"
+                    className="max-h-full max-w-[95%] object-contain"
                   />
                 </div>
                 <div className="flex items-start gap-3 w-full max-w-[330px]">
@@ -151,11 +151,11 @@ export default function OurProcessSection() {
                     </p>
                   </div>
                 </div>
-                <div className="w-full h-[155px] flex items-start justify-center">
+                <div className="w-full h-[195px] flex items-start justify-center">
                   <img
                     src={step.image}
                     alt={step.title}
-                    className="max-h-full max-w-full object-contain"
+                    className="max-h-full max-w-[95%] object-contain"
                   />
                 </div>
               </div>

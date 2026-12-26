@@ -56,17 +56,21 @@ export default function ContactPage() {
         <img
           src="/images/contact-hero-banner.webp"
           alt="Village farming landscape"
-          className="w-full h-auto block min-h-[220px] object-cover object-center"
+          className="w-full h-auto block min-h-[260px] object-cover object-top"
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#fdf8ec]/70 via-[#fdf8ec]/25 to-transparent pointer-events-none" />
         <div className="absolute inset-0 pt-14 md:pt-16 z-10 flex items-start">
-          <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-6 sm:pt-10 md:pt-14">
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-poetsen text-[#3c4d14] tracking-tight mb-2 sm:mb-3">
+          <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-20 pt-8 sm:pt-14 md:pt-20 lg:pt-24">
+            <h1
+              className="text-4xl sm:text-6xl lg:text-[84px] xl:text-[96px] font-bold text-[#3c4d14] leading-[1.05] tracking-tight mb-2 sm:mb-3"
+              style={{ fontFamily: "'Poetsen One', sans-serif" }}
+            >
               Contact Us
             </h1>
-            <p className="text-stone-900 font-body font-bold text-sm sm:text-lg mb-1">
+            <p className="text-stone-900 font-body font-bold text-base sm:text-xl lg:text-[26px] mb-1.5 sm:mb-2">
               We&apos;d love to hear from you!
             </p>
-            <p className="text-stone-800 font-body text-xs sm:text-base max-w-md leading-relaxed">
+            <p className="text-stone-800 font-body font-medium text-xs sm:text-base lg:text-lg max-w-xl leading-relaxed">
               Have a question about our products, orders, or partnership?
               <br className="hidden sm:block" /> Get in touch with us - our team is here to help.
             </p>
