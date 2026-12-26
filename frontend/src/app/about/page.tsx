@@ -46,20 +46,29 @@ export default function AboutPage() {
           className="w-full h-auto block min-h-[260px] max-h-[540px] lg:max-h-[600px] xl:max-h-[680px] object-cover object-bottom"
         />
         <div className="absolute inset-0 pt-14 md:pt-16 flex items-start z-10">
-          <div className="w-full px-6 sm:px-12 lg:px-16 xl:px-20 pt-6 sm:pt-10 md:pt-14 lg:pt-20 xl:pt-24">
-            <div className="max-w-xl">
+          <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-20 pt-8 sm:pt-14 md:pt-20 lg:pt-24">
+            <div className="relative inline-block max-w-xl">
+              {/* Soft layer blur glow directly behind text */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-20 -inset-y-12 -z-10 rounded-full"
+                style={{
+                  background: '#FFEFCE',
+                  filter: 'blur(55px)',
+                }}
+              />
               <h1
-                className="text-4xl sm:text-6xl lg:text-[82px] xl:text-[96px] font-bold text-[#384401] leading-[1.05] mb-2 sm:mb-4"
+                className="text-4xl sm:text-6xl lg:text-[84px] xl:text-[96px] font-bold text-[#3c4d14] leading-[1.06] tracking-tight mb-4"
                 style={{ fontFamily: "'Poetsen One', sans-serif" }}
               >
                 About Us
               </h1>
-              <p className="font-jakarta text-sm sm:text-xl lg:text-2xl xl:text-[28px] text-[#2c1f14] leading-snug">
+              <p className="text-stone-950 font-body font-semibold text-base sm:text-xl lg:text-[26px] leading-relaxed">
                 Rooted in Tradition,
                 <br />
                 <span className="font-bold">Committed to Goodness.</span>
               </p>
-              <div className="w-28 sm:w-44 lg:w-56 h-1 bg-[#e5b343] rounded-full mt-2 sm:mt-3" />
+              <div className="w-40 sm:w-56 lg:w-64 h-[4px] bg-gradient-to-r from-[#e5b343] to-transparent rounded-full mt-4" />
             </div>
           </div>
         </div>

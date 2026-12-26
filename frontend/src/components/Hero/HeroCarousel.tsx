@@ -40,15 +40,18 @@ export default function HeroCarousel() {
   return (
     <section
       aria-label="Hero Slider"
-      className="relative w-full h-[90vh] overflow-hidden pt-16 bg-[#fdfaf3]"
+      className="relative w-full overflow-hidden pt-14 md:pt-16 bg-[#fdf6e7]"
     >
       {/* Slides Track */}
       <div
-        className="flex h-full transition-transform duration-700 ease-in-out"
+        className="flex transition-transform duration-700 ease-in-out"
         style={{ transform: `translateX(-${current * 100}%)` }}
       >
         {SLIDES.map((slide) => (
-          <div key={slide.id} className="w-full h-full shrink-0 relative">
+          <div
+            key={slide.id}
+            className="w-full shrink-0 relative h-[85vh] min-h-[380px] lg:h-[85vh] lg:min-h-[85vh] lg:max-h-[85vh]"
+          >
             <img
               src={slide.src}
               alt={slide.alt}

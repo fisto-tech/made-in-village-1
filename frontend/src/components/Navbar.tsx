@@ -265,13 +265,13 @@ export default function Navbar({
 
                 {showProductsMenu && (
                   <div className="absolute left-0 top-full pt-3 z-[200]">
-                    <div className="flex bg-[#fef7f1] border border-[#eeddb9] rounded-2xl shadow-2xl overflow-visible min-w-[240px]">
+                    <div className="flex items-stretch bg-[#fef7f1] border border-[#eeddb9] rounded-2xl shadow-[0_18px_48px_rgba(44,31,20,0.14)] overflow-hidden min-w-[240px]">
                       {/* Categories Column */}
-                      <div className="w-[250px] py-3 px-2 flex flex-col gap-0.5">
+                      <div className="w-[248px] py-2.5 px-2 flex flex-col gap-0.5 shrink-0">
                         <Link
                           href="/products"
                           onClick={() => setShowProductsMenu(false)}
-                          className="flex items-center justify-between px-4 py-2.5 text-xs uppercase tracking-wider font-bold text-[#384401] hover:bg-[#f7c331]/25 rounded-lg transition-colors border-b border-[#eeddb9]/50 mb-1.5"
+                          className="flex items-center justify-between px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-[#384401] hover:bg-[#f7c331]/25 rounded-lg transition-colors border-b border-[#eeddb9]/60 mb-1"
                         >
                           <span>All Products</span>
                           <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
@@ -282,10 +282,10 @@ export default function Navbar({
                             <div
                               key={cat}
                               onMouseEnter={() => setActiveCategory(cat)}
-                              className={`flex items-center justify-between px-4 py-2.5 text-sm font-semibold rounded-lg cursor-pointer transition-colors ${
+                              className={`flex items-center justify-between px-3 py-1.5 text-[13.5px] font-semibold rounded-lg cursor-pointer transition-colors ${
                                 isHovered
                                   ? 'bg-[#f7c331]/30 text-[#384401]'
-                                  : 'text-black hover:bg-[#f7c331]/15'
+                                  : 'text-stone-800 hover:bg-[#f7c331]/15'
                               }`}
                             >
                               <Link
@@ -300,7 +300,7 @@ export default function Navbar({
                                 />
                                 <span className="truncate">{cat}</span>
                               </Link>
-                              <ChevronRight className={`w-4 h-4 shrink-0 ml-2 transition-transform duration-150 ${isHovered ? 'translate-x-0.5 text-[#384401]' : 'opacity-50'}`} />
+                              <ChevronRight className={`w-3.5 h-3.5 shrink-0 ml-2 transition-transform duration-150 ${isHovered ? 'translate-x-0.5 text-[#384401]' : 'opacity-40'}`} />
                             </div>
                           );
                         })}
@@ -308,20 +308,42 @@ export default function Navbar({
 
                       {/* Sub-dropdown: Products in Hovered Category */}
                       {activeCategory && categoryMap[activeCategory] && (
-                        <div className="w-[300px] py-3 px-3 border-l border-[#eeddb9]/60 bg-white/95 rounded-r-2xl flex flex-col gap-1 max-h-[440px] overflow-y-auto">
-                          <div className="px-3.5 py-2 text-[11px] uppercase tracking-wider font-bold text-[#b65a3a] border-b border-[#eeddb9]/40 mb-1.5">
-                            {activeCategory}
-                          </div>
-                          {categoryMap[activeCategory].map((prod) => (
+                        <div
+                          data-lenis-prevent
+                          onWheel={(e) => e.stopPropagation()}
+                          className="w-[320px] py-3 px-3 border-l border-[#eeddb9]/60 bg-white flex flex-col max-h-[460px] overflow-y-auto overscroll-contain"
+                        >
+                          <div className="flex items-center justify-between px-3 pb-2.5 mb-2 border-b border-[#eeddb9]/50">
+                            <span className="text-xs uppercase tracking-wider font-bold text-[#384401]">
+                              {activeCategory}
+                            </span>
                             <Link
-                              key={prod.id}
-                              href={`/products/${prod.id}`}
+                              href={`/products?category=${encodeURIComponent(activeCategory)}`}
                               onClick={() => setShowProductsMenu(false)}
-                              className="group/item flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-stone-800 hover:bg-[#fef7f1] hover:text-[#384401] rounded-lg transition-colors"
+                              className="text-[11px] font-semibold text-[#b65a3a] hover:underline whitespace-nowrap"
                             >
-                              <span className="truncate">{prod.name}</span>
+                              View all ({categoryMap[activeCategory].length})
                             </Link>
-                          ))}
+                          </div>
+                          <div className="flex flex-col gap-0.5 flex-1">
+                            {categoryMap[activeCategory].map((prod) => (
+                              <Link
+                                key={prod.id}
+                                href={`/products/${prod.id}`}
+                                onClick={() => setShowProductsMenu(false)}
+                                className="flex items-center justify-between gap-3 px-3 py-2 text-[13.5px] font-medium text-stone-700 hover:bg-[#fef7f1] hover:text-[#384401] rounded-lg transition-colors"
+                              >
+                                <span className="truncate capitalize">
+                                  {prod.name.toLowerCase()}
+                                </span>
+                                <span className="text-[11px] font-medium text-stone-400 shrink-0 whitespace-nowrap">
+                                  {prod.weights && prod.weights.length > 0
+                                    ? prod.weights.join(' · ')
+                                    : '250g · 500g · 1kg'}
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>

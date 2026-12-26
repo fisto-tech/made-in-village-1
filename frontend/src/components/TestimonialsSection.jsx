@@ -81,11 +81,11 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="w-full bg-[#fdf6e7] pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden -mt-[3%]"
+      className="w-full bg-[#fdf6e7] pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
       style={{
         backgroundImage: "url('/images/testimonials-bg.webp')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundSize: '100% 100%',
+        backgroundPosition: 'top center',
       }}
     >
       <div className="max-w-7xl mx-auto relative z-10">

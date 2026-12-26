@@ -169,26 +169,15 @@ export default function GallerySection() {
                   />
                 ) : (
                   <>
-                    {/* Full-bleed Thumbnail */}
+                    {/* Full-bleed Thumbnail (scaled to crop YouTube's built-in 4:3 black bars) */}
                     <img
                       src={thumb}
                       alt={item.title}
-                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="absolute inset-0 w-full h-full object-cover object-center scale-[1.38] group-hover:scale-[1.45] transition-transform duration-500"
                     />
 
                     {/* Bottom Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
-
-                    {/* Top Badges */}
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-[11px] font-jakarta font-semibold">
-                        <Play className="w-3 h-3 fill-white" />
-                        {duration}
-                      </span>
-                      <span className="px-3 py-1 rounded-full bg-[#f5c23b] text-[#2c1f14] text-[10px] font-jakarta font-extrabold tracking-wider uppercase">
-                        Story
-                      </span>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
                     {/* Center Play Button */}
                     <div className="absolute inset-0 flex items-center justify-center z-10">

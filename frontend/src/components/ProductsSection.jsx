@@ -162,12 +162,12 @@ export default function ProductsSection() {
                 className="w-full bg-[#FAF4E6] rounded-[22px] overflow-hidden border border-[#eeddb9] shadow-md flex flex-col relative z-20 transition-all duration-300 hover:shadow-lg cursor-pointer"
               >
                 {/* Product Image */}
-                <div className="w-full h-[240px] sm:h-[260px] relative overflow-hidden bg-[#e8ccb2]">
+                <div className="w-full h-[275px] sm:h-[295px] relative overflow-hidden bg-[#e8ccb2]">
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
-                    className="object-cover object-center"
+                    className="object-cover object-top"
                     sizes="(max-width: 768px) 100vw, 25vw"
                   />
 
@@ -182,7 +182,7 @@ export default function ProductsSection() {
 
                 {/* Product Info with Torn Paper Background */}
                 <div
-                  className="flex flex-col flex-grow px-4 pb-5 pt-20 relative z-20 -mt-20 bg-cover bg-no-repeat bg-top"
+                  className="flex flex-col flex-grow px-4 pb-4 pt-16 relative z-20 -mt-16 bg-cover bg-no-repeat bg-top"
                   style={{
                     backgroundImage:
                       "url('/images/product-section/bottom-paper-texture.webp')",
@@ -191,15 +191,15 @@ export default function ProductsSection() {
                   <span className="text-[#6d5e50] font-jakarta text-[11px] font-semibold mb-0.5">
                     {product.category}
                   </span>
-                  <h3 className="text-[#2c1f14] font-jakarta font-bold text-lg leading-snug mb-1">
+                  <h3 className="text-[#2c1f14] font-jakarta font-bold text-lg leading-snug mb-0.5">
                     {product.name}
                   </h3>
-                  <p className="text-[#6d5e50] font-jakarta text-[11px] leading-snug mb-3">
+                  <p className="text-[#6d5e50] font-jakarta text-[11px] leading-snug mb-2">
                     {product.description}
                   </p>
 
                   {/* Rating */}
-                  <div className="flex items-center gap-1 mb-3">
+                  <div className="flex items-center gap-1 mb-2">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
@@ -219,7 +219,7 @@ export default function ProductsSection() {
                   </div>
 
                   {/* Pricing */}
-                  <div className="flex items-center gap-2 mb-3.5">
+                  <div className="flex items-center gap-2 mb-2.5">
                     <span className="text-[#1a110a] font-jakarta font-bold text-2xl leading-none">
                       ₹{currentPrice}
                     </span>
@@ -236,7 +236,7 @@ export default function ProductsSection() {
                   </div>
 
                   {/* Weight selection and Qty Row */}
-                  <div className="flex items-center justify-between gap-2 mb-4 flex-nowrap">
+                  <div className="flex items-center justify-between gap-2 mb-3 flex-nowrap">
                     <div className="flex items-center gap-1 min-w-0">
                       <span className="text-[#1a110a] font-jakarta text-[11px] font-bold whitespace-nowrap shrink-0">
                         Weight:

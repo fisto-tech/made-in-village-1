@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Star, Minus, Plus } from 'lucide-react';
+import { Star, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
 import { getVariantPrice, getVariantOriginalPrice } from '@/lib/variantPrice';
 
@@ -163,17 +163,17 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
       }`}
     >
       {/* Product Image Area */}
-      <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'aspect-square'}`} ref={videoWrapRef}>
+      <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'h-[250px] sm:h-[265px]'}`} ref={videoWrapRef}>
         <img
           src="/images/products/banana-baby-malt-card.webp"
           alt={product.name}
-          className="object-contain w-full h-full p-3 transition-transform duration-300 hover:scale-105"
+          className="object-cover object-top w-full h-full transition-transform duration-300 hover:scale-105"
         />
         
         {/* Best Seller Badge */}
         {product.badge && !heroMode && (
-          <div className="absolute top-5 left-0 bg-[#42321c] text-white text-[10px] sm:text-[11px] font-jakarta font-bold pl-4 pr-5 py-2.5 rounded-tl-[24px] rounded-br-[20px] flex items-center gap-1.5 shadow-xs z-10">
-            <Star className="w-3 sm:w-3.5 h-3 sm:h-3.5 fill-[#f3a847] text-[#f3a847]" />
+          <div className="absolute top-4 left-0 bg-[#3a2a18] text-white text-[10px] font-jakarta font-bold pl-3.5 pr-4 py-1.5 rounded-r-lg flex items-center gap-1.5 shadow-sm z-10">
+            <Star className="w-3 h-3 fill-[#f3a847] text-[#f3a847]" />
             {product.badge}
           </div>
         )}
@@ -181,17 +181,17 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
 
       {/* Product Info with Torn Paper Background */}
       <div 
-        className="flex flex-col flex-grow p-4 relative z-10 -mt-22 pt-8 bg-cover bg-no-repeat bg-top" 
+        className="flex flex-col flex-grow px-4 pb-4 pt-16 relative z-20 -mt-16 bg-cover bg-no-repeat bg-top" 
         style={{ backgroundImage: "url('/images/product-section/bottom-paper-texture.webp')" }}
       >
-        <span className="text-[#394308] font-jakarta text-xs font-bold mb-1 pt-12">{category}</span>
-        <h3 className="text-[#462617] font-jakarta font-bold text-base sm:text-lg mb-1">{product.name}</h3>
+        <span className="text-[#6d5e50] font-jakarta text-[11px] font-semibold mb-0.5">{category}</span>
+        <h3 className="text-[#2c1f14] font-jakarta font-bold text-base sm:text-lg mb-0.5">{product.name}</h3>
 
         {/* Collapsible Details wrapper (only active in heroMode) */}
         <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
           heroMode 
-            ? (highlighted ? 'max-h-[220px] max-lg:max-h-[160px] overflow-y-auto mt-2 pr-1 opacity-100' : 'max-h-0 opacity-0 pointer-events-none') 
-            : 'mt-2'
+            ? (highlighted ? 'max-h-[220px] max-lg:max-h-[160px] overflow-y-auto mt-1 pr-1 opacity-100' : 'max-h-0 opacity-0 pointer-events-none') 
+            : 'mt-0.5'
         }`}>
           <p className="text-[#333333] font-jakarta text-sm leading-relaxed mb-3">{product.description}</p>
 
@@ -225,10 +225,10 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
           </div>
 
           {/* Weight selection and Qty Row */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 border-t border-stone-200/40 pt-3">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[#1a110a] font-jakarta text-xs font-bold mr-0.5">Weight:</span>
-              <div className="flex gap-1 flex-wrap">
+          <div className="flex items-center justify-between gap-2 mb-3 flex-nowrap">
+            <div className="flex items-center gap-1 min-w-0">
+              <span className="text-[#1a110a] font-jakarta text-[11px] font-bold whitespace-nowrap shrink-0">Weight:</span>
+              <div className="flex items-center gap-1">
                 {weights.map((w) => (
                   <button
                     key={w}
@@ -236,74 +236,68 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
                       e.stopPropagation();
                       setSelectedWeight(w);
                     }}
-                    className={`px-2 py-0.5 text-[10px] font-jakarta font-semibold rounded-md border transition-all cursor-pointer ${
+                    className={`px-1.5 py-0.5 text-[10px] leading-tight font-jakarta font-semibold rounded-md border whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       selectedWeight === w
                         ? 'bg-[#ede2d3] border-[#cbb396] text-[#3e2c1c]'
                         : 'bg-white border-[#ebdcc1] text-[#6d5e50] hover:bg-[#fcfbf9]'
                     }`}
                   >
-                    {w}
+                    {String(w).replace(/\s+/g, '')}
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Quantity selector */}
-            <div className="flex items-center justify-between sm:justify-start gap-2">
-              <span className="text-[#1a110a] font-jakarta text-xs font-bold sm:hidden">Qty:</span>
-              <div className="flex items-center bg-[#faf6eb] border border-[#d2c9b4] rounded-md h-6 px-1 shrink-0">
-                <button
-                  disabled={currentStock === 0}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setQty(Math.max(1, qty - 1));
-                  }}
-                  className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                >
-                  <Minus className="w-2.5 h-2.5" />
-                </button>
-                <span className="font-jakarta text-[11px] font-bold text-[#1a110a] mx-1.5">{qty}</span>
-                <button
-                  disabled={qty >= currentStock || currentStock === 0}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (qty < currentStock) setQty(qty + 1);
-                  }}
-                  className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                >
-                  <Plus className="w-2.5 h-2.5" />
-                </button>
-              </div>
+            <div className="flex items-center justify-between bg-white border border-[#d2c9b4] rounded-lg h-7 px-1.5 gap-1 shrink-0">
+              <button
+                disabled={currentStock === 0}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setQty(Math.max(1, qty - 1));
+                }}
+                className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              >
+                <Minus className="w-3 h-3" />
+              </button>
+              <span className="font-jakarta text-xs font-bold text-[#1a110a] min-w-[14px] text-center">{qty}</span>
+              <button
+                disabled={qty >= currentStock || currentStock === 0}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (qty < currentStock) setQty(qty + 1);
+                }}
+                className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              >
+                <Plus className="w-3 h-3" />
+              </button>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col min-[380px]:flex-row lg:flex-col xl:flex-row gap-2 mt-auto">
+          <div className="grid grid-cols-2 gap-2.5 mt-auto">
             {currentStock === 0 ? (
-              <div className="flex-1 bg-stone-200 border border-stone-300 text-stone-500 text-center font-jakarta font-bold text-xs py-2.5 rounded-lg select-none">
+              <div className="col-span-2 bg-stone-200 border border-stone-300 text-stone-500 text-center font-jakarta font-bold text-xs py-2.5 rounded-lg select-none">
                 Out of Stock
               </div>
             ) : (
               <>
                 <button 
-                  onClick={handleAddToCart}
-                  className={`flex-1 text-xs font-jakarta font-bold py-2.5 rounded-lg transition-all duration-300 cursor-pointer text-center text-white shadow-xs ${
-                    added 
-                      ? 'bg-[#C56C4F] scale-[0.98]' 
-                      : 'bg-[#704632] hover:bg-[#5b3827]'
-                  }`}
-                >
-                  {added ? 'Added! ✓' : 'Add to Cart'}
-                </button>
-                <button 
                   onClick={isItemInCart ? (e) => { e.stopPropagation(); router.push('/cart'); } : handleBuyNow}
-                  className={`flex-1 text-xs font-jakarta font-bold py-2.5 rounded-lg transition-all cursor-pointer text-center text-white shadow-xs ${
-                    isItemInCart 
-                      ? 'bg-[#56701b] hover:bg-[#435714]' 
-                      : 'bg-[#384401] hover:bg-[#252d00]'
-                  }`}
+                  className="bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] text-[13px] font-jakarta font-bold py-2.5 rounded-lg shadow-xs transition-colors cursor-pointer text-center"
                 >
                   {isItemInCart ? 'View in Cart ✓' : 'Buy Now'}
+                </button>
+                <button 
+                  onClick={handleAddToCart}
+                  className={`text-[13px] font-jakarta font-bold py-2.5 rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5 text-white shadow-xs ${
+                    added 
+                      ? 'bg-[#C56C4F] scale-[0.98]' 
+                      : 'bg-[#384401] hover:bg-[#2b3501]'
+                  }`}
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  {added ? 'Added! ✓' : 'Add to Cart'}
                 </button>
               </>
             )}

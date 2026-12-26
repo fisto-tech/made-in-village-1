@@ -71,15 +71,15 @@ export default function ContactPage() {
                 }}
               />
               <h1
-                className="text-4xl sm:text-6xl lg:text-[84px] xl:text-[96px] font-bold text-[#3c4d14] leading-[1.05] tracking-tight mb-2 sm:mb-3"
+                className="text-4xl sm:text-6xl lg:text-[84px] xl:text-[96px] font-bold text-[#3c4d14] leading-[1.05] tracking-tight mb-3"
                 style={{ fontFamily: "'Poetsen One', sans-serif" }}
               >
                 Contact Us
               </h1>
-              <p className="text-stone-950 font-body font-bold text-base sm:text-xl lg:text-[26px] mb-1.5 sm:mb-2">
+              <p className="text-stone-950 font-body font-bold text-base sm:text-xl lg:text-[26px] mb-2">
                 We&apos;d love to hear from you!
               </p>
-              <p className="text-stone-950 font-body font-semibold text-xs sm:text-base lg:text-lg leading-relaxed">
+              <p className="text-stone-950 font-body font-semibold text-sm sm:text-base lg:text-lg leading-relaxed">
                 Have a question about our products, orders, or partnership?
                 <br className="hidden sm:block" /> Get in touch with us - our team is here to help.
               </p>
