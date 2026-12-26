@@ -689,7 +689,7 @@ export default function ProductsClientContainer({ initialProducts }: { initialPr
           />
         </div>
 
-        <div className="mx-auto relative z-10">
+        <div className="max-w-[1360px] mx-auto relative z-10">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-1.5 text-xs text-stone-500 font-jakarta font-medium mb-3 select-none">
             <Link href="/" className="hover:text-[#384401] transition-colors">Home</Link>
@@ -708,7 +708,7 @@ export default function ProductsClientContainer({ initialProducts }: { initialPr
 
       {/* ── Filter Toolbar ── */}
       <section className="py-3 px-6 md:px-12 lg:px-18 border-b border-[#eeddb9]/40 sticky top-[72px] z-40 bg-[#FDFBF7]/95 backdrop-blur-sm">
-        <div className="mx-auto flex flex-wrap items-center gap-2.5">
+        <div className="max-w-[1360px] mx-auto flex flex-wrap items-center gap-2.5">
 
           {/* All Products button */}
           <button
@@ -786,7 +786,7 @@ export default function ProductsClientContainer({ initialProducts }: { initialPr
       />
 
       {/* Catalog Grouped Grid */}
-      <main className="py-8 px-6 md:px-12 lg:px-18 mx-auto min-h-[60vh] pb-20">
+      <main className="py-8 px-6 md:px-12 lg:px-18 max-w-[1360px] mx-auto min-h-[60vh] pb-20">
         {categoriesToRender.length === 0 ? (
           /* Empty state */
           <div className="flex flex-col items-center justify-center py-28 text-center">

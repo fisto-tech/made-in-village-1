@@ -180,8 +180,8 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'About Us', href: '/about' },
     { label: 'Products', href: '/products', hasDropdown: true },
+    { label: 'About Us', href: '/about' },
     { label: 'Contact Us', href: '/contact' },
   ];
 
