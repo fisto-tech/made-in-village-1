@@ -14,7 +14,7 @@ export default function CertificationSection() {
   return (
     <section
       id="certifications"
-      className="w-full pt-12 md:pt-16 bg-white overflow-hidden"
+      className="w-full pt-6 md:pt-8 bg-white overflow-hidden"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2

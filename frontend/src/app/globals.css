@@ -27,6 +27,12 @@
     --font-jakarta: var(--font-jakarta), sans-serif;
 }
 
+.font-poetsen,
+[style*="Poetsen One"] {
+    font-family: var(--font-poetsen), "Poetsen One", sans-serif;
+    font-weight: 400 !important;
+}
+
 /* ── Base ───────────────────────────────────────────────────────────────── */
 html,
 body {

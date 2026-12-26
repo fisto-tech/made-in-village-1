@@ -72,7 +72,7 @@ export default function AboutPage() {
           src="/images/about-us/our-story-bg-leaf.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:block absolute left-[8%] top-[160px] w-[520px] opacity-80 object-contain"
+          className="pointer-events-none select-none hidden md:block absolute left-[13%] top-[160px] w-[520px] opacity-80 object-contain"
         />
 
         <div className="max-w-[1440px] mx-auto relative z-10">

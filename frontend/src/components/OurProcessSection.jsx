@@ -55,7 +55,7 @@ export default function OurProcessSection() {
   return (
     <section
       id="our-process"
-      className="w-full py-10 md:py-12 px-4 sm:px-6 lg:px-8 bg-white text-[#2c1f14] overflow-hidden"
+      className="w-full pt-10 pb-6 px-4 sm:px-6 lg:px-8 bg-white text-[#2c1f14] overflow-hidden"
     >
       <div className="max-w-[1320px] mx-auto">
         {/* Centered Header */}
@@ -155,7 +155,9 @@ export default function OurProcessSection() {
                   <img
                     src={step.image}
                     alt={step.title}
-                    className="max-h-full max-w-[95%] object-contain"
+                    className={`max-h-full max-w-[95%] object-contain ${
+                      step.number === '02' ? 'scale-110 origin-top' : ''
+                    }`}
                   />
                 </div>
               </div>
