@@ -81,24 +81,27 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="w-full bg-[#fdfaf3] pt-18 pb-48 md:pb-64 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      className="w-full bg-[#fdf6e7] pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden -mt-[3%]"
       style={{
-        backgroundImage: "url('/images/testimonial-section/testimonial-section-bg.webp')",
+        backgroundImage: "url('/images/testimonials-bg.webp')",
         backgroundSize: 'cover',
-        backgroundPosition: 'bottom center',
-        marginTop: "-3%",
+        backgroundPosition: 'center',
       }}
     >
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
-        <div className="text-center mb-3 reveal">
-          <span className="text-[#8B5A3C] font-body text-xs md:text-sm font-bold tracking-[0.25em] uppercase block mb-3">
-            What Our Customers Says
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-poetsen leading-tight mb-4">
-            <span className="text-[#C56C4F]">Trusted</span> <span className="text-[#384401]">by Families,</span> <span className="text-[#C56C4F]">Love</span> <span className="text-[#384401]">Every Day</span>
+        <div className="text-center mb-6 md:mb-8 reveal">
+          <p
+            className="text-[#1a110a] text-2xl sm:text-3xl mb-1"
+            style={{ fontFamily: "'Midable', 'Splash', cursive" }}
+          >
+            What Our Customers Say
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-poetsen leading-tight mb-3">
+            <span className="text-[#384401]">Trusted by Families,</span>{' '}
+            <span className="text-[#b85a3a]">Love Every Day</span>
           </h2>
-          <p className="text-[#6d5e50] font-body text-sm sm:text-base max-w-xl mx-auto">
+          <p className="text-[#4a4035] font-body text-sm sm:text-base max-w-3xl mx-auto">
             Real Stories from real People who choose natural goodness for their families.
           </p>
         </div>
@@ -106,9 +109,8 @@ export default function TestimonialsSection() {
         {/* Pinned Note Cards Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1 lg:gap-4 relative z-10">
           {testimonials.map((test, index) => {
-            // Apply slight random-like rotations for realism (using deterministic index values)
-            const rotations = ['-rotate-1', 'rotate-1.5', '-rotate-1.5', 'rotate-1'];
-            const rot = rotations[index % rotations.length];
+            // Keep cards level and cleanly aligned
+            const rot = '';
 
             return (
               <div
@@ -158,6 +160,16 @@ export default function TestimonialsSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* Decorative Vine Curve below cards */}
+        <div className="w-full max-w-[980px] mx-auto -mt-12 sm:-mt-16 md:-mt-20 relative z-0 pointer-events-none select-none overflow-hidden">
+          <img
+            src="/images/testimonial-curve.webp"
+            alt=""
+            aria-hidden="true"
+            className="w-full max-h-[100px] sm:max-h-[130px] md:max-h-[150px] object-contain mx-auto"
+          />
         </div>
       </div>
     </section>

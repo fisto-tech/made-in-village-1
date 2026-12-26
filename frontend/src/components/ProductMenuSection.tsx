@@ -8,6 +8,29 @@ import { ArrowRight, LayoutGrid, Star, ShoppingCart, Minus, Plus } from 'lucide-
 import { PRODUCTS } from '@/data/products-list';
 import { getVariantPrice, getVariantOriginalPrice } from '@/lib/variantPrice';
 
+const CATEGORY_ICONS: Record<string, string> = {
+  malt: '/images/categories/malt.webp',
+  'natural health mix': '/images/categories/nutrition-health-mix.webp',
+  'nutrition health mix': '/images/categories/nutrition-health-mix.webp',
+  'health mix': '/images/categories/nutrition-health-mix.webp',
+  millet: '/images/categories/millet.webp',
+  millets: '/images/categories/millet.webp',
+  'millet flour': '/images/categories/millet-flour.webp',
+  'millet flours': '/images/categories/millet-flour.webp',
+  flour: '/images/categories/millet-flour.webp',
+  'millet tiffin mix': '/images/categories/millet-tiffin-mix.webp',
+  'millet noodles': '/images/categories/millet-noodles.webp',
+  rice: '/images/categories/rice.webp',
+  'natural sugar': '/images/categories/natural-sugar.webp',
+  'millet cookies': '/images/categories/millet-cookies.webp',
+  snacks: '/images/categories/snacks.webp',
+};
+
+function getCategoryIcon(category: string): string {
+  const key = category.trim().toLowerCase();
+  return CATEGORY_ICONS[key] || '/images/categories/millet.webp';
+}
+
 const CATEGORY_SUBTITLES: Record<string, string> = {
   Malt: 'Traditional Malt Drinks for Natural Energy',
   'Natural Health Mix': 'Wholesome Health Mixes for Daily Nutrition',
@@ -64,35 +87,54 @@ export default function ProductMenuSection() {
   return (
     <section
       id="product-menu"
-      className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-[#fbf6ea] text-[#2c1f14] relative overflow-hidden"
+      className="w-full pt-10 pb-10 px-4 sm:px-6 lg:px-8 bg-[#fbf6ea] text-[#2c1f14] relative overflow-hidden"
     >
-      <div className="w-full mx-auto max-w-[92%] xl:max-w-[85%] relative z-10">
+      {/* Decorative Grain Sack (Bottom Left) */}
+      <img
+        src="/images/product-section/grain-sack.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden md:block absolute left-0 bottom-0 w-48 lg:w-56 z-20 object-contain object-left-bottom"
+      />
+
+      {/* Decorative Paddy Stalk (Bottom Right) */}
+      <img
+        src="/images/product-section/paddy-stalk.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden md:block absolute right-0 bottom-0 w-44 lg:w-56 z-10 object-contain object-right-bottom"
+      />
+
+      <div className="w-full mx-auto max-w-[1260px] relative z-10">
         {/* Centered Header */}
-        <div className="text-center mb-12">
-          <p className="text-lg sm:text-xl font-bold italic text-[#2c1f14] mb-1">
+        <div className="text-center mb-6">
+          <p
+            className="text-xl sm:text-2xl lg:text-[32px] text-[#462617] leading-tight mb-0"
+            style={{ fontFamily: "'Midable', 'Splash', cursive" }}
+          >
             Explore Our
           </p>
           <h2
-            className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#384401] leading-tight"
+            className="text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#384401] leading-tight"
             style={{ fontFamily: "'Poetsen One', sans-serif" }}
           >
             Village Goodness
           </h2>
-          <p className="text-sm sm:text-base text-[#5d5449] mt-2">
+          <p className="text-xs sm:text-sm text-[#5d5449] mt-1">
             Discover Healthy and Traditional Foods for Every Family.
           </p>
         </div>
 
         {/* Main 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-start">
           {/* Left Sidebar: Shop by Category */}
-          <aside className="bg-white rounded-[20px] overflow-hidden border border-[#eeddb9] shadow-sm">
-            <div className="bg-[#384401] text-white px-5 py-4 flex items-center gap-2.5 font-jakarta font-bold text-sm sm:text-base">
+          <aside className="relative bg-[#fdf8ee] rounded-[20px] border border-[#eeddb9] shadow-md">
+            <div className="bg-[#384401] text-white px-5 py-3.5 flex items-center gap-2.5 font-jakarta font-bold text-sm sm:text-[15px] rounded-t-[20px]">
               <LayoutGrid className="w-4 h-4 shrink-0" />
               <span>Shop by Category</span>
             </div>
 
-            <div className="divide-y divide-[#f3ead6]">
+            <div className="py-2 pb-5 px-2.5 flex flex-col gap-1">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
@@ -100,13 +142,17 @@ export default function ProductMenuSection() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`w-full flex items-center gap-3 px-5 py-3.5 text-left text-sm font-jakarta font-semibold transition-colors cursor-pointer ${
+                    className={`w-full h-11 flex items-center gap-4 px-3 rounded-xl text-left text-[14px] font-jakarta font-bold transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[#fde7a5] text-[#2c1f14]'
-                        : 'bg-white text-[#463a2e] hover:bg-[#faf4e6]'
+                        : 'bg-transparent text-[#3d352e] hover:bg-[#faf0d7]'
                     }`}
                   >
-                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#384401]/70" />
+                    <img
+                      src={getCategoryIcon(cat)}
+                      alt={cat}
+                      className="w-9 h-9 scale-[1.45] object-contain shrink-0"
+                    />
                     <span className="truncate">{cat}</span>
                   </button>
                 );
@@ -117,7 +163,7 @@ export default function ProductMenuSection() {
           {/* Right Area: Active Category Header + 3 Product Cards */}
           <div className="min-w-0">
             {/* Category Header Row */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2">
               <div className="flex flex-wrap items-center gap-3">
                 <h3
                   className="text-2xl sm:text-3xl font-bold text-[#384401]"
@@ -178,12 +224,12 @@ export default function ProductMenuSection() {
                     className="bg-[#FAF4E6] rounded-[22px] overflow-hidden border border-[#eeddb9] shadow-sm flex flex-col relative transition-all duration-300 hover:shadow-md cursor-pointer"
                   >
                     {/* Product Image */}
-                    <div className="w-full h-[220px] sm:h-[230px] relative overflow-hidden bg-[#e8ccb2]">
+                    <div className="w-full h-[215px] sm:h-[230px] relative overflow-hidden bg-[#dfbda2]">
                       <Image
-                        src="/images/hero-banner-banana-malt.webp"
+                        src="/images/products/banana-baby-malt-card.webp"
                         alt={product.name}
                         fill
-                        className="object-cover object-center"
+                        className="object-cover object-top"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
 
@@ -195,7 +241,7 @@ export default function ProductMenuSection() {
 
                     {/* Product Info with Torn Paper Background */}
                     <div
-                      className="flex flex-col flex-grow px-4 pb-4 pt-9 relative z-20 -mt-8 bg-cover bg-no-repeat bg-top"
+                      className="flex flex-col flex-grow px-4 pb-4 pt-16 relative z-20 -mt-16 bg-cover bg-no-repeat bg-top"
                       style={{
                         backgroundImage:
                           "url('/images/product-section/bottom-paper-texture.webp')",
@@ -249,17 +295,18 @@ export default function ProductMenuSection() {
                       </div>
 
                       {/* Weight & Qty Row */}
-                      <div className="flex items-center justify-between gap-1.5 mb-3.5">
-                        <div className="flex items-center gap-1">
-                          <span className="text-[#1a110a] font-jakarta text-[11px] font-bold mr-0.5">
+                      <div className="flex items-center justify-between gap-2 mb-4 flex-nowrap">
+                        <div className="flex items-center gap-1 min-w-0">
+                          <span className="text-[#1a110a] font-jakarta text-[11px] font-bold whitespace-nowrap shrink-0">
                             Weight:
                           </span>
-                          <div className="flex gap-1">
+                          <div className="flex items-center gap-1">
                             {weights.map((w: any) => {
                               const wName =
                                 typeof w === 'object' && w !== null && w.weight
                                   ? w.weight
                                   : w;
+                              const label = String(wName).replace(/\s+/g, '');
                               return (
                                 <button
                                   key={wName}
@@ -268,20 +315,20 @@ export default function ProductMenuSection() {
                                     e.stopPropagation();
                                     handleWeightChange(product.id, wName);
                                   }}
-                                  className={`px-1.5 py-0.5 text-[10px] font-jakarta font-semibold rounded border transition-all cursor-pointer ${
+                                  className={`px-1.5 py-0.5 text-[10px] leading-tight font-jakarta font-semibold rounded-md border whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                                     currentWeight === wName
                                       ? 'bg-[#ede2d3] border-[#cbb396] text-[#3e2c1c]'
                                       : 'bg-white border-[#ebdcc1] text-[#6d5e50] hover:bg-[#fcfbf9]'
                                   }`}
                                 >
-                                  {wName}
+                                  {label}
                                 </button>
                               );
                             })}
                           </div>
                         </div>
 
-                        <div className="flex items-center bg-white border border-[#d2c9b4] rounded h-6 px-1 shrink-0">
+                        <div className="flex items-center justify-between bg-white border border-[#d2c9b4] rounded-lg h-7 px-1.5 gap-1 shrink-0">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -290,9 +337,9 @@ export default function ProductMenuSection() {
                             }}
                             className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer"
                           >
-                            <Minus className="w-2.5 h-2.5" />
+                            <Minus className="w-3 h-3" />
                           </button>
-                          <span className="font-jakarta text-[11px] font-bold text-[#1a110a] mx-1.5">
+                          <span className="font-jakarta text-xs font-bold text-[#1a110a] min-w-[14px] text-center">
                             {currentQty}
                           </span>
                           <button
@@ -303,7 +350,7 @@ export default function ProductMenuSection() {
                             }}
                             className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer"
                           >
-                            <Plus className="w-2.5 h-2.5" />
+                            <Plus className="w-3 h-3" />
                           </button>
                         </div>
                       </div>

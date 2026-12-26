@@ -1,138 +1,181 @@
-import Link from 'next/link';
+'use client';
+
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Sprout, HeartHandshake, Sun, Award, ArrowRight } from 'lucide-react';
+import {
+  Target,
+  Eye,
+  Gem,
+  Leaf,
+  FlaskConical,
+  Wheat,
+  HeartPulse,
+  Sprout,
+} from 'lucide-react';
 
-export const metadata = {
-  title: 'About Us | Made in Village',
-  description:
-    'Learn about Made in Village — our rural roots, traditional small-batch preparation, and commitment to honest, chemical-free nourishment.',
-};
+const PILLARS = [
+  {
+    title: 'Our Mission',
+    description:
+      'To deliver wholesome, traditional foods that support healthy and happy living.',
+    Icon: Target,
+  },
+  {
+    title: 'Our Vision',
+    description:
+      'To be a trusted household brand for natural, village-inspired food products.',
+    Icon: Eye,
+  },
+  {
+    title: 'Our Values',
+    description:
+      'Purity, quality, sustainability, and a deep respect for our farming communities.',
+    Icon: Gem,
+  },
+];
 
-const VALUES = [
-  {
-    icon: Sprout,
-    title: 'Direct from Village Farms',
-    description:
-      'We partner directly with small-scale growers who cultivate bananas, millets, and tubers using time-tested natural methods.',
-  },
-  {
-    icon: Sun,
-    title: 'Sun-Dried & Stone-Ground',
-    description:
-      'Every batch is gently sun-dried and stone-ground to lock in natural micronutrients, aroma, and authentic flavor.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Zero Shortcuts',
-    description:
-      'No artificial colors, no refined sugars, and no synthetic preservatives—only pure ingredients your family can trust.',
-  },
-  {
-    icon: Award,
-    title: 'Empowering Rural Families',
-    description:
-      'Every jar you bring home supports fair livelihoods for village women and farming communities.',
-  },
+const WHY_CHOOSE = [
+  { label: '100%\nNatural', Icon: Leaf },
+  { label: 'No\nPreservatives', Icon: FlaskConical },
+  { label: 'Traditional\nRecipes', Icon: Wheat },
+  { label: 'Healthy &\nNutritious', Icon: HeartPulse },
+  { label: 'Trusted\nQuality', Icon: Sprout },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#fcf9f2] text-[#3d2b1f]">
+    <main className="relative w-full min-h-screen bg-[#faf3e5] text-[#2c1f14]">
       <Navbar />
 
-      <main className="flex-1 pt-24">
-        {/* Hero Banner */}
-        <section className="px-6 md:px-12 py-16 md:py-24 bg-[#FAF6EE] border-b border-[#eeddb9]/60">
-          <div className="max-w-5xl mx-auto text-center space-y-6">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#4f5a30]/10 text-[#4f5a30] text-xs font-bold uppercase tracking-[0.2em]">
-              Our Story
-            </span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-[#3d2b1f] leading-tight">
-              Crafted in Villages, Made for Everyday Wellness
+      {/* 1. Hero Section */}
+      <section
+        className="relative w-full min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] flex items-center pt-16 overflow-hidden bg-[#fdf3d7]"
+        style={{
+          backgroundImage: "url('/images/about-us/about-us-hero-bg.webp')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12 py-12 relative z-10">
+          <div className="max-w-lg">
+            <h1
+              className="text-4xl sm:text-5xl lg:text-[64px] font-bold text-[#384401] leading-tight mb-3"
+              style={{ fontFamily: "'Poetsen One', sans-serif" }}
+            >
+              About Us
             </h1>
-            <p className="font-body text-base md:text-lg text-[#5d5449] max-w-2xl mx-auto leading-relaxed">
-              Made in Village began with a simple belief: the most nourishing foods don&apos;t come
-              from factories—they come from patient hands, fertile soil, and recipes passed down
-              through generations.
+            <p className="font-jakarta text-lg sm:text-xl lg:text-2xl text-[#2c1f14] leading-snug">
+              Rooted in Tradition,
+              <br />
+              <span className="font-bold">Committed to Goodness.</span>
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Story Split Section */}
-        <section className="px-6 md:px-12 py-16 md:py-20">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="rounded-3xl overflow-hidden border border-[#eeddb9] shadow-lg bg-white">
+      {/* 2. Our Story + Mission / Vision / Values */}
+      <section className="relative w-full py-14 md:py-20 px-6 sm:px-10 lg:px-12 bg-[#faf3e5] overflow-hidden">
+        {/* Subtle decorative leaf watermark */}
+        <img
+          src="/images/about-us/our-story-bg-leaf.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:block absolute left-[28%] bottom-6 w-64 opacity-60 object-contain"
+        />
+
+        <div className="max-w-[1240px] mx-auto relative z-10">
+          {/* Our Story Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-14 md:mb-16">
+            <div className="max-w-lg">
+              <h2
+                className="text-3xl sm:text-4xl font-bold text-[#384401] mb-4"
+                style={{ fontFamily: "'Poetsen One', sans-serif" }}
+              >
+                Our Story
+              </h2>
+              <p className="font-jakarta text-sm sm:text-base text-[#3d352e] leading-relaxed">
+                Made in Village was born from a simple belief &ndash; to bring the authentic taste
+                and purity of traditional, village-grown foods to modern homes. We work closely
+                with local farmers, follow time-tested methods, and ensure every product retains
+                its natural goodness.
+              </p>
+            </div>
+
+            <div className="flex justify-center lg:justify-end">
               <img
-                src="/images/our-process.webp"
-                alt="Traditional village preparation"
-                className="w-full h-[380px] object-cover"
+                src="/images/about-us/our-story-image.webp"
+                alt="Traditional stone grinding in our village"
+                className="w-full max-w-[520px] h-auto object-contain"
               />
             </div>
-
-            <div className="space-y-5">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#3d2b1f]">
-                From Humble Kitchens to Your Table
-              </h2>
-              <p className="font-body text-[#5d5449] leading-relaxed">
-                What started as a small family initiative to prepare clean, wholesome malts for our
-                own children quickly grew into a community-driven movement. Today, we work closely
-                with local farmers and village artisans to bring you nutrient-rich blends that taste
-                just like home.
-              </p>
-              <p className="font-body text-[#5d5449] leading-relaxed">
-                Whether it&apos;s our signature Banana Baby Malt or our hearty Sweet Potato Malt,
-                every jar is tested for purity and packed fresh in small batches.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#4f5a30] hover:bg-[#3f4825] text-[#fcf9f2] text-sm font-semibold tracking-wide transition-colors"
-                >
-                  Explore Our Products
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
           </div>
-        </section>
 
-        {/* Values Grid */}
-        <section className="px-6 md:px-12 py-16 bg-[#FAF6EE] border-t border-[#eeddb9]/60">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#3d2b1f]">
-                What We Stand For
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {VALUES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="p-6 rounded-2xl bg-white border border-[#eeddb9]/70 shadow-sm space-y-3"
+          {/* Mission | Vision | Values Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-[#dfd1b5]">
+            {PILLARS.map(({ title, description, Icon }) => (
+              <div
+                key={title}
+                className="flex items-start gap-4 md:px-8 first:md:pl-0 last:md:pr-0"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#f4e6c3] text-[#8c5a2b] flex items-center justify-center shrink-0 mt-1">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3
+                    className="text-xl sm:text-2xl font-bold text-[#3d2314] mb-1.5"
+                    style={{ fontFamily: "'Poetsen One', sans-serif" }}
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#4f5a30]/10 text-[#4f5a30] flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-display text-xl font-bold text-[#3d2b1f]">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-sm text-[#5d5449] leading-relaxed">
-                      {item.description}
-                    </p>
+                    {title}
+                  </h3>
+                  <p className="font-jakarta text-xs sm:text-sm text-[#4a4035] leading-relaxed">
+                    {description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Why Choose Made in Village? */}
+      <section
+        className="relative w-full min-h-[420px] md:min-h-[480px] lg:min-h-[540px] flex items-center bg-white overflow-hidden"
+        style={{
+          backgroundImage: "url('/images/about-us/why-choose-image.webp')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'bottom center',
+        }}
+      >
+        <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-10 lg:px-12 py-12 md:py-16 relative z-10">
+          <div className="lg:ml-auto lg:w-[58%] text-center lg:text-left">
+            <h2
+              className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3d2314] leading-tight"
+              style={{ fontFamily: "'Poetsen One', sans-serif" }}
+            >
+              Why Choose Made in Village?
+            </h2>
+            <div className="w-24 h-1 bg-[#d8a24a] rounded-full mt-3 mb-8 mx-auto lg:mx-0" />
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 md:gap-0 md:divide-x md:divide-[#e2d4ba]">
+              {WHY_CHOOSE.map(({ label, Icon }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center text-center px-3"
+                >
+                  <div className="w-12 h-12 rounded-full bg-[#f4e6c3] text-[#384401] flex items-center justify-center mb-3 shadow-xs">
+                    <Icon className="w-5 h-5" />
                   </div>
-                );
-              })}
+                  <span className="font-jakarta text-xs sm:text-[13px] font-bold text-[#2c1f14] whitespace-pre-line leading-snug">
+                    {label}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
       <Footer />
-    </div>
+    </main>
   );
 }
-

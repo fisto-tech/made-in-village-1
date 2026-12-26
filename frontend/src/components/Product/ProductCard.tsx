@@ -165,7 +165,7 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
       {/* Product Image Area */}
       <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'aspect-square'}`} ref={videoWrapRef}>
         <img
-          src="/images/products/raagi-malt-pouch.jpg"
+          src="/images/products/banana-baby-malt-card.webp"
           alt={product.name}
           className="object-contain w-full h-full p-3 transition-transform duration-300 hover:scale-105"
         />

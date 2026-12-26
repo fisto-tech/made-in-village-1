@@ -7,11 +7,11 @@ export default function MaltBannerSection() {
   const router = useRouter();
 
   return (
-    <section className="w-full bg-[#fefdfd] py-10 px-4 sm:px-6 lg:px-8">
+    <section className="w-full bg-[#fefdfd] pt-8 pb-2 px-4 sm:px-6 lg:px-8">
       <div
-        className="max-w-7xl mx-auto relative min-h-[280px] md:min-h-[350px] lg:min-h-[420px] flex items-center py-6 md:py-10 px-8 sm:px-16 md:px-20 lg:px-24 mb-5 rounded-[28px] md:rounded-[38px] overflow-hidden"
+        className="max-w-7xl mx-auto relative min-h-[280px] md:min-h-[350px] lg:min-h-[420px] flex items-center py-6 md:py-10 px-8 sm:px-16 md:px-20 lg:px-24 rounded-[28px] md:rounded-[38px] overflow-hidden"
         style={{
-          backgroundImage: "url('/images/hero-banner-background.webp')",
+          backgroundImage: "url('/images/malt-banner-bg.webp')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

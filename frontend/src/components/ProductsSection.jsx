@@ -24,7 +24,7 @@ export default function ProductsSection() {
       price: 250,
       originalPrice: 330,
       discount: '14% OFF',
-      image: '/images/hero-banner-banana-malt.webp',
+      image: '/images/products/banana-baby-malt-card.webp',
       weights: ['250g', '500g', '1kg'],
       badge: 'BEST SELLER',
     },
@@ -38,7 +38,7 @@ export default function ProductsSection() {
       price: 250,
       originalPrice: 330,
       discount: '14% OFF',
-      image: '/images/hero-banner-banana-malt.webp',
+      image: '/images/products/banana-baby-malt-card.webp',
       weights: ['250g', '500g', '1kg'],
       badge: 'BEST SELLER',
     },
@@ -52,7 +52,7 @@ export default function ProductsSection() {
       price: 250,
       originalPrice: 330,
       discount: '14% OFF',
-      image: '/images/hero-banner-banana-malt.webp',
+      image: '/images/products/banana-baby-malt-card.webp',
       weights: ['250g', '500g', '1kg'],
       badge: 'BEST SELLER',
     },
@@ -66,7 +66,7 @@ export default function ProductsSection() {
       price: 250,
       originalPrice: 330,
       discount: '14% OFF',
-      image: '/images/hero-banner-banana-malt.webp',
+      image: '/images/products/banana-baby-malt-card.webp',
       weights: ['250g', '500g', '1kg'],
       badge: 'BEST SELLER',
     },
@@ -77,9 +77,9 @@ export default function ProductsSection() {
     if (dbProd) {
       return {
         ...sp,
-        price: dbProd.price,
-        originalPrice: dbProd.originalPrice,
-        discount: dbProd.discount,
+        price: dbProd.price || sp.price,
+        originalPrice: dbProd.originalPrice || sp.originalPrice,
+        discount: dbProd.discount || sp.discount,
         weights: dbProd.weights || sp.weights,
         badge: dbProd.badge || sp.badge,
         stock: dbProd.stock,
@@ -105,7 +105,7 @@ export default function ProductsSection() {
   return (
     <section
       id="products"
-      className="w-full pt-16 pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#fbf3df]"
+      className="w-full pt-20 pb-36 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#fbf3df]"
       style={{
         backgroundImage: "url('/images/product-section/top-selling-bg.webp')",
         backgroundSize: 'cover',
@@ -113,11 +113,11 @@ export default function ProductsSection() {
         backgroundRepeat: 'no-repeat',
       }}
     >
-      <div className="w-full mx-auto relative z-10 max-w-[90%] sm:max-w-[90%] min-[1700px]:max-w-[80%]">
+      <div className="w-full mx-auto relative z-10 max-w-[1360px]">
         {/* Section Heading */}
-        <div className="flex items-center justify-center mb-10 reveal">
+        <div className="flex items-center justify-center mb-14 reveal">
           <h2
-            className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#384401] text-center"
+            className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#384401] text-center"
             style={{ fontFamily: "'Poetsen One', sans-serif" }}
           >
             Top Selling Products
@@ -125,7 +125,7 @@ export default function ProductsSection() {
         </div>
 
         {/* 4-Column Product Cards */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-7 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-6 w-full">
           {displayProducts.map((product) => {
             const currentQty = quantities[product.id] || 1;
             const firstWeight =
@@ -159,10 +159,10 @@ export default function ProductsSection() {
               <div
                 key={product.id}
                 onClick={() => router.push(`/products/${product.id}`)}
-                className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-21px)] bg-[#FAF4E6] rounded-[22px] overflow-hidden border border-[#eeddb9] shadow-sm flex flex-col relative z-20 transition-all duration-300 hover:shadow-md cursor-pointer"
+                className="w-full bg-[#FAF4E6] rounded-[22px] overflow-hidden border border-[#eeddb9] shadow-md flex flex-col relative z-20 transition-all duration-300 hover:shadow-lg cursor-pointer"
               >
                 {/* Product Image */}
-                <div className="w-full h-[220px] sm:h-[235px] relative overflow-hidden bg-[#e8ccb2]">
+                <div className="w-full h-[240px] sm:h-[260px] relative overflow-hidden bg-[#e8ccb2]">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -173,7 +173,7 @@ export default function ProductsSection() {
 
                   {/* Best Seller Badge */}
                   {product.badge && (
-                    <div className="absolute top-3 left-0 bg-[#3a2a18] text-white text-[10px] font-jakarta font-bold pl-3.5 pr-4 py-1.5 rounded-r-full flex items-center gap-1.5 shadow-xs z-10">
+                    <div className="absolute top-4 left-0 bg-[#3a2a18] text-white text-[10px] font-jakarta font-bold pl-3.5 pr-4 py-2 rounded-r-lg flex items-center gap-1.5 shadow-sm z-10">
                       <Star className="w-3 h-3 fill-[#f3a847] text-[#f3a847]" />
                       {product.badge}
                     </div>
@@ -182,24 +182,24 @@ export default function ProductsSection() {
 
                 {/* Product Info with Torn Paper Background */}
                 <div
-                  className="flex flex-col flex-grow px-4 pb-4 pt-9 relative z-20 -mt-8 bg-cover bg-no-repeat bg-top"
+                  className="flex flex-col flex-grow px-4 pb-5 pt-20 relative z-20 -mt-20 bg-cover bg-no-repeat bg-top"
                   style={{
                     backgroundImage:
                       "url('/images/product-section/bottom-paper-texture.webp')",
                   }}
                 >
-                  <span className="text-[#6d5e50] font-jakarta text-[11px] font-medium mb-0.5">
+                  <span className="text-[#6d5e50] font-jakarta text-[11px] font-semibold mb-0.5">
                     {product.category}
                   </span>
-                  <h3 className="text-[#2c1f14] font-jakarta font-bold text-base mb-1">
+                  <h3 className="text-[#2c1f14] font-jakarta font-bold text-lg leading-snug mb-1">
                     {product.name}
                   </h3>
-                  <p className="text-[#6d5e50] font-jakarta text-[11px] leading-snug mb-2.5">
+                  <p className="text-[#6d5e50] font-jakarta text-[11px] leading-snug mb-3">
                     {product.description}
                   </p>
 
                   {/* Rating */}
-                  <div className="flex items-center gap-1 mb-2.5">
+                  <div className="flex items-center gap-1 mb-3">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
@@ -219,8 +219,8 @@ export default function ProductsSection() {
                   </div>
 
                   {/* Pricing */}
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="text-[#1a110a] font-jakarta font-bold text-xl">
+                  <div className="flex items-center gap-2 mb-3.5">
+                    <span className="text-[#1a110a] font-jakarta font-bold text-2xl leading-none">
                       ₹{currentPrice}
                     </span>
                     {hasDiscount && currentOriginalPrice > currentPrice && (
@@ -228,7 +228,7 @@ export default function ProductsSection() {
                         <span className="text-[#8e7e6f] font-jakarta text-xs line-through">
                           ₹{currentOriginalPrice}
                         </span>
-                        <span className="bg-[#e8e3d5] text-[#3e2c1c] font-jakarta text-[10px] font-bold px-1.5 py-0.5 rounded">
+                        <span className="bg-[#e8e3d5] text-[#3e2c1c] font-jakarta text-[10px] font-bold px-2 py-0.5 rounded">
                           {displayDiscount}
                         </span>
                       </>
@@ -236,17 +236,18 @@ export default function ProductsSection() {
                   </div>
 
                   {/* Weight selection and Qty Row */}
-                  <div className="flex items-center justify-between gap-1.5 mb-3.5">
-                    <div className="flex items-center gap-1">
-                      <span className="text-[#1a110a] font-jakarta text-[11px] font-bold mr-0.5">
+                  <div className="flex items-center justify-between gap-2 mb-4 flex-nowrap">
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="text-[#1a110a] font-jakarta text-[11px] font-bold whitespace-nowrap shrink-0">
                         Weight:
                       </span>
-                      <div className="flex gap-1">
+                      <div className="flex items-center gap-1">
                         {product.weights.map((w) => {
                           const wName =
                             typeof w === 'object' && w !== null && w.weight
                               ? w.weight
                               : w;
+                          const label = String(wName).replace(/\s+/g, '');
                           return (
                             <button
                               key={wName}
@@ -254,13 +255,13 @@ export default function ProductsSection() {
                                 e.stopPropagation();
                                 handleWeightChange(product.id, wName);
                               }}
-                              className={`px-1.5 py-0.5 text-[10px] font-jakarta font-semibold rounded border transition-all cursor-pointer ${
+                              className={`px-1.5 py-0.5 text-[10px] leading-tight font-jakarta font-semibold rounded-md border whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                                 currentWeight === wName
                                   ? 'bg-[#ede2d3] border-[#cbb396] text-[#3e2c1c]'
                                   : 'bg-white border-[#ebdcc1] text-[#6d5e50] hover:bg-[#fcfbf9]'
                               }`}
                             >
-                              {wName}
+                              {label}
                             </button>
                           );
                         })}
@@ -268,7 +269,7 @@ export default function ProductsSection() {
                     </div>
 
                     {/* Quantity selector */}
-                    <div className="flex items-center bg-white border border-[#d2c9b4] rounded h-6 px-1 shrink-0">
+                    <div className="flex items-center justify-between bg-white border border-[#d2c9b4] rounded-lg h-7 px-1.5 gap-1 shrink-0">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -276,9 +277,9 @@ export default function ProductsSection() {
                         }}
                         className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer"
                       >
-                        <Minus className="w-2.5 h-2.5" />
+                        <Minus className="w-3 h-3" />
                       </button>
-                      <span className="font-jakarta text-[11px] font-bold text-[#1a110a] mx-1.5">
+                      <span className="font-jakarta text-xs font-bold text-[#1a110a] min-w-[14px] text-center">
                         {currentQty}
                       </span>
                       <button
@@ -288,24 +289,24 @@ export default function ProductsSection() {
                         }}
                         className="w-4 h-4 flex items-center justify-center text-[#3e2c1c] hover:bg-[#ebdcc1]/40 rounded cursor-pointer"
                       >
-                        <Plus className="w-2.5 h-2.5" />
+                        <Plus className="w-3 h-3" />
                       </button>
                     </div>
                   </div>
 
                   {/* Actions buttons */}
-                  <div className="grid grid-cols-2 gap-2 mt-auto">
+                  <div className="grid grid-cols-2 gap-3 mt-auto">
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] text-xs font-jakarta font-bold py-2.5 rounded-md shadow-xs transition-colors cursor-pointer"
+                      className="bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] text-[13px] font-jakarta font-bold py-2.5 rounded-lg shadow-xs transition-colors cursor-pointer"
                     >
                       Buy Now
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="bg-[#384401] hover:bg-[#2b3501] text-white text-xs font-jakarta font-bold py-2.5 rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                      className="bg-[#384401] hover:bg-[#2b3501] text-white text-[13px] font-jakarta font-bold py-2.5 rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                     >
-                      <ShoppingCart className="w-3.5 h-3.5" />
+                      <ShoppingCart className="w-4 h-4" />
                       Add to Cart
                     </button>
                   </div>
@@ -315,20 +316,6 @@ export default function ProductsSection() {
           })}
         </div>
 
-        {/* Pagination Dots */}
-        <div className="flex items-center justify-center gap-2.5 mt-12">
-          {[0, 1, 2, 3].map((dot) => (
-            <button
-              key={dot}
-              type="button"
-              aria-label={`Page ${dot + 1}`}
-              onClick={() => setActiveDot(dot)}
-              className={`w-3 h-3 rounded-full transition-colors cursor-pointer ${
-                activeDot === dot ? 'bg-[#384401]' : 'bg-[#b8b8b8] hover:bg-[#8e8e8e]'
-              }`}
-            />
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -55,6 +55,29 @@ function PhaseIndicator({ phase }: { phase: string }) {
   );
 }
 
+const CATEGORY_ICONS: Record<string, string> = {
+  malt: '/images/categories/malt.webp',
+  'natural health mix': '/images/categories/nutrition-health-mix.webp',
+  'nutrition health mix': '/images/categories/nutrition-health-mix.webp',
+  'health mix': '/images/categories/nutrition-health-mix.webp',
+  millet: '/images/categories/millet.webp',
+  millets: '/images/categories/millet.webp',
+  'millet flour': '/images/categories/millet-flour.webp',
+  'millet flours': '/images/categories/millet-flour.webp',
+  flour: '/images/categories/millet-flour.webp',
+  'millet tiffin mix': '/images/categories/millet-tiffin-mix.webp',
+  'millet noodles': '/images/categories/millet-noodles.webp',
+  rice: '/images/categories/rice.webp',
+  'natural sugar': '/images/categories/natural-sugar.webp',
+  'millet cookies': '/images/categories/millet-cookies.webp',
+  snacks: '/images/categories/snacks.webp',
+};
+
+function getCategoryIcon(category: string): string {
+  const key = category.trim().toLowerCase();
+  return CATEGORY_ICONS[key] || '/images/categories/millet.webp';
+}
+
 const getInitials = (user: any) => {
   if (!user) return '';
   if (user.name) {
@@ -88,10 +111,42 @@ export default function Navbar({
   const [mounted, setMounted] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
   const [showProductsMenu, setShowProductsMenu] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
+
+  const searchSuggestions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return PRODUCTS.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
+    ).slice(0, 8);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setShowSearchSuggestions(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowSearchSuggestions(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const categoryMap = useMemo(() => {
     const map: Record<string, typeof PRODUCTS> = {};
@@ -125,8 +180,8 @@ export default function Navbar({
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'Products', href: '/products', hasDropdown: true },
     { label: 'About Us', href: '/about' },
+    { label: 'Products', href: '/products', hasDropdown: true },
     { label: 'Contact Us', href: '/contact' },
   ];
 
@@ -236,9 +291,14 @@ export default function Navbar({
                               <Link
                                 href={`/products?category=${encodeURIComponent(cat)}`}
                                 onClick={() => setShowProductsMenu(false)}
-                                className="flex-1 truncate"
+                                className="flex-1 flex items-center gap-2.5 min-w-0"
                               >
-                                {cat}
+                                <img
+                                  src={getCategoryIcon(cat)}
+                                  alt=""
+                                  className="w-7 h-7 object-contain shrink-0"
+                                />
+                                <span className="truncate">{cat}</span>
                               </Link>
                               <ChevronRight className={`w-4 h-4 shrink-0 ml-2 transition-transform duration-150 ${isHovered ? 'translate-x-0.5 text-[#384401]' : 'opacity-50'}`} />
                             </div>
@@ -260,7 +320,6 @@ export default function Navbar({
                               className="group/item flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-stone-800 hover:bg-[#fef7f1] hover:text-[#384401] rounded-lg transition-colors"
                             >
                               <span className="truncate">{prod.name}</span>
-                              <ChevronRight className="w-4 h-4 shrink-0 ml-3 text-stone-400 group-hover/item:text-[#384401] group-hover/item:translate-x-0.5 transition-all" />
                             </Link>
                           ))}
                         </div>
@@ -282,20 +341,94 @@ export default function Navbar({
       </nav>
 
       {/* Search Bar (Desktop) */}
-      <form
-        onSubmit={handleSearchSubmit}
-        className="hidden lg:flex items-center gap-2.5 bg-white border border-black/25 rounded-full px-4 py-2 w-[260px] xl:w-[320px] shrink-0 focus-within:border-[#f7c331] transition-colors"
-      >
-        <Search className="w-4 h-4 text-stone-500 shrink-0" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search for products..."
-          aria-label="Search for products"
-          className="w-full bg-transparent text-sm text-black placeholder:text-stone-400 focus:outline-none font-normal"
-        />
-      </form>
+      <div ref={searchContainerRef} className="hidden lg:block relative w-[260px] xl:w-[320px] shrink-0">
+        <form
+          onSubmit={(e) => {
+            setShowSearchSuggestions(false);
+            handleSearchSubmit(e);
+          }}
+          className="flex items-center gap-2.5 bg-white border border-black/25 rounded-full px-4 py-2 w-full focus-within:border-[#f7c331] transition-colors"
+        >
+          <Search className="w-4 h-4 text-stone-500 shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setShowSearchSuggestions(true);
+            }}
+            onFocus={() => {
+              if (searchQuery.trim().length > 0) {
+                setShowSearchSuggestions(true);
+              }
+            }}
+            placeholder="Search for products..."
+            aria-label="Search for products"
+            className="w-full bg-transparent text-sm text-black placeholder:text-stone-400 focus:outline-none font-normal"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setShowSearchSuggestions(false);
+              }}
+              aria-label="Clear search"
+              className="text-stone-400 hover:text-stone-700 transition-colors shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </form>
+
+        {showSearchSuggestions && searchQuery.trim().length > 0 && (
+          <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-[#eeddb9] rounded-2xl shadow-2xl overflow-hidden z-[210]">
+            {searchSuggestions.length > 0 ? (
+              <div
+                data-lenis-prevent
+                onWheel={(e) => e.stopPropagation()}
+                className="flex flex-col max-h-[360px] overflow-y-auto overscroll-contain py-1.5"
+              >
+                {searchSuggestions.map((product) => (
+                  <Link
+                    key={product.id}
+                    href={`/products/${product.id}`}
+                    onClick={() => {
+                      setShowSearchSuggestions(false);
+                      setSearchQuery('');
+                    }}
+                    className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[#fef7f1] transition-colors border-b border-stone-100 last:border-b-0"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-stone-900 truncate">
+                        {product.name}
+                      </p>
+                      <p className="text-xs text-stone-500 truncate">
+                        {product.category}
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold text-[#384401] shrink-0">
+                      ₹{product.price}
+                    </span>
+                  </Link>
+                ))}
+                <Link
+                  href={`/products?search=${encodeURIComponent(searchQuery.trim())}`}
+                  onClick={() => setShowSearchSuggestions(false)}
+                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-[#384401] bg-[#fef7f1] hover:bg-[#f7c331]/25 transition-colors border-t border-[#eeddb9]/60"
+                >
+                  <span>View all results for &ldquo;{searchQuery.trim()}&rdquo;</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            ) : (
+              <div className="px-4 py-4 text-center text-sm text-stone-500">
+                No products found for &ldquo;{searchQuery.trim()}&rdquo;
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Divider before Right Icons */}
       <div className="hidden lg:block h-9 w-[1px] bg-black/40 shrink-0" />

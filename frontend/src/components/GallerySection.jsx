@@ -1,239 +1,218 @@
-import Image from 'next/image';
-import { useState, useRef, useEffect } from 'react';
-import { Play, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useApp } from '@/lib/context/AppContext';
+'use client';
 
-const Youtube = (props) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    {...props}
-  >
-    <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.107C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.388.511a3.002 3.002 0 0 0-2.11 2.107C0 8.053 0 12 0 12s0 3.947.502 5.837a3.003 3.003 0 0 0 2.11 2.107c1.883.511 9.388.511 9.388.511s7.505 0 9.388-.511a3.002 3.002 0 0 0 2.11-2.107C24 15.947 24 12 24 12s0-3.947-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-  </svg>
-);
+import Image from 'next/image';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { Play, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useApp } from '@/lib/context/AppContext';
 
 // Helper to extract YouTube Video ID
 const getYouTubeId = (url) => {
   if (!url) return null;
-  const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+  const match = url.match(
+    /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i
+  );
   return match ? match[1] : null;
 };
 
 // Helper to get YouTube Thumbnail
 const getYouTubeThumbnail = (url) => {
   const id = getYouTubeId(url);
-  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '/images/product-section/product-placeholder-rimage.webp';
+  return id
+    ? `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+    : '/images/hero-banner-banana-malt.webp';
 };
+
+const FALLBACK_STORIES = [
+  {
+    id: 'story-1',
+    title: 'Traditional Food Preparation',
+    description: 'Slow brass-vessel roasting & stone-grinding in our village kitchen',
+    duration: '0:48',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  },
+  {
+    id: 'story-2',
+    title: 'Our Production Process',
+    description: 'Hygienic solar drying, sorting & freshness-sealed pouch packing',
+    duration: '0:52',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  },
+  {
+    id: 'story-3',
+    title: 'Traditional Food Preparation',
+    description: 'Slow brass-vessel roasting & stone-grinding in our village kitchen',
+    duration: '0:48',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  },
+  {
+    id: 'story-4',
+    title: 'Our Production Process',
+    description: 'Hygienic solar drying, sorting & freshness-sealed pouch packing',
+    duration: '0:52',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  },
+];
 
 export default function GallerySection() {
   const { galleryItems } = useApp();
-  const [activeMedia, setActiveMedia] = useState(null);
+  const [hoveredId, setHoveredId] = useState(null);
+  const [clickedId, setClickedId] = useState(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
   const scrollRef = useRef(null);
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
 
-  // Filter to only active YouTube items from DB
   const dbYouTubeItems = galleryItems
-    ? galleryItems.filter(item => item.type === 'youtube' && item.active !== false)
+    ? galleryItems.filter((item) => item.type === 'youtube' && item.active !== false)
     : [];
 
-  // Fallback to static YouTube items if DB has none
-  const displayItems = dbYouTubeItems.length > 0 ? dbYouTubeItems : [
-    { id: 1, title: 'Our Village Journey', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', type: 'youtube', display_order: 1 }
-  ];
+  const displayItems = dbYouTubeItems.length > 0 ? dbYouTubeItems : FALLBACK_STORIES;
 
-  // Intersection Observer to detect visibility
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   }, []);
 
-  // Autoplay sliding interval
   useEffect(() => {
-    if (!isVisible || displayItems.length <= 1) return;
-
-    const interval = setInterval(() => {
-      if (scrollRef.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-        
-        // If we are at the end, wrap back to the beginning
-        if (scrollLeft + clientWidth >= scrollWidth - 10) {
-          scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          // Scroll by one card's width + gap
-          const firstCard = scrollRef.current.children[0];
-          const cardWidth = firstCard ? firstCard.clientWidth : clientWidth / 4;
-          scrollRef.current.scrollTo({
-            left: scrollLeft + cardWidth + 24, // card width + gap-6
-            behavior: 'smooth'
-          });
-        }
-      }
-    }, 7000); // Auto-slide every 7 seconds
-
-    return () => clearInterval(interval);
-  }, [isVisible, displayItems]);
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [updateScrollButtons, displayItems.length]);
 
   const scroll = (direction) => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
-      const scrollAmount = clientWidth * 0.75;
-      scrollRef.current.scrollTo({
-        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: 'smooth'
-      });
-    }
+    if (!scrollRef.current) return;
+    const scrollAmount = scrollRef.current.clientWidth * 0.75;
+    scrollRef.current.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth',
+    });
   };
 
   return (
-    <section ref={sectionRef} id="gallery" className="w-full bg-[#fdebce] py-16 md:py-20 relative overflow-hidden">
-      {/* Import Google Font Splash */}
-      <link href="https://fonts.googleapis.com/css2?family=Splash&display=swap" rel="stylesheet" />
-
-      {/* Decorative leaf in top-right corner */}
-      <div className="absolute top-0 right-0 w-24 h-24 sm:w-36 sm:h-36 md:w-64 md:h-64 z-10 pointer-events-none animate-sway-2">
-        <Image
-          src="/images/gallery/gallery-leaf-image.webp"
-          alt="Decorative Leaf"
-          fill
-          className="object-contain object-right"
-          priority
-        />
-      </div>
-
-      {/* Header centered to match updated-homepage Figma */}
-      <div className="w-full mb-4 text-center px-4 relative z-10">
-        <p className="text-[#462617] text-2xl sm:text-3xl md:text-[38px] font-medium mb-1" style={{ fontFamily: "'Splash', cursive" }}>
+    <section
+      id="gallery"
+      className="w-full bg-[#fdf2da] py-12 md:py-16 relative overflow-hidden"
+    >
+      {/* Centered Header */}
+      <div className="w-full mb-8 text-center px-4 relative z-10">
+        <p
+          className="text-[#462617] text-2xl sm:text-3xl md:text-[34px] mb-1 leading-snug"
+          style={{ fontFamily: "'Midable', 'Splash', cursive" }}
+        >
           from soil to kitchen
         </p>
-        <h2 className="font-poetsen text-[#384401] text-3xl sm:text-4xl lg:text-[58px] leading-[1.2] font-normal">
+        <h2 className="font-poetsen text-[#384401] text-3xl sm:text-4xl lg:text-[48px] leading-[1.2] font-normal">
           A Taste of What We Stand For
         </h2>
-      </div>
-
-      {/* Subtitle centered below */}
-      <div className="w-full mb-10 md:mb-12 text-center px-4 relative z-10">
-        <p className="text-[#474747] font-body text-sm sm:text-base md:text-[20px] leading-relaxed max-w-4xl mx-auto">
+        <p className="text-[#474747] font-body text-sm sm:text-base mt-2.5 max-w-2xl mx-auto">
           Every Product Has a Story. Every Ingredient Has a Purpose.
         </p>
       </div>
 
-      <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 group/carousel">
-        {/* Navigation Buttons */}
+      {/* Slider Container */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 group/carousel">
+        {/* Prev / Next Arrows */}
         <button
+          type="button"
           onClick={() => scroll('left')}
-          className="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white/90 hover:bg-white text-stone-900 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all border border-stone-200 cursor-pointer md:opacity-0 md:group-hover/carousel:opacity-100"
+          disabled={!canScrollLeft}
           aria-label="Scroll Left"
+          className="absolute left-2 lg:-left-10 xl:-left-12 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-[#2c1f14] rounded-full flex items-center justify-center shadow-lg border border-stone-200 transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white/95"
         >
-          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
         <button
+          type="button"
           onClick={() => scroll('right')}
-          className="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white/90 hover:bg-white text-stone-900 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all border border-stone-200 cursor-pointer md:opacity-0 md:group-hover/carousel:opacity-100"
+          disabled={!canScrollRight}
           aria-label="Scroll Right"
+          className="absolute right-2 lg:-right-10 xl:-right-12 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 bg-white/95 hover:bg-white text-[#2c1f14] rounded-full flex items-center justify-center shadow-lg border border-stone-200 transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white/95"
         >
-          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+          <ChevronRight className="w-5 h-5" />
         </button>
 
-        {/* Carousel Container */}
-        <div 
+        {/* Scrollable Track */}
+        <div
           ref={scrollRef}
-          className="flex overflow-x-auto gap-6 scroll-smooth snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] py-4 px-1"
+          onScroll={updateScrollButtons}
+          className="flex overflow-x-auto gap-6 scroll-smooth snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] py-2 px-1"
         >
           {displayItems.map((item, idx) => {
+            const cardKey = item.id ?? idx;
             const videoId = getYouTubeId(item.url);
+            const thumb = item.thumbnail || getYouTubeThumbnail(item.url);
+            const duration = item.duration || (idx % 2 === 0 ? '0:48' : '0:52');
+            const description =
+              item.description ||
+              'Slow brass-vessel roasting & stone-grinding in our village kitchen';
+            const isPlaying = hoveredId === cardKey || clickedId === cardKey;
+            const isMuted = clickedId !== cardKey;
 
             return (
               <div
-                key={item.id || idx}
-                className="flex flex-col gap-3 flex-shrink-0 snap-center
-                  w-[80%]
-                  sm:w-[45%]
-                  lg:w-[30%]
-                  xl:w-[22%]
-                  min-w-[280px]"
+                key={cardKey}
+                onMouseEnter={() => setHoveredId(cardKey)}
+                onMouseLeave={() => setHoveredId((prev) => (prev === cardKey ? null : prev))}
+                onClick={() =>
+                  setClickedId((prev) => (prev === cardKey ? null : cardKey))
+                }
+                className="group relative shrink-0 snap-start w-[80%] sm:w-[46%] lg:w-[calc(25%-18px)] min-w-[260px] aspect-[3/4] rounded-[24px] overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer bg-black"
               >
-                {/* Video wrapper */}
-                <div className="relative w-full min-h-[500px] rounded-[39px] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_28px_55px_rgba(0,0,0,0.2)] hover:-translate-y-1 transition-all duration-300 border border-[#808080]/60 bg-black">
-                  {videoId ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playlist=${videoId}&loop=1&controls=0&modestbranding=1&rel=0`}
-                      className="w-full h-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      title={item.title}
-                    ></iframe>
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-white bg-stone-900">
-                      <span className="text-xs font-bold font-jakarta">Video Unplayable</span>
-                    </div>
-                  )}
-                </div>
+                {isPlaying && videoId ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=1&modestbranding=1&rel=0&playsinline=1`}
+                    className="absolute inset-0 w-full h-full border-0 z-20"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    title={item.title}
+                  />
+                ) : (
+                  <>
+                    {/* Full-bleed Thumbnail */}
+                    <img
+                      src={thumb}
+                      alt={item.title}
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
 
-                {/* Title below */}
-                <div className="px-2 font-jakarta text-center">
-                  <h4 className="text-xs font-black text-stone-900 uppercase tracking-widest truncate leading-tight">
-                    {item.title}
-                  </h4>
-                </div>
+                    {/* Bottom Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
+
+                    {/* Top Badges */}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-[11px] font-jakarta font-semibold">
+                        <Play className="w-3 h-3 fill-white" />
+                        {duration}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-[#f5c23b] text-[#2c1f14] text-[10px] font-jakarta font-extrabold tracking-wider uppercase">
+                        Story
+                      </span>
+                    </div>
+
+                    {/* Center Play Button */}
+                    <div className="absolute inset-0 flex items-center justify-center z-10">
+                      <div className="w-14 h-14 rounded-full bg-[#f5c23b] text-[#1a110a] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <Play className="w-6 h-6 fill-[#1a110a] ml-0.5" />
+                      </div>
+                    </div>
+
+                    {/* Bottom Title & Description */}
+                    <div className="absolute bottom-0 left-0 right-0 p-5 z-10 text-left">
+                      <h3 className="text-white font-poetsen text-lg leading-snug mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-white/85 font-jakarta text-xs leading-relaxed line-clamp-2">
+                        {description}
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
             );
           })}
         </div>
       </div>
-
-      {/* Lightbox / Video Player Modal */}
-      {activeMedia && (
-        <div 
-          className="fixed inset-0 z-[500] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"
-          onClick={() => setActiveMedia(null)}
-        >
-          <div 
-            className="w-full max-w-[1600px] relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button 
-              onClick={() => setActiveMedia(null)}
-              className="absolute -top-12 right-0 p-2 text-white hover:text-stone-300 bg-white/10 hover:bg-white/20 rounded-full transition-all cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="aspect-video w-full rounded-[24px] overflow-hidden bg-black border border-white/10 shadow-2xl">
-              {getYouTubeId(activeMedia.url) ? (
-                <iframe
-                  src={`https://www.youtube.com/embed/${getYouTubeId(activeMedia.url)}?autoplay=1`}
-                  className="w-full h-full border-0"
-                  allow="autoplay; encrypted-media"
-                  allowFullScreen
-                  title={activeMedia.title}
-                ></iframe>
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-white">
-                  <span className="text-sm font-bold">Unable to load video</span>
-                </div>
-              )}
-            </div>
-
-            <div className="text-white mt-4 text-center font-jakarta">
-              <h4 className="text-base font-extrabold uppercase tracking-widest">{activeMedia.title}</h4>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

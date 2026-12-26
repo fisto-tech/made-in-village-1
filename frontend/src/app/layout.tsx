@@ -3,6 +3,7 @@ import { Inter, Cormorant_Garamond, Fredoka, Poetsen_One, Plus_Jakarta_Sans } fr
 import "./globals.css";
 import GlobalScrollReveal from "@/components/GlobalScrollReveal";
 import BackToTop from "@/components/BackToTop";
+import SmoothScroll from "@/components/SmoothScroll";
 import { AppProvider } from "@/lib/context/AppContext";
 import NavigationProgress from "@/components/NavigationProgress";
 import Script from "next/script";
@@ -66,6 +67,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: '/images/figma/logo.png',
+    shortcut: '/images/figma/logo.png',
+    apple: '/images/figma/logo.png',
+  },
 };
 
 export default function RootLayout({
@@ -80,6 +86,7 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <NavigationProgress />
           </Suspense>
+          <SmoothScroll />
           <GlobalScrollReveal />
           <BackToTop />
           {children}

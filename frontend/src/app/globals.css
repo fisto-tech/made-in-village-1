@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@font-face {
+    font-family: "Midable";
+    src: url("/fonts/Midable.otf") format("opentype"),
+         url("/fonts/Midable.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ── Design Tokens ──────────────────────────────────────────────────────── */
 @theme {
     /* Colors */
