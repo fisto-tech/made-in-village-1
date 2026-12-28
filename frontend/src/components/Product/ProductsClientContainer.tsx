@@ -786,7 +786,8 @@ export default function ProductsClientContainer({ initialProducts }: { initialPr
       />
 
       {/* Catalog Grouped Grid */}
-      <main className="py-8 px-6 md:px-12 lg:px-18 max-w-[1360px] mx-auto min-h-[60vh] pb-20">
+      <main className="py-8 px-6 md:px-12 lg:px-18 min-h-[60vh] pb-20">
+        <div className="max-w-[1360px] mx-auto">
         {categoriesToRender.length === 0 ? (
           /* Empty state */
           <div className="flex flex-col items-center justify-center py-28 text-center">
@@ -837,6 +838,7 @@ export default function ProductsClientContainer({ initialProducts }: { initialPr
             );
           })
         )}
+        </div>
       </main>
 
       <Footer />

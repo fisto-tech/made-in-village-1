@@ -74,7 +74,7 @@ export default function ProductDetailPage({
 
   // Interactive State
   const [quantity, setQuantity] = useState(1);
-  const [selectedWeight, setSelectedWeight] = useState('500 g');
+  const [selectedWeight, setSelectedWeight] = useState('250 g');
   
   const weights = useMemo(() => {
     if (!product || !product.weights) return ['250 g', '500 g', '1 kg'];
@@ -83,13 +83,10 @@ export default function ProductDetailPage({
 
   useEffect(() => {
     if (product?.weights && product.weights.length > 0) {
-      const has500g = product.weights.find((w: any) => {
-        const str = (typeof w === 'object' && w !== null && w.weight) ? w.weight : w;
-        return str.replace(/\s+/g, '') === '500g';
-      });
-      const resolvedHas500g = (typeof has500g === 'object' && has500g !== null && has500g.weight) ? has500g.weight : has500g;
-      const fallback = (typeof product.weights[0] === 'object' && product.weights[0] !== null && product.weights[0].weight) ? product.weights[0].weight : product.weights[0];
-      setSelectedWeight(resolvedHas500g || fallback);
+      const firstWeight = (typeof product.weights[0] === 'object' && product.weights[0] !== null && product.weights[0].weight)
+        ? product.weights[0].weight
+        : product.weights[0];
+      setSelectedWeight(firstWeight);
     }
   }, [product]);
   
@@ -162,8 +159,40 @@ export default function ProductDetailPage({
     }
   };
 
-  const [activeTab, setActiveTab] = useState('recipes');
+  const [activeTab, setActiveTab] = useState('description');
   const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(0);
+
+  // Sync active tab with ?tab= query parameter (no page reload, shareable URLs)
+  useEffect(() => {
+    const slugToId: Record<string, string> = {
+      description: 'description',
+      benefits: 'ingredients',
+      ingredients: 'ingredients',
+      'how-to-use': 'recipes',
+      recipes: 'recipes',
+      reviews: 'reviews',
+      faq: 'faq',
+    };
+    const param = new URLSearchParams(window.location.search).get('tab')?.toLowerCase();
+    if (param && slugToId[param]) {
+      setActiveTab(slugToId[param]);
+    }
+  }, []);
+
+  const handleTabChange = (tabId: string) => {
+    setActiveTab(tabId);
+    const idToSlug: Record<string, string> = {
+      description: 'description',
+      ingredients: 'benefits',
+      recipes: 'how-to-use',
+      reviews: 'reviews',
+      faq: 'faq',
+    };
+    const slug = idToSlug[tabId] || tabId;
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', slug);
+    window.history.replaceState(null, '', url.toString());
+  };
   
   const router = useRouter();
   const [added, setAdded] = useState(false);
@@ -449,7 +478,8 @@ export default function ProductDetailPage({
     <div className="min-h-screen bg-[#FDFBF7] text-[#3E2C1C]">
       <Navbar />
 
-      <main className="pt-28 pb-20 px-4 md:px-12 lg:px-24 mx-auto">
+      <main className="pt-28 pb-4 px-4 md:px-12 lg:px-18">
+        <div className="max-w-[1360px] mx-auto">
         {/* Breadcrumbs */}
         <div className="flex items-center gap-1.5 text-xs text-stone-500 font-jakarta font-medium mb-6 select-none">
           <Link href="/" className="hover:text-[#384401] transition-colors">Home</Link>
@@ -512,18 +542,25 @@ export default function ProductDetailPage({
                 <span className="text-stone-505 text-xs font-semibold">({displayReviews} Reviews)</span>
               </div>
 
-              {/* Stock Status Badge */}
-              <div className="mb-5 flex items-center animate-fade-in">
+              {/* Stock Status */}
+              <div className="mb-5 flex items-center gap-2 font-jakarta text-xs">
                 {product && currentStock > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 text-xs font-bold rounded-full border border-emerald-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    In Stock ({currentStock} units left)
-                  </span>
+                  <>
+                    <svg className="w-3.5 h-3.5 text-[#384401] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span className="font-bold uppercase tracking-wider text-[#384401]">In stock</span>
+                    <span className="text-stone-400">·</span>
+                    <span className="text-stone-600 font-medium">{currentStock} left</span>
+                  </>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-red-50 text-red-800 text-xs font-bold rounded-full border border-red-250 animate-pulse">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                    Out of Stock
-                  </span>
+                  <>
+                    <svg className="w-3.5 h-3.5 text-[#9A3412] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    <span className="font-bold uppercase tracking-wider text-[#9A3412]">Out of stock</span>
+                  </>
                 )}
               </div>
 
@@ -541,27 +578,6 @@ export default function ProductDetailPage({
                 <span className="text-stone-500 text-xs mt-1 block">Inclusive of all taxes</span>
               </div>
 
-              {/* Key Quality Indicators Bar */}
-              <div className="flex flex-wrap items-center justify-between bg-[#FDF6E9] rounded-xl p-3 gap-3 mb-6 w-full">
-                {(product.benefits || ['Rich in Calcium', 'No Added Sugar', 'Made with Real Bananas']).map((benefit: any, idx: number) => {
-                  const benefitText = typeof benefit === 'object' && benefit !== null ? (benefit.title || '') : String(benefit);
-                  let iconSrc = "/images/products/details-page/icon-images/no-added-sugar.svg";
-                  const lowerText = benefitText.toLowerCase();
-                  if (lowerText.includes('calcium')) iconSrc = "/images/products/details-page/icon-images/rich-in-calcium.svg";
-                  else if (lowerText.includes('banana')) iconSrc = "/images/products/details-page/icon-images/made-with-banana.svg";
-                  else if (lowerText.includes('digest')) iconSrc = "/images/products/details-page/icon-images/easy-returns.svg";
-                  
-                  return (
-                    <div key={idx} className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-full bg-[#EFE6DB] flex items-center justify-center shrink-0">
-                        <img src={iconSrc} alt="" className="w-5 h-5 object-contain" />
-                      </div>
-                      <span className="text-stone-955 font-bold text-xs font-jakarta">{benefitText}</span>
-                    </div>
-                  );
-                })}
-              </div>
-
               {/* Select Size and Quantity Row */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 {/* Select Size */}
@@ -572,12 +588,16 @@ export default function ProductDetailPage({
                       <button
                         key={size}
                         onClick={() => setSelectedWeight(size)}
-                        className={`min-w-[90px] py-2.5 px-4 rounded-xl border text-sm font-bold font-jakarta transition-all cursor-pointer ${selectedWeight === size
+                        className={`min-w-[90px] py-2.5 px-4 rounded-xl border text-sm font-bold font-jakarta transition-all cursor-pointer flex items-center justify-center gap-2 ${selectedWeight === size
                           ? 'bg-white border-[#384401] text-[#384401] shadow-xs'
                           : 'bg-white border-[#eeddb9] text-stone-700 hover:bg-[#FAF4E6]/20'
                           }`}
                       >
-                        {size}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" className="shrink-0">
+                          <path fill="none" stroke="currentColor" strokeWidth="1.5" d="M3.794 12.783c-.645 3.197-.968 4.795-.11 5.86C4.544 19.706 6.173 19.706 9.43 19.706h5.14c3.257 0 4.886 0 5.744-1.064c.859-1.064.536-2.662-.11-5.86l-.405-2c-.433-2.144-.65-3.216-1.412-3.854c-.763-.638-1.856-.638-4.043-.638H9.656c-2.187 0-3.28 0-4.043.638c-.763.638-.979 1.71-1.412 3.855z" />
+                          <path fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" d="M15 6.29V5.5a3 3 0 0 0-6 0v.79" />
+                        </svg>
+                        <span>{size}</span>
                       </button>
                     ))}
                   </div>
@@ -616,7 +636,7 @@ export default function ProductDetailPage({
                       ? 'bg-stone-300 text-stone-505 cursor-not-allowed'
                       : added 
                         ? 'bg-[#C56C4F] scale-[0.98] cursor-pointer' 
-                        : 'bg-[#704632] hover:bg-[#5b3827] cursor-pointer'
+                        : 'bg-[#384401] hover:bg-[#2b3501] cursor-pointer'
                   }`}
                 >
                   {!product || currentStock <= 0 ? 'Out of Stock' : added ? 'Added to Cart! ✓' : 'Add to Cart'}
@@ -624,12 +644,12 @@ export default function ProductDetailPage({
                 <button 
                   disabled={!product || currentStock <= 0}
                   onClick={isItemInCart ? () => router.push('/cart') : handleBuyNow}
-                  className={`flex-1 h-12 text-sm font-bold rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 text-white ${
+                  className={`flex-1 h-12 text-sm font-bold rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 ${
                     !product || currentStock <= 0
                       ? 'bg-stone-300 text-stone-505 cursor-not-allowed'
                       : isItemInCart 
-                        ? 'bg-[#56701b] hover:bg-[#435714] cursor-pointer' 
-                        : 'bg-[#384401] hover:bg-[#252d00] cursor-pointer'
+                        ? 'bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] cursor-pointer' 
+                        : 'bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] cursor-pointer'
                   }`}
                 >
                   {!product || currentStock <= 0 ? 'Out of Stock' : isItemInCart ? 'View in Cart ✓' : 'Buy Now'}
@@ -668,15 +688,15 @@ export default function ProductDetailPage({
         <div className="sticky top-[72px] z-40 bg-[#FDFBF7]/95 backdrop-blur-sm border-b border-[#eeddb9]/40 mb-6 flex md:justify-center pb-3 md:pb-1 -mx-4 md:-mx-12 lg:-mx-24 px-4 md:px-12 lg:px-24">
           <div className="grid grid-cols-2 md:flex md:justify-center gap-x-8 gap-y-3 md:gap-24 w-full md:w-auto">
             {[
-              { id: 'recipes', label: 'Recipes' },
-              { id: 'ingredients', label: 'Ingredients' },
               { id: 'description', label: 'Description' },
+              { id: 'ingredients', label: 'Benefits' },
+              { id: 'recipes', label: 'How to use' },
               { id: 'reviews', label: `Reviews (${displayReviews})` },
               { id: 'faq', label: 'FAQ' },
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabChange(tab.id)}
                 className={`py-2 md:py-3 text-sm sm:text-base  cursor-pointer transition-all relative text-center w-full md:w-auto ${activeTab === tab.id
                   ? 'text-[#384401] font-bold'
                   : 'text-stone-700 hover:text-[#384401]'
@@ -692,90 +712,189 @@ export default function ProductDetailPage({
         </div>
 
         {/* Tab Content Display Area */}
-        <div className="min-h-[300px]">
+        <div className="min-h-[60vh] [overflow-anchor:none]">
 
-          {/* TAB 0: RECIPES */}
+          {/* TAB 0: HOW TO USE */}
           {activeTab === 'recipes' && (
-            <div className="w-full font-jakarta p-6 bg-[#FAF4E6]/25 border border-[#eeddb9]/30 rounded-[24px]">
+            <div className="w-full font-jakarta py-2">
+              {/* Heading */}
+              <div className="text-center mb-10">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#384401] mb-2">
+                  How to Use
+                </h3>
+                <p className="text-stone-800 text-sm md:text-base">
+                  Simple steps to make a nourishing, wholesome porridge for your little one
+                </p>
+              </div>
+
+              {/* 5 Step Cards */}
               {(() => {
-                const isMalt = (product.category || '').toLowerCase().includes('malt') || product.categoryId === 'malt';
-                const list = (product as any).recipes && (product as any).recipes.length > 0
-                  ? (product as any).recipes
+                const htu = (product as any).howToUse;
+                const steps = (htu?.steps && Array.isArray(htu.steps) && htu.steps.length > 0)
+                  ? htu.steps
                   : [
                       {
-                        title: isMalt ? 'Premium Healthy Porridge / Malt Drink' : 'Traditional Preparation Method',
-                        prepTime: isMalt ? '2 Mins' : '5 Mins',
-                        cookTime: isMalt ? '8 Mins' : '15 Mins',
-                        ingredients: isMalt
-                          ? `2 tbsp ${product.name}, 1 Cup Milk or Water, Sweetener (Jaggery or Palm Sugar) to taste`
-                          : `1 Cup Grains/Mix, 2.5 Cups Water, Pinch of Salt`,
-                        instructions: isMalt
-                          ? `Dissolve 2 tablespoons of ${product.name} in half a cup of cold milk or water to form a smooth slurry without any lumps.\nHeat the remaining milk or water in a sauce pan on medium flame.\nGradually pour the prepared slurry into the pan while stirring constantly to prevent lump formation.\nCook on a low flame for 6-8 minutes, stirring continuously until the mixture thickens.\nRemove from heat, blend in jaggery or palm sugar to taste, and serve warm.`
-                          : `Rinse the grains or mix thoroughly under cold running water.\nBring 2.5 cups of water to a boil in a cooking vessel with a pinch of salt.\nAdd the grains/mix to the boiling water, reduce the heat to a simmer, and cover with a lid.\nCook for 12-15 minutes or until the water is completely absorbed and the texture is soft and tender.\nTurn off the flame, let it rest for 2-3 minutes, fluff gently with a spoon, and serve hot.`
-                      }
+                        step: 'Step 1',
+                        title: 'Measure',
+                        desc: `Take the required quantity of ${formatTitleCase(product.name)} Powder.`,
+                      },
+                      {
+                        step: 'Step 2',
+                        title: 'Mix',
+                        desc: 'Add a small amount of clean water and mix well to make a smooth, lump-free paste.',
+                      },
+                      {
+                        step: 'Step 3',
+                        title: 'Cook',
+                        desc: 'Add the remaining water and cook over low to medium heat, stirring continuously.',
+                      },
+                      {
+                        step: 'Step 4',
+                        title: 'Thicken',
+                        desc: 'Cook until well done and it reaches a smooth porridge consistency, remove from heat.',
+                      },
+                      {
+                        step: 'Step 5',
+                        title: 'Cool & Serve',
+                        desc: "Allow it to cool and serve according to the baby's age and preferred consistency.",
+                      },
+                    ];
+                return (
+              <div className="flex flex-wrap justify-center gap-5 mb-8">
+                {steps.map((item: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="relative w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(20%-1rem)] bg-[#F7EFE0] border border-[#E6D3B1] rounded-2xl pt-9 pb-6 px-4 text-center shadow-md shadow-[#3E2C1C]/10 hover:shadow-lg transition-shadow flex flex-col items-center mt-3"
+                  >
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#4A5D00] text-white text-xs font-bold px-5 py-1.5 rounded-full whitespace-nowrap shadow-xs">
+                      {item.step || `Step ${idx + 1}`}
+                    </span>
+                    <div className={`w-24 h-20 flex items-center justify-center mb-3 text-[#384401] ${item.image ? '' : 'w-16 h-16 rounded-full bg-[#EFE6DB] border border-[#E2D4BC]'}`}>
+                      {item.image ? (
+                        <img src={item.image} alt={item.title || `Step ${idx + 1}`} className="w-full h-full object-contain" />
+                      ) : (
+                        <>
+                          {idx === 0 && (
+                            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M4 13a8 8 0 0 0 16 0H4Z" />
+                              <path d="M12 13v-3M16 5l-4 5" />
+                            </svg>
+                          )}
+                          {idx === 1 && (
+                            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M4 13a8 8 0 0 0 16 0H4Z" />
+                              <path d="M16 3v5M14 6l2 2 2-2" />
+                            </svg>
+                          )}
+                          {idx === 2 && (
+                            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M3 10h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6v-2Z" />
+                              <path d="M8 21h8M12 18v3" />
+                              <path d="M9 6c0-1 1-1.5 1-2.5M14 6c0-1 1-1.5 1-2.5" />
+                            </svg>
+                          )}
+                          {idx === 3 && (
+                            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M4 11h16v1a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-1Z" />
+                              <path d="M12 11l4-7" />
+                            </svg>
+                          )}
+                          {idx >= 4 && (
+                            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M4 12a8 8 0 0 0 16 0H4Z" />
+                              <path d="M8 12a4 4 0 0 1 8 0" />
+                            </svg>
+                          )}
+                        </>
+                      )}
+                    </div>
+                    <h4 className="text-[#384401] font-bold text-base mb-2">
+                      {item.title}
+                    </h4>
+                    <p className="text-stone-700 text-xs leading-relaxed">
+                      {item.desc || item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+                );
+              })()}
+
+              {/* Callout Note Bar & Bottom Section */}
+              {(() => {
+                const htu = (product as any).howToUse || {};
+                const babiesNote = htu.babiesNote || 'No need to add sugar or salt.';
+                const adultsNote = htu.adultsNote || 'Sugar or salt may be added according to individual taste and dietary preference.';
+                const servingGuidance = htu.servingGuidance || "Begin with a small serving and a smooth, easy-to-digest consistency, keeping your little one's small tummy and developing digestion in mind. As your baby grows, gradually increase the serving size and progress towards a slightly thicker, age-appropriate consistency.";
+                const storageItems = (Array.isArray(htu.storage) ? htu.storage : (typeof htu.storage === 'string' ? htu.storage.split('\n') : []))
+                  .map((s: string) => s.trim())
+                  .filter(Boolean);
+                const finalStorage = storageItems.length > 0
+                  ? storageItems
+                  : [
+                      'Store in a cool, dry place away from direct sunlight.',
+                      'Keep the pack tightly sealed after every use.',
+                      'Always use a clean, dry spoon and protect from moisture.',
                     ];
 
                 return (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                    {list.map((rec: any, idx: number) => {
-                      const ingList = rec.ingredients ? rec.ingredients.split(',').map((s: string) => s.trim()).filter(Boolean) : [];
-                      const stepList = rec.instructions ? rec.instructions.split('\n').map((s: string) => s.trim()).filter(Boolean) : [];
-                      return (
-                        <div key={idx} className="bg-white border border-[#eeddb9]/45 rounded-3xl p-6 md:p-8 shadow-xs hover:shadow-sm transition-all duration-300">
-                          <h4 className="text-lg md:text-xl font-extrabold text-[#384401] mb-5 uppercase tracking-wide border-b border-[#eeddb9]/30 pb-3 font-jakarta">
-                            {rec.title}
-                          </h4>
-                          
-                          <div className="flex gap-6 mb-6">
-                            {rec.prepTime && (
-                              <div className="flex flex-col bg-[#FDF8EF] border border-[#B0B49C]/40 rounded-xl px-4 py-2">
-                                <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider">Prep Time</span>
-                                <span className="text-sm font-extrabold text-[#384401]">{rec.prepTime}</span>
-                              </div>
-                            )}
-                            {rec.cookTime && (
-                              <div className="flex flex-col bg-[#FDF8EF] border border-[#B0B49C]/40 rounded-xl px-4 py-2">
-                                <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider">Cook Time</span>
-                                <span className="text-sm font-extrabold text-[#384401]">{rec.cookTime}</span>
-                              </div>
-                            )}
-                          </div>
+                  <>
+                    {/* Callout Note Bar */}
+                    <div className="bg-[#F8ECDC] rounded-2xl md:rounded-full px-6 py-4 mb-10 flex flex-col md:flex-row items-start md:items-center justify-center gap-4 md:gap-8">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src="/images/products/details-page/baby-icon.png"
+                          alt="For babies"
+                          className="w-9 h-9 rounded-full object-cover shrink-0"
+                        />
+                        <p className="text-xs sm:text-sm text-stone-900">
+                          <span className="font-bold">For babies:</span> {babiesNote}
+                        </p>
+                      </div>
 
-                          {ingList.length > 0 && (
-                            <div className="mb-6">
-                              <span className="text-xs font-extrabold text-amber-855 uppercase tracking-widest block mb-2.5">Ingredients Needed</span>
-                              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-stone-650 text-xs font-semibold leading-relaxed">
-                                {ingList.map((ing: string, i: number) => (
-                                  <li key={i} className="flex items-start gap-2">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                                    <span>{ing}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
+                      <div className="hidden md:block w-px h-7 bg-[#E0CCA8]" />
 
-                          {stepList.length > 0 && (
-                            <div>
-                              <span className="text-xs font-extrabold text-[#C56C4F] uppercase tracking-widest block mb-3 font-jakarta">Cooking Instructions</span>
-                              <div className="space-y-4">
-                                {stepList.map((step: string, sIdx: number) => (
-                                  <div key={sIdx} className="flex gap-3">
-                                    <span className="w-5 h-5 rounded-full bg-[#EFE6DB] text-[#384401] flex items-center justify-center font-extrabold text-[10px] shrink-0 font-jakarta mt-0.5">
-                                      {sIdx + 1}
-                                    </span>
-                                    <p className="text-stone-650 text-xs leading-relaxed font-jakarta">
-                                      {step}
-                                    </p>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
+                      <div className="flex items-center gap-3">
+                        <span className="w-8 h-8 rounded-full bg-white/70 flex items-center justify-center shrink-0 text-[#9A5236]">
+                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                          </svg>
+                        </span>
+                        <p className="text-xs sm:text-sm text-stone-900">
+                          <span className="font-bold">For older children &amp; adults:</span> {adultsNote}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Bottom 2-column row: Serving Guidance & Storage */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 pt-2">
+                      <div>
+                        <h4 className="text-lg font-bold text-[#384401] mb-3">
+                          Serving Guidance
+                        </h4>
+                        <p className="text-stone-800 text-sm leading-relaxed">
+                          {servingGuidance}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-bold text-[#384401] mb-3">
+                          Storage
+                        </h4>
+                        <ul className="space-y-2.5 text-stone-800 text-sm leading-relaxed">
+                          {finalStorage.map((line: string, sIdx: number) => (
+                            <li key={sIdx} className="flex items-start gap-2.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C56C4F] mt-2 shrink-0" />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </>
                 );
               })()}
             </div>
@@ -783,178 +902,92 @@ export default function ProductDetailPage({
 
           {/* TAB 1: DESCRIPTION */}
           {activeTab === 'description' && (
-            <div className="flex flex-col lg:flex-row gap-6 lg:gap-[3%] items-stretch justify-between">
-              {/* Left text */}
-              <div className="w-full lg:w-[47%] flex flex-col">
-                <h3 className="text-xl md:text-2xl font-bold font-jakarta text-[#384401] mb-4 tracking-wide">
-                  PRODUCT DESCRIPTION
+            <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start justify-between">
+              {/* Left text column */}
+              <div className="w-full lg:w-[55%] flex flex-col">
+                <h3 className="text-lg md:text-xl font-bold font-jakarta text-[#384401] mb-3">
+                  About the Product
                 </h3>
-                <p className="text-stone-800 text-sm leading-relaxed mb-6 font-medium font-jakarta">
+                <p className="text-stone-900 text-sm leading-relaxed mb-3 font-jakarta">
                   {product.description || `${formatTitleCase(product.name)} is a wholesome product prepared from premium ingredients to deliver authentic taste and natural nourishment.`}
                 </p>
-
-                {/* Sub features list */}
-                <div className="flex flex-col gap-5">
+                <p className="text-stone-800 text-sm leading-relaxed mb-2 font-jakarta">
+                  <span className="font-bold text-[#384401]">Shelf Life:</span>{' '}
+                  {(product as any).shelfLifeDetails || `Best before ${(product as any).shelfLife || "6 Months"} from the date of manufacturing.`}
+                </p>
+                <p className="text-stone-800 text-sm leading-relaxed mb-6 font-jakarta">
+                  <span className="font-bold text-[#384401]">Suitable For:</span>{' '}
                   {(() => {
-                    const standardBenefits = {
-                      "Traditional Nutrition": {
-                        desc: "Prepared using time-honoured recipes with carefully selected ingredients to preserve authentic flavour and natural goodness in every serving.",
-                        icon: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 2v4M8 4h8" />
-                            <path d="M3 10a9 9 0 0 0 18 0V9H3v1Z" />
-                            <path d="M7 19h10" />
-                          </svg>
-                        )
-                      },
-                      "Easy to Digest": {
-                        desc: "A smooth and nourishing malt drink that is gentle on the stomach, making it suitable for regular consumption by the whole family.",
-                        icon: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9s9-4.03 9-9" />
-                            <path d="M12 8v8M9 12h6" />
-                          </svg>
-                        )
-                      },
-                      "Natural Goodness": {
-                        desc: "Made without artificial colours or preservatives, ensuring a healthier choice with trusted quality and freshness.",
-                        icon: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <path d="m9 11 2 2 4-4" />
-                          </svg>
-                        )
-                      }
-                    };
-
-                    const benefitsList = product.benefits && product.benefits.length > 0
-                      ? product.benefits
-                      : ['Traditional Nutrition', 'Easy to Digest', 'Natural Goodness'];
-
-                    return benefitsList.map((item: any, bIdx: number) => {
-                      const title = typeof item === 'object' && item !== null ? item.title : String(item);
-                      const customDesc = typeof item === 'object' && item !== null ? item.description : null;
-                      const customIcon = typeof item === 'object' && item !== null ? item.icon : null;
-                      
-                      const iconMap = {
-                        bowl: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 2v4M8 4h8" />
-                            <path d="M3 10a9 9 0 0 0 18 0V9H3v1Z" />
-                            <path d="M7 19h10" />
-                          </svg>
-                        ),
-                        digest: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9s9-4.03 9-9" />
-                            <path d="M12 8v8M9 12h6" />
-                          </svg>
-                        ),
-                        shield: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <path d="m9 11 2 2 4-4" />
-                          </svg>
-                        ),
-                        leaf: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 8a7 7 0 0 1-9 10Z" />
-                            <path d="M9 22v-4" />
-                          </svg>
-                        )
-                      };
-
-                      // Match standard
-                      const matched = standardBenefits[title as keyof typeof standardBenefits] || {
-                        desc: customDesc || "Delivering authentic quality and pure nutrition in every bite.",
-                        icon: (
-                          <svg className="w-4 h-4 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="10" />
-                            <path d="m9 12 2 2 4-4" />
-                          </svg>
-                        )
-                      };
-
-                      const displayIcon = (customIcon && iconMap[customIcon as keyof typeof iconMap]) || matched.icon;
-
-                      return (
-                        <div key={bIdx} className="flex gap-3">
-                          <span className="w-8 h-8 rounded-full bg-[#EFE6DB] flex items-center justify-center shrink-0">
-                            {displayIcon}
-                          </span>
-                          <div className="flex flex-col">
-                            <span className="text-[#384401] font-bold text-xs sm:text-sm font-jakarta">{title}</span>
-                            <span className="text-stone-605 text-xs font-jakarta leading-relaxed mt-0.5">{customDesc || matched.desc}</span>
-                          </div>
-                        </div>
-                      );
-                    });
+                    const suitableList = (product as any).suitableFor && (product as any).suitableFor.length > 0
+                      ? (product as any).suitableFor
+                      : [
+                          { label: 'Babies', value: '6+ Months*' },
+                          { label: 'Toddlers', value: '1-3 Years' },
+                          { label: 'Growing Kids', value: '4+ Years' }
+                        ];
+                    return suitableList.map((target: any) => `${target.label} (${target.value})`).join(', ') + '.';
                   })()}
+                </p>
+
+                <h3 className="text-lg md:text-xl font-bold font-jakarta text-[#384401] mb-3">
+                  Ingredients
+                </h3>
+                <div className="bg-[#EEF2E0] px-3.5 py-2 rounded-md mb-5">
+                  <p className="text-stone-900 text-sm font-medium font-jakarta">
+                    {typeof product.ingredients === 'string' && product.ingredients.trim()
+                      ? product.ingredients
+                      : `Good-quality, natural ${formatTitleCase(product.name)} ingredients - 100%`}
+                  </p>
+                </div>
+
+                {/* 4 Clean Quality Icons */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 2l20 20" />
+                      <path d="M16.5 7.5 12 3 7.5 7.5" />
+                      <path d="M5 12l7 7 3.5-3.5" />
+                    </svg>
+                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Added<br />Sugar or salt</span>
+                  </div>
+                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M10 2v7.31L4.89 19.5A1.5 1.5 0 0 0 6.23 22h11.54a1.5 1.5 0 0 0 1.34-2.5L14 9.31V2" />
+                      <path d="M8.5 2h7" />
+                      <path d="M2 2l20 20" />
+                    </svg>
+                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No<br />Preservatives</span>
+                  </div>
+                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                      <path d="M2 2l20 20" />
+                    </svg>
+                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Artificial<br />Colours</span>
+                  </div>
+                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 3h6" />
+                      <path d="M10 3v5.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4a1.5 1.5 0 0 0 1.3-2.25L14 8.5V3" />
+                      <path d="M9 15l6 6M15 15l-6 6" />
+                    </svg>
+                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Added<br />Chemicals</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Center graphic image */}
-              <div className="w-full lg:w-[28%] flex flex-col">
-                <div className="relative w-full h-full aspect-square sm:aspect-[4/3] lg:aspect-auto min-h-[320px] lg:min-h-0 rounded-[24px] overflow-hidden shadow-sm flex-grow">
+              {/* Right showcase image */}
+              <div className="w-full lg:w-[40%] flex flex-col">
+                <div className="relative w-full aspect-[4/3] rounded-[24px] overflow-hidden shadow-sm">
                   <Image
                     src={(product as any).descriptionImage || "/images/products/details-page/description-image-1.webp"}
                     alt={`${product.name} showcase`}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 28vw"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
                   />
                 </div>
               </div>
-
-              {/* Right metadata shelf box */}
-              <div className="w-full lg:w-[22%] flex flex-col gap-6 justify-between">
-                {/* shelf life */}
-                <div className="bg-[#FDF8EF] border border-[#B0B49C] rounded-[20px] p-4 flex gap-3 items-start shadow-2xs">
-                  <div className="w-8 h-8 rounded-full bg-[#EAE9D5] shrink-0 text-[#384401] flex items-center justify-center">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[#384401] text-sm font-bold uppercase tracking-wider font-jakarta">Shelf Life</span>
-                    <span className="text-[#384401] font-extrabold text-sm mt-0.5 tracking-wider">{(product as any).shelfLife || "6 Months"}</span>
-                    <span className="text-stone-900 text-xs leading-normal mt-1">{(product as any).shelfLifeDetails || `Best before ${(product as any).shelfLife || "6 Months"} from the date of manufacturing.`}</span>
-                  </div>
-                </div>
-
-                {/* suitable for */}
-                <div className="border border-[#DFB684] bg-[#FDF8EF] rounded-[20px] p-4 shadow-2xs flex-grow">
-                  <span className="text-[#C56C4F] text-xs font-extrabold uppercase tracking-widest block mb-3 font-jakarta">Suitable For</span>
-                  <div className="flex flex-col gap-4">
-                    {(() => {
-                      const suitableList = (product as any).suitableFor && (product as any).suitableFor.length > 0
-                        ? (product as any).suitableFor
-                        : [
-                            { label: 'Babies', value: '6+ Months*' },
-                            { label: 'Toddlers', value: '1-3 Years' },
-                            { label: 'Growing Kids', value: '4+ Years' }
-                          ];
-                      return suitableList.map((target: any, tIdx: number) => {
-                        const labelLower = (target.label || '').toLowerCase();
-                        let imgPath = '/images/products/details-page/suitable-persons/growing-kids.webp';
-                        if (labelLower.includes('baby') || labelLower.includes('babies')) {
-                          imgPath = '/images/products/details-page/suitable-persons/babies.webp';
-                        } else if (labelLower.includes('toddler')) {
-                          imgPath = '/images/products/details-page/suitable-persons/toddlers.webp';
-                        }
-                        return (
-                          <div key={tIdx} className="flex items-center gap-2.5">
-                            <img src={imgPath} alt="" className="w-9 h-9 pt-0.5 rounded-full object-cover border border-[#DFB684]" />
-                            <div className="flex flex-col">
-                              <span className="text-black font-bold text-xs font-jakarta">{target.label}</span>
-                              <span className="text-stone-850 text-xs font-jakarta">{target.value}</span>
-                            </div>
-                          </div>
-                        );
-                      });
-                    })()}
-                  </div>
-                </div>
-              </div>
-
             </div>
           )}
 
@@ -1511,6 +1544,7 @@ export default function ProductDetailPage({
           </div>
         )}
 
+        </div>
       </main>
 
       {/* Review Modal Popup */}

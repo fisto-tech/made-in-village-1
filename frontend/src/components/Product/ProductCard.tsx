@@ -163,7 +163,7 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
       }`}
     >
       {/* Product Image Area */}
-      <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'h-[250px] sm:h-[265px]'}`} ref={videoWrapRef}>
+      <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'h-[290px] sm:h-[310px]'}`} ref={videoWrapRef}>
         <img
           src="/images/products/banana-baby-malt-card.webp"
           alt={product.name}
@@ -181,7 +181,7 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
 
       {/* Product Info with Torn Paper Background */}
       <div 
-        className="flex flex-col flex-grow px-4 pb-4 pt-16 relative z-20 -mt-16 bg-cover bg-no-repeat bg-top" 
+        className="flex flex-col flex-grow px-4 pb-4 pt-20 relative z-20 -mt-20 bg-cover bg-no-repeat bg-top" 
         style={{ backgroundImage: "url('/images/product-section/bottom-paper-texture.webp')" }}
       >
         <span className="text-[#6d5e50] font-jakarta text-[11px] font-semibold mb-0.5">{category}</span>

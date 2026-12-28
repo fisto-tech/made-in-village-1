@@ -765,7 +765,7 @@ export default function AdminProductsTab({
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
-                Recipes
+                How to Use
               </button>
             </div>
 
@@ -1658,7 +1658,7 @@ export default function AdminProductsTab({
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
-                Recipes
+                How to Use
               </button>
             </div>
 
@@ -2426,122 +2426,344 @@ export default function AdminProductsTab({
                 </>
               )}
 
-              {/* Recipes Tab */}
+              {/* How to Use Tab */}
               {editActiveTab === 'recipes' && (
                 <>
-                  <div className="border border-[#eeddb9]/60 rounded-xl p-5 bg-[#FAF4E6]/10 space-y-5 font-jakarta shadow-xs">
-                    <div className="flex justify-between items-center border-b border-[#eeddb9]/30 pb-3">
-                      <span className="text-base font-extrabold text-[#384401] uppercase tracking-wider font-jakarta">Product Recipes</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const prev = (editingProduct as any).recipes || [];
-                          setEditingProduct({ ...editingProduct, recipes: [...prev, { title: '', prepTime: '', cookTime: '', ingredients: '', instructions: '' }] });
-                        }}
-                        className="bg-[#384401] hover:bg-[#252d00] text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-colors cursor-pointer font-jakarta"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> Add Recipe
-                      </button>
-                    </div>
+                  {(() => {
+                    const htu = (editingProduct as any).howToUse || {};
+                    const steps: any[] = Array.isArray(htu.steps) ? htu.steps : [];
+                    const updateHtu = (patch: any) => {
+                      setEditingProduct({
+                        ...editingProduct,
+                        howToUse: { ...htu, ...patch },
+                      });
+                    };
 
-                    {(editingProduct as any).recipes && (editingProduct as any).recipes.length > 0 ? (
-                      <div className="space-y-6">
-                        {(editingProduct as any).recipes.map((recipe: any, idx: number) => (
-                          <div key={idx} className="bg-white border border-[#eeddb9]/40 rounded-xl p-4 space-y-4 relative shadow-xs">
-                            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                              <span className="text-sm font-bold text-amber-850 uppercase tracking-wider">Recipe #{idx + 1}</span>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const updated = (editingProduct as any).recipes.filter((_: any, i: number) => i !== idx);
-                                  setEditingProduct({ ...editingProduct, recipes: updated });
-                                }}
-                                className="text-red-500 hover:text-red-700 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 font-jakarta"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" /> Delete
-                              </button>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                              <div className="flex flex-col gap-1.5 sm:col-span-1">
-                                <label className="text-xs font-bold text-stone-700">Recipe Title</label>
-                                <input
-                                  type="text"
-                                  value={recipe.title}
-                                  onChange={(e) => {
-                                    const updated = [...(editingProduct as any).recipes];
-                                    updated[idx] = { ...updated[idx], title: e.target.value };
-                                    setEditingProduct({ ...editingProduct, recipes: updated });
+                    return (
+                      <div className="border border-[#eeddb9]/60 rounded-xl p-5 bg-[#FAF4E6]/10 space-y-5 font-jakarta shadow-xs">
+                        <div className="flex justify-between items-center border-b border-[#eeddb9]/30 pb-3">
+                          <span className="text-base font-extrabold text-[#384401] uppercase tracking-wider font-jakarta">How to Use</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateHtu({
+                                steps: [
+                                  ...steps,
+                                  { step: `Step ${steps.length + 1}`, title: '', desc: '', image: '' },
+                                ],
+                              });
+                            }}
+                            className="bg-[#384401] hover:bg-[#252d00] text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-colors cursor-pointer font-jakarta"
+                          >
+                            <Plus className="w-3.5 h-3.5" /> Add Step
+                          </button>
+                        </div>
+
+                        {/* Step Cards */}
+                        {steps.length > 0 ? (
+                          <div className="space-y-4">
+                            {steps.map((item: any, idx: number) => (
+                              <div key={idx} className="bg-white border border-[#eeddb9]/40 rounded-xl p-4 space-y-3 relative shadow-xs">
+                                <div className="flex justify-between items-center border-b border-stone-100 pb-2">
+                                  <span className="text-sm font-bold text-amber-850 uppercase tracking-wider">{item.step || `Step ${idx + 1}`}</span>
+                                  <div className="flex items-center gap-3">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const copy = { ...item, step: `Step ${steps.length + 1}` };
+                                        const updated = [...steps];
+                                        updated.splice(idx + 1, 0, copy);
+                                        updateHtu({ steps: updated });
+                                      }}
+                                      className="text-[#384401] hover:text-[#252d00] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 font-jakarta"
+                                    >
+                                      Duplicate
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => updateHtu({ steps: steps.filter((_: any, i: number) => i !== idx) })}
+                                      className="text-red-500 hover:text-red-700 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 font-jakarta"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" /> Delete
+                                    </button>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  <div className="flex flex-col gap-1">
+                                    <label className="text-xs font-bold text-stone-700">Step Label</label>
+                                    <input
+                                      type="text"
+                                      value={item.step || ''}
+                                      onChange={(e) => {
+                                        const updated = [...steps];
+                                        updated[idx] = { ...updated[idx], step: e.target.value };
+                                        updateHtu({ steps: updated });
+                                      }}
+                                      placeholder={`Step ${idx + 1}`}
+                                      className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                                    />
+                                  </div>
+                                  <div className="flex flex-col gap-1">
+                                    <label className="text-xs font-bold text-stone-700">Title</label>
+                                    <input
+                                      type="text"
+                                      value={item.title || ''}
+                                      onChange={(e) => {
+                                        const updated = [...steps];
+                                        updated[idx] = { ...updated[idx], title: e.target.value };
+                                        updateHtu({ steps: updated });
+                                      }}
+                                      placeholder="e.g. Measure"
+                                      className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                                    />
+                                  </div>
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                  <label className="text-xs font-bold text-stone-700">Description</label>
+                                  <textarea
+                                    rows={2}
+                                    value={item.desc || ''}
+                                    onChange={(e) => {
+                                      const updated = [...steps];
+                                      updated[idx] = { ...updated[idx], desc: e.target.value };
+                                      updateHtu({ steps: updated });
+                                    }}
+                                    placeholder="e.g. Take the required quantity of powder."
+                                    className="p-2.5 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                                  />
+                                </div>
+                                <div
+                                  onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
+                                  onDrop={async (e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    const file = e.dataTransfer.files?.[0];
+                                    if (!file || !file.type.startsWith('image/')) return;
+                                    try {
+                                      const bitmap = await createImageBitmap(file);
+                                      const canvas = document.createElement('canvas');
+                                      const maxDim = 800;
+                                      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+                                      canvas.width = Math.round(bitmap.width * scale);
+                                      canvas.height = Math.round(bitmap.height * scale);
+                                      const ctx = canvas.getContext('2d');
+                                      ctx?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                                      const webpBlob = await new Promise<Blob | null>((resolve) =>
+                                        canvas.toBlob(resolve, 'image/webp', 0.85)
+                                      );
+                                      if (!webpBlob) throw new Error('WebP conversion failed');
+                                      const baseName = file.name.replace(/\.[^/.]+$/, '');
+                                      const webpFile = new File([webpBlob], `${baseName}.webp`, { type: 'image/webp' });
+
+                                      const formData = new FormData();
+                                      formData.append('file', webpFile);
+                                      formData.append('bucket', 'product-images');
+                                      const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/$/, '');
+                                      const res = await fetch(`${apiUrl}/products/upload`, {
+                                        method: 'POST',
+                                        body: formData,
+                                      });
+                                      const data = await res.json();
+                                      if (data.success && data.url) {
+                                        const updated = [...steps];
+                                        updated[idx] = { ...updated[idx], image: data.url };
+                                        updateHtu({ steps: updated });
+                                      } else {
+                                        alert(data.error || 'Failed to upload dropped image.');
+                                      }
+                                    } catch (err) {
+                                      console.error('Drop image upload failed:', err);
+                                      alert('Failed to convert or upload dropped image.');
+                                    }
                                   }}
-                                  placeholder="e.g. Delicious Porridge"
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
-                                />
+                                  className="flex items-end gap-3 flex-wrap sm:flex-nowrap border border-dashed border-[#d3c099] rounded-xl p-3 bg-[#FAF4E6]/30 hover:border-[#384401] transition-colors"
+                                >
+                                  {item.image && (
+                                    <img src={item.image} alt="" className="w-12 h-12 rounded-full object-cover border border-[#eeddb9] shrink-0" />
+                                  )}
+                                  <div className="flex flex-col gap-1 flex-1 min-w-[200px]">
+                                    <label className="text-xs font-bold text-stone-700">Step Image URL</label>
+                                    <input
+                                      type="text"
+                                      value={item.image || ''}
+                                      onChange={(e) => {
+                                        const updated = [...steps];
+                                        updated[idx] = { ...updated[idx], image: e.target.value };
+                                        updateHtu({ steps: updated });
+                                      }}
+                                      placeholder="/images/products/how-to-use/step-1.webp"
+                                      className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                                    />
+                                  </div>
+                                  <label className="h-10 px-3.5 bg-[#384401] hover:bg-[#252d00] text-white text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors font-jakarta">
+                                    <span>Upload Image</span>
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      className="hidden"
+                                      onChange={async (e) => {
+                                        const file = e.target.files?.[0];
+                                        if (!file) return;
+                                        try {
+                                          // Convert image to WebP in browser for storage efficiency
+                                          const bitmap = await createImageBitmap(file);
+                                          const canvas = document.createElement('canvas');
+                                          const maxDim = 800;
+                                          const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+                                          canvas.width = Math.round(bitmap.width * scale);
+                                          canvas.height = Math.round(bitmap.height * scale);
+                                          const ctx = canvas.getContext('2d');
+                                          ctx?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                                          const webpBlob = await new Promise<Blob | null>((resolve) =>
+                                            canvas.toBlob(resolve, 'image/webp', 0.85)
+                                          );
+                                          if (!webpBlob) throw new Error('WebP conversion failed');
+                                          const baseName = file.name.replace(/\.[^/.]+$/, '');
+                                          const webpFile = new File([webpBlob], `${baseName}.webp`, { type: 'image/webp' });
+
+                                          const formData = new FormData();
+                                          formData.append('file', webpFile);
+                                          formData.append('bucket', 'product-images');
+                                          const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/$/, '');
+                                          const res = await fetch(`${apiUrl}/products/upload`, {
+                                            method: 'POST',
+                                            body: formData,
+                                          });
+                                          const data = await res.json();
+                                          if (data.success && data.url) {
+                                            const updated = [...steps];
+                                            updated[idx] = { ...updated[idx], image: data.url };
+                                            updateHtu({ steps: updated });
+                                          } else {
+                                            alert(data.error || 'Failed to upload image.');
+                                          }
+                                        } catch (err) {
+                                          console.error('Step image upload failed:', err);
+                                          alert('Failed to convert or upload image.');
+                                        } finally {
+                                          e.target.value = '';
+                                        }
+                                      }}
+                                    />
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={async () => {
+                                      try {
+                                        if (!navigator.clipboard?.read) {
+                                          alert('Clipboard image paste is not supported in this browser.');
+                                          return;
+                                        }
+                                        const items = await navigator.clipboard.read();
+                                        let imageBlob: Blob | null = null;
+                                        for (const clipItem of items) {
+                                          const imgType = clipItem.types.find((t) => t.startsWith('image/'));
+                                          if (imgType) {
+                                            imageBlob = await clipItem.getType(imgType);
+                                            break;
+                                          }
+                                        }
+                                        if (!imageBlob) {
+                                          alert('No image found in clipboard.');
+                                          return;
+                                        }
+                                        const bitmap = await createImageBitmap(imageBlob);
+                                        const canvas = document.createElement('canvas');
+                                        const maxDim = 800;
+                                        const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+                                        canvas.width = Math.round(bitmap.width * scale);
+                                        canvas.height = Math.round(bitmap.height * scale);
+                                        const ctx = canvas.getContext('2d');
+                                        ctx?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                                        const webpBlob = await new Promise<Blob | null>((resolve) =>
+                                          canvas.toBlob(resolve, 'image/webp', 0.85)
+                                        );
+                                        if (!webpBlob) throw new Error('WebP conversion failed');
+                                        const webpFile = new File([webpBlob], `how-to-use-step-${idx + 1}-${Date.now()}.webp`, { type: 'image/webp' });
+
+                                        const formData = new FormData();
+                                        formData.append('file', webpFile);
+                                        formData.append('bucket', 'product-images');
+                                        const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/$/, '');
+                                        const res = await fetch(`${apiUrl}/products/upload`, {
+                                          method: 'POST',
+                                          body: formData,
+                                        });
+                                        const data = await res.json();
+                                        if (data.success && data.url) {
+                                          const updated = [...steps];
+                                          updated[idx] = { ...updated[idx], image: data.url };
+                                          updateHtu({ steps: updated });
+                                        } else {
+                                          alert(data.error || 'Failed to upload pasted image.');
+                                        }
+                                      } catch (err) {
+                                        console.error('Clipboard paste upload failed:', err);
+                                        alert('Failed to paste or upload image from clipboard.');
+                                      }
+                                    }}
+                                    className="h-10 px-3.5 bg-[#704632] hover:bg-[#5b3827] text-white text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors font-jakarta"
+                                  >
+                                    <span>Paste</span>
+                                  </button>
+                                </div>
                               </div>
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-xs font-bold text-stone-700">Prep Time</label>
-                                <input
-                                  type="text"
-                                  value={recipe.prepTime || ''}
-                                  onChange={(e) => {
-                                    const updated = [...(editingProduct as any).recipes];
-                                    updated[idx] = { ...updated[idx], prepTime: e.target.value };
-                                    setEditingProduct({ ...editingProduct, recipes: updated });
-                                  }}
-                                  placeholder="e.g. 5 mins"
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
-                                />
-                              </div>
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-xs font-bold text-stone-700">Cook Time</label>
-                                <input
-                                  type="text"
-                                  value={recipe.cookTime || ''}
-                                  onChange={(e) => {
-                                    const updated = [...(editingProduct as any).recipes];
-                                    updated[idx] = { ...updated[idx], cookTime: e.target.value };
-                                    setEditingProduct({ ...editingProduct, recipes: updated });
-                                  }}
-                                  placeholder="e.g. 10 mins"
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
-                                />
-                              </div>
-                            </div>
-                            <div className="flex flex-col gap-1.5">
-                              <label className="text-xs font-bold text-stone-700">Ingredients (Comma separated)</label>
-                              <input
-                                type="text"
-                                value={recipe.ingredients || ''}
-                                onChange={(e) => {
-                                  const updated = [...(editingProduct as any).recipes];
-                                  updated[idx] = { ...updated[idx], ingredients: e.target.value };
-                                  setEditingProduct({ ...editingProduct, recipes: updated });
-                                }}
-                                placeholder="e.g. 2 tbsp Health Mix, 1 cup milk"
-                                className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
-                              />
-                            </div>
-                            <div className="flex flex-col gap-1.5">
-                              <label className="text-xs font-bold text-stone-700">Instructions (One step per line)</label>
-                              <textarea
-                                rows={4}
-                                value={recipe.instructions}
-                                onChange={(e) => {
-                                  const updated = [...(editingProduct as any).recipes];
-                                  updated[idx] = { ...updated[idx], instructions: e.target.value };
-                                  setEditingProduct({ ...editingProduct, recipes: updated });
-                                }}
-                                placeholder="e.g. Mix health mix with cold milk.&#10;Cook for 5 mins."
-                                className="p-2.5 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
-                              />
-                            </div>
+                            ))}
                           </div>
-                        ))}
+                        ) : (
+                          <div className="text-center py-6 text-stone-450 border border-dashed border-[#eeddb9]/50 rounded-xl bg-stone-50/50">
+                            <p className="text-xs font-medium font-jakarta">No steps added yet. Product page will display default 5 steps.</p>
+                          </div>
+                        )}
+
+                        {/* Notes & Guidance */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#eeddb9]/30">
+                          <div className="flex flex-col gap-1">
+                            <label className="text-xs font-bold text-stone-700">For Babies Note</label>
+                            <input
+                              type="text"
+                              value={htu.babiesNote || ''}
+                              onChange={(e) => updateHtu({ babiesNote: e.target.value })}
+                              placeholder="No need to add sugar or salt."
+                              className="h-10 px-3 bg-white border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1">
+                            <label className="text-xs font-bold text-stone-700">For Older Children &amp; Adults Note</label>
+                            <input
+                              type="text"
+                              value={htu.adultsNote || ''}
+                              onChange={(e) => updateHtu({ adultsNote: e.target.value })}
+                              placeholder="Sugar or salt may be added according to individual taste and dietary preference."
+                              className="h-10 px-3 bg-white border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                          <label className="text-xs font-bold text-stone-700">Serving Guidance</label>
+                          <textarea
+                            rows={3}
+                            value={htu.servingGuidance || ''}
+                            onChange={(e) => updateHtu({ servingGuidance: e.target.value })}
+                            placeholder="Begin with a small serving and a smooth, easy-to-digest consistency..."
+                            className="p-2.5 bg-white border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                          />
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                          <label className="text-xs font-bold text-stone-700">Storage Instructions (One bullet per line)</label>
+                          <textarea
+                            rows={3}
+                            value={Array.isArray(htu.storage) ? htu.storage.join('\n') : (htu.storage || '')}
+                            onChange={(e) => updateHtu({ storage: e.target.value.split('\n') })}
+                            placeholder="Store in a cool, dry place away from direct sunlight.&#10;Keep the pack tightly sealed after every use."
+                            className="p-2.5 bg-white border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                          />
+                        </div>
                       </div>
-                    ) : (
-                      <div className="text-center py-6 text-stone-450 border border-dashed border-[#eeddb9]/50 rounded-xl bg-stone-50/50">
-                        <p className="text-xs font-medium font-jakarta">No recipes added yet.</p>
-                      </div>
-                    )}
-                  </div>
+                    );
+                  })()}
                 </>
               )}
             </div>

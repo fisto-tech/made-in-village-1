@@ -15,7 +15,8 @@ export default function ProductDetailLoading() {
       {/* Navbar skeleton */}
       <div className="fixed top-0 left-0 right-0 z-[150] h-[64px] bg-[#fcf9f2]/95 backdrop-blur-md border-b border-[#eeddb9]/50 shadow-md" />
 
-      <main className="pt-28 pb-20 px-4 md:px-12 lg:px-24 mx-auto">
+      <main className="pt-28 pb-20 px-4 md:px-12 lg:px-18">
+        <div className="max-w-[1360px] mx-auto">
 
         {/* Breadcrumb skeleton */}
         <div className="flex items-center gap-2 mb-6">
@@ -148,6 +149,7 @@ export default function ProductDetailLoading() {
           ))}
         </div>
 
+        </div>
       </main>
     </div>
   );

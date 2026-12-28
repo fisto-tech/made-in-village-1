@@ -182,7 +182,7 @@ export default function ProductsSection() {
 
                 {/* Product Info with Torn Paper Background */}
                 <div
-                  className="flex flex-col flex-grow px-4 pb-4 pt-16 relative z-20 -mt-16 bg-cover bg-no-repeat bg-top"
+                  className="flex flex-col flex-grow px-4 pb-4 pt-20 relative z-20 -mt-20 bg-cover bg-no-repeat bg-top"
                   style={{
                     backgroundImage:
                       "url('/images/product-section/bottom-paper-texture.webp')",

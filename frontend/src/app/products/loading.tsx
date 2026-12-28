@@ -6,7 +6,7 @@ export default function ProductsLoading() {
 
       {/* Header skeleton */}
       <section className="relative pt-28 pb-2 px-6 md:px-12 lg:px-18">
-        <div className="mx-auto">
+        <div className="max-w-[1360px] mx-auto">
           {/* Breadcrumb */}
           <div className="flex items-center gap-1.5 mb-3">
             <div className="h-3 w-10 bg-[#e8dfc8] rounded animate-pulse" />
@@ -20,7 +20,7 @@ export default function ProductsLoading() {
 
       {/* Filter toolbar skeleton */}
       <section className="py-3 px-6 md:px-12 lg:px-18 border-b border-[#eeddb9]/40 bg-[#FDFBF7]/95">
-        <div className="flex items-center gap-3">
+        <div className="max-w-[1360px] mx-auto flex items-center gap-3">
           <div className="h-11 w-36 bg-[#e8dfc8] rounded-xl animate-pulse" />
           <div className="w-px h-6 bg-[#DBCFB0] hidden sm:block" />
           <div className="h-11 w-40 bg-[#e8dfc8] rounded-xl animate-pulse" />
@@ -29,7 +29,8 @@ export default function ProductsLoading() {
       </section>
 
       {/* Product grid skeleton */}
-      <main className="py-8 px-6 md:px-12 lg:px-18 mx-auto">
+      <main className="py-8 px-6 md:px-12 lg:px-18">
+        <div className="max-w-[1360px] mx-auto">
         {/* Category header */}
         <div className="flex items-center gap-3 mb-6">
           <div className="h-7 w-40 bg-[#e8dfc8] rounded-xl animate-pulse" />
@@ -101,6 +102,7 @@ export default function ProductsLoading() {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </main>
     </div>

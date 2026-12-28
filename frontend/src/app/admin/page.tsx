@@ -891,6 +891,7 @@ export default function AdminPage() {
           shelfLifeDetails: (editingProduct as any).shelfLifeDetails || null,
           suitableFor: (editingProduct as any).suitableFor || null,
           recipes: (editingProduct as any).recipes || [],
+          howToUse: (editingProduct as any).howToUse || null,
           descriptionImage: (editingProduct as any).descriptionImage || null
         })
       });
