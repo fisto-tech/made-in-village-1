@@ -123,7 +123,7 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
   const category = product.category || 'Malt';
 
   const handleCardClick = () => {
-    router.push(`/products/${product.id}`);
+    router.push(`/products/${product.id}?weight=${encodeURIComponent(selectedWeight)}`);
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {

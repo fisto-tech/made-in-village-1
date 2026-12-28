@@ -743,7 +743,7 @@ export default function AdminProductsTab({
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
-                Ingredients
+                Benefits
               </button>
               <button
                 type="button"
@@ -1315,7 +1315,7 @@ export default function AdminProductsTab({
                     <div className="flex flex-col gap-4">
                       <UploadBox
                         accept="image/*"
-                        label="Desktop Ingredients Image"
+                        label="Desktop Benefits Image"
                         currentValue={newProdIngDesktop}
                         onClear={() => setNewProdIngDesktop('')}
                         onFileSelect={async (file) => {
@@ -1340,7 +1340,7 @@ export default function AdminProductsTab({
                         <div className="flex flex-col gap-1.5 pl-5 pt-2">
                           <UploadBox
                             accept="image/*"
-                            label="Tablet Ingredients Image"
+                            label="Tablet Benefits Image"
                             currentValue={newProdIngTablet}
                             onClear={() => setNewProdIngTablet('')}
                             onFileSelect={async (file) => {
@@ -1369,7 +1369,7 @@ export default function AdminProductsTab({
                         <div className="flex flex-col gap-1.5 pl-5 pt-2">
                           <UploadBox
                             accept="image/*"
-                            label="Mobile Ingredients Image"
+                            label="Mobile Benefits Image"
                             currentValue={newProdIngMobile}
                             onClear={() => setNewProdIngMobile('')}
                             onFileSelect={async (file) => {
@@ -1636,7 +1636,7 @@ export default function AdminProductsTab({
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
-                Ingredients
+                Benefits
               </button>
               <button
                 type="button"
@@ -2233,7 +2233,7 @@ export default function AdminProductsTab({
                                      <div className="flex flex-col gap-4">
                       <UploadBox
                         accept="image/*"
-                        label="Desktop Ingredients Image"
+                        label="Desktop Benefits Image"
                         currentValue={typeof editingProduct.ingredients === 'object' && !Array.isArray(editingProduct.ingredients) ? ((editingProduct.ingredients as any)?.desktop || '') : ''}
                         onClear={() => {
                           const prevIng = typeof editingProduct.ingredients === 'object' && !Array.isArray(editingProduct.ingredients) ? editingProduct.ingredients : {};
@@ -2276,7 +2276,7 @@ export default function AdminProductsTab({
                         <div className="flex flex-col gap-1.5 pl-5 pt-2">
                           <UploadBox
                             accept="image/*"
-                            label="Tablet Ingredients Image"
+                            label="Tablet Benefits Image"
                             currentValue={typeof editingProduct.ingredients === 'object' && !Array.isArray(editingProduct.ingredients) ? ((editingProduct.ingredients as any)?.tablet || '') : ''}
                             onClear={() => {
                               const prevIng = typeof editingProduct.ingredients === 'object' && !Array.isArray(editingProduct.ingredients) ? editingProduct.ingredients : {};
@@ -2323,7 +2323,7 @@ export default function AdminProductsTab({
                         <div className="flex flex-col gap-1.5 pl-5 pt-2">
                           <UploadBox
                             accept="image/*"
-                            label="Mobile Ingredients Image"
+                            label="Mobile Benefits Image"
                             currentValue={typeof editingProduct.ingredients === 'object' && !Array.isArray(editingProduct.ingredients) ? ((editingProduct.ingredients as any)?.mobile || '') : ''}
                             onClear={() => {
                               const prevIng = typeof editingProduct.ingredients === 'object' && !Array.isArray(editingProduct.ingredients) ? editingProduct.ingredients : {};

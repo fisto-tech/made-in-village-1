@@ -83,10 +83,21 @@ export default function ProductDetailPage({
 
   useEffect(() => {
     if (product?.weights && product.weights.length > 0) {
+      const requestedWeight = new URLSearchParams(window.location.search).get('weight');
+      const normalizedReq = requestedWeight ? requestedWeight.toLowerCase().replace(/\s+/g, '') : '';
+      const matched = normalizedReq
+        ? product.weights.find((w: any) => {
+            const str = (typeof w === 'object' && w !== null && w.weight) ? w.weight : w;
+            return String(str).toLowerCase().replace(/\s+/g, '') === normalizedReq;
+          })
+        : null;
+      const resolvedMatch = matched
+        ? (typeof matched === 'object' && matched !== null && matched.weight ? matched.weight : matched)
+        : null;
       const firstWeight = (typeof product.weights[0] === 'object' && product.weights[0] !== null && product.weights[0].weight)
         ? product.weights[0].weight
         : product.weights[0];
-      setSelectedWeight(firstWeight);
+      setSelectedWeight(resolvedMatch || firstWeight);
     }
   }, [product]);
   
@@ -492,16 +503,13 @@ export default function ProductDetailPage({
         {/* Main Details Panel */}
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-[5%] mb-8 md:mb-12 items-stretch justify-between">
 
-          {/* Left Column: Video or Image Showcase */}
+          {/* Left Column: Product Image Showcase */}
           <div className="w-full lg:w-[47.5%] flex flex-col">
             <div className="relative w-full h-full aspect-square sm:aspect-[4/3] lg:aspect-auto min-h-[350px] lg:min-h-0 bg-[#FAF4E6]/20 rounded-[32px] overflow-hidden border border-[#eeddb9]/40 shadow-xs flex-grow flex items-center justify-center" ref={detailVideoWrapRef}>
-              <video
-                ref={detailVideoRef}
-                muted
-                loop
-                playsInline
-                preload="none"
-                className="absolute inset-0 w-full h-full object-cover"
+              <img
+                src={product.image || '/images/products/banana-baby-malt-card.webp'}
+                alt={product.name}
+                className="w-full h-full object-cover"
               />
             </div>
           </div>
@@ -911,23 +919,18 @@ export default function ProductDetailPage({
                 <p className="text-stone-900 text-sm leading-relaxed mb-3 font-jakarta">
                   {product.description || `${formatTitleCase(product.name)} is a wholesome product prepared from premium ingredients to deliver authentic taste and natural nourishment.`}
                 </p>
-                <p className="text-stone-800 text-sm leading-relaxed mb-2 font-jakarta">
-                  <span className="font-bold text-[#384401]">Shelf Life:</span>{' '}
-                  {(product as any).shelfLifeDetails || `Best before ${(product as any).shelfLife || "6 Months"} from the date of manufacturing.`}
-                </p>
-                <p className="text-stone-800 text-sm leading-relaxed mb-6 font-jakarta">
-                  <span className="font-bold text-[#384401]">Suitable For:</span>{' '}
-                  {(() => {
-                    const suitableList = (product as any).suitableFor && (product as any).suitableFor.length > 0
-                      ? (product as any).suitableFor
-                      : [
-                          { label: 'Babies', value: '6+ Months*' },
-                          { label: 'Toddlers', value: '1-3 Years' },
-                          { label: 'Growing Kids', value: '4+ Years' }
-                        ];
-                    return suitableList.map((target: any) => `${target.label} (${target.value})`).join(', ') + '.';
-                  })()}
-                </p>
+                {((product as any).shelfLifeDetails || (product as any).shelfLife) && (
+                  <p className="text-stone-800 text-sm leading-relaxed mb-2 font-jakarta">
+                    <span className="font-bold text-[#384401]">Shelf Life:</span>{' '}
+                    {(product as any).shelfLifeDetails || `Best before ${(product as any).shelfLife} from the date of manufacturing.`}
+                  </p>
+                )}
+                {Array.isArray((product as any).suitableFor) && (product as any).suitableFor.length > 0 && (
+                  <p className="text-stone-800 text-sm leading-relaxed mb-6 font-jakarta">
+                    <span className="font-bold text-[#384401]">Suitable For:</span>{' '}
+                    {(product as any).suitableFor.map((target: any) => `${target.label} (${target.value})`).join(', ') + '.'}
+                  </p>
+                )}
 
                 <h3 className="text-lg md:text-xl font-bold font-jakarta text-[#384401] mb-3">
                   Ingredients

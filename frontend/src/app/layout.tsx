@@ -3,6 +3,7 @@ import { Inter, Cormorant_Garamond, Fredoka, Poetsen_One, Plus_Jakarta_Sans } fr
 import "./globals.css";
 import GlobalScrollReveal from "@/components/GlobalScrollReveal";
 import BackToTop from "@/components/BackToTop";
+import Preloader from "@/components/Preloader";
 import SmoothScroll from "@/components/SmoothScroll";
 import { AppProvider } from "@/lib/context/AppContext";
 import NavigationProgress from "@/components/NavigationProgress";
@@ -83,6 +84,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${cormorant.variable} ${fredoka.variable} ${poetsen.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <body className="font-body antialiased" suppressHydrationWarning>
         <AppProvider>
+          <Preloader />
           <Suspense fallback={null}>
             <NavigationProgress />
           </Suspense>

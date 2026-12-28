@@ -126,15 +126,15 @@ export default function ProductMenuSection() {
         </div>
 
         {/* Main 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-stretch">
           {/* Left Sidebar: Shop by Category */}
-          <aside className="relative bg-[#fdf8ee] rounded-[20px] border border-[#eeddb9] shadow-md">
-            <div className="bg-[#384401] text-white px-5 py-3.5 flex items-center gap-2.5 font-jakarta font-bold text-sm sm:text-[15px] rounded-t-[20px]">
+          <aside className="relative bg-[#fdf8ee] rounded-[20px] border border-[#eeddb9] shadow-md flex flex-col h-full">
+            <div className="bg-[#384401] text-white px-5 py-3.5 flex items-center gap-2.5 font-jakarta font-bold text-sm sm:text-[15px] rounded-t-[20px] shrink-0">
               <LayoutGrid className="w-4 h-4 shrink-0" />
               <span>Shop by Category</span>
             </div>
 
-            <div className="py-2 pb-5 px-2.5 flex flex-col gap-1">
+            <div className="py-3 px-2.5 flex flex-col flex-1 justify-between gap-1">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
@@ -224,7 +224,7 @@ export default function ProductMenuSection() {
                     className="bg-[#FAF4E6] rounded-[22px] overflow-hidden border border-[#eeddb9] shadow-sm flex flex-col relative transition-all duration-300 hover:shadow-md cursor-pointer"
                   >
                     {/* Product Image */}
-                    <div className="w-full h-[260px] sm:h-[280px] relative overflow-hidden bg-[#dfbda2]">
+                    <div className="w-full h-[290px] sm:h-[310px] relative overflow-hidden bg-[#dfbda2]">
                       <Image
                         src="/images/products/banana-baby-malt-card.webp"
                         alt={product.name}
@@ -241,7 +241,7 @@ export default function ProductMenuSection() {
 
                     {/* Product Info with Torn Paper Background */}
                     <div
-                      className="flex flex-col flex-grow px-4 pb-3.5 pt-14 relative z-20 -mt-20 bg-cover bg-no-repeat bg-top"
+                      className="flex flex-col flex-grow px-4 pb-3.5 pt-20 relative z-20 -mt-20 bg-cover bg-no-repeat bg-top"
                       style={{
                         backgroundImage:
                           "url('/images/product-section/bottom-paper-texture.webp')",
