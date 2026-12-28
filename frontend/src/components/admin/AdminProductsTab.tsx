@@ -2436,7 +2436,7 @@ export default function AdminProductsTab({
                       setEditingProduct({
                         ...editingProduct,
                         howToUse: { ...htu, ...patch },
-                      });
+                      } as any);
                     };
 
                     return (

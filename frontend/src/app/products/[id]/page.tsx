@@ -191,7 +191,7 @@ export default function ProductDetailPage({
     const slug = idToSlug[tabId] || tabId;
     const url = new URL(window.location.href);
     url.searchParams.set('tab', slug);
-    window.history.replaceState(null, '', url.toString());
+    window.history.replaceState(window.history.state, '', url.toString());
   };
   
   const router = useRouter();
