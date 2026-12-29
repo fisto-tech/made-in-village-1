@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { Icon } from '@iconify/react';
 import { Search, Plus, Edit, Trash2, X, Check, Upload, ArrowUp, ArrowDown, ListOrdered, GripVertical, ChevronDown, ChevronRight } from 'lucide-react';
 import { ExtendedProduct, ProductBenefit } from './types';
 import { useApp } from '@/lib/context/AppContext';
@@ -35,15 +36,56 @@ function UploadBox({ accept, onFileSelect, onClear, label, currentValue, isUploa
     }
   };
 
+  const handlePaste = (e: React.ClipboardEvent) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type.startsWith('image/')) {
+        const file = items[i].getAsFile();
+        if (file) {
+          e.preventDefault();
+          onFileSelect(file);
+          return;
+        }
+      }
+    }
+  };
+
+  const handleClipboardButton = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        alert('Clipboard image read is not supported in this browser. Click the box and press Ctrl+V.');
+        return;
+      }
+      const clipboardItems = await navigator.clipboard.read();
+      for (const item of clipboardItems) {
+        const imageType = item.types.find((t) => t.startsWith('image/'));
+        if (imageType) {
+          const blob = await item.getType(imageType);
+          const ext = imageType.split('/')[1]?.split('+')[0] || 'png';
+          const file = new File([blob], `pasted-image-${Date.now()}.${ext}`, { type: imageType });
+          onFileSelect(file);
+          return;
+        }
+      }
+      alert('No image found in clipboard. Copy an image first and try again.');
+    } catch {
+      alert('Could not access clipboard. Please allow clipboard permission or click the box and press Ctrl+V.');
+    }
+  };
+
   return (
     <div className="flex flex-col gap-1.5 w-full">
       <label className="text-sm font-bold text-stone-650 font-jakarta">{label}</label>
       <div
+        tabIndex={0}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
+        onPaste={handlePaste}
         onClick={() => fileInputRef.current?.click()}
-        className={`border-2 border-dashed rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-all ${
+        className={`border-2 border-dashed rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-all outline-none focus:border-[#384401] focus:ring-1 focus:ring-[#384401]/30 ${
           isDragOver 
             ? 'border-[#384401] bg-[#384401]/5' 
             : currentValue 
@@ -110,8 +152,16 @@ function UploadBox({ accept, onFileSelect, onClear, label, currentValue, isUploa
         ) : (
           <div className="flex flex-col items-center gap-1 text-stone-400 text-center">
             <Upload className="w-5 h-5 text-stone-450" />
-            <span className="text-xs font-bold font-jakarta text-stone-600">Drag & Drop or Click to Upload</span>
+            <span className="text-xs font-bold font-jakarta text-stone-600">Drag & Drop, Click, or Paste (Ctrl+V)</span>
             <span className="text-[10px] text-stone-400">{supportedText || "Supports images & videos"}</span>
+            <button
+              type="button"
+              onClick={handleClipboardButton}
+              className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#d3c099] bg-[#FAF4E6]/60 hover:bg-[#384401] hover:text-white hover:border-[#384401] text-[#384401] text-[11px] font-bold transition-colors cursor-pointer"
+            >
+              <Icon icon="lucide:clipboard-paste" className="w-3.5 h-3.5" />
+              Paste from Clipboard
+            </button>
           </div>
         )}
       </div>
@@ -1958,6 +2008,146 @@ export default function AdminProductsTab({
                     ) : (
                       <div className="text-center py-6 text-stone-450 border border-dashed border-[#eeddb9]/50 rounded-xl bg-stone-50/50">
                         <p className="text-xs font-medium font-jakarta">No target groups configured. Falls back to defaults.</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Ingredients Configuration */}
+                  <div className="border border-[#eeddb9]/60 rounded-xl p-5 bg-[#FAF4E6]/10 space-y-5 font-jakarta shadow-xs">
+                    <div className="flex justify-between items-center border-b border-[#eeddb9]/30 pb-3">
+                      <span className="text-base font-extrabold text-[#384401] uppercase tracking-wider font-jakarta">Ingredients Configuration</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const prev = (editingProduct as any).ingredientBadges || [];
+                          setEditingProduct({
+                            ...editingProduct,
+                            ingredientBadges: [...prev, { label: '', iconType: 'iconify', icon: '' }]
+                          } as any);
+                        }}
+                        className="bg-[#384401] hover:bg-[#252d00] text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-colors cursor-pointer font-jakarta"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Badge
+                      </button>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Ingredients Summary Text</label>
+                      <input
+                        type="text"
+                        value={(editingProduct as any).ingredientsText || ''}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, ingredientsText: e.target.value } as any)}
+                        placeholder="e.g. Good-quality, natural Banana Baby Malt ingredients - 100%"
+                        className="h-10 px-3 bg-white border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                      />
+                    </div>
+
+                    {((editingProduct as any).ingredientBadges || []).length > 0 ? (
+                      <div className="space-y-4">
+                        {((editingProduct as any).ingredientBadges || []).map((badge: any, idx: number) => (
+                          <div key={idx} className="bg-white border border-[#eeddb9]/40 rounded-xl p-4 space-y-3 relative shadow-xs">
+                            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
+                              <span className="text-xs font-bold text-amber-850 uppercase tracking-wider font-jakarta">Ingredient Badge #{idx + 1}</span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = ((editingProduct as any).ingredientBadges || []).filter((_: any, i: number) => i !== idx);
+                                  setEditingProduct({ ...editingProduct, ingredientBadges: updated } as any);
+                                }}
+                                className="text-red-500 hover:text-red-700 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 font-jakarta"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" /> Delete
+                              </button>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div className="flex flex-col gap-1.5">
+                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Label</label>
+                                <input
+                                  type="text"
+                                  value={badge.label || ''}
+                                  onChange={(e) => {
+                                    const updated = [...((editingProduct as any).ingredientBadges || [])];
+                                    updated[idx] = { ...updated[idx], label: e.target.value };
+                                    setEditingProduct({ ...editingProduct, ingredientBadges: updated } as any);
+                                  }}
+                                  placeholder="e.g. No Added Sugar or salt"
+                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                                />
+                              </div>
+                              <div className="flex flex-col gap-1.5">
+                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Icon Source</label>
+                                <select
+                                  value={badge.iconType || 'iconify'}
+                                  onChange={(e) => {
+                                    const updated = [...((editingProduct as any).ingredientBadges || [])];
+                                    updated[idx] = { ...updated[idx], iconType: e.target.value, icon: '' };
+                                    setEditingProduct({ ...editingProduct, ingredientBadges: updated } as any);
+                                  }}
+                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all cursor-pointer font-bold"
+                                >
+                                  <option value="iconify">Iconify String (e.g. lucide:leaf)</option>
+                                  <option value="svg">Custom SVG Upload</option>
+                                </select>
+                              </div>
+                            </div>
+
+                            {(badge.iconType || 'iconify') === 'iconify' ? (
+                              <div className="flex items-end gap-3">
+                                <div className="flex flex-col gap-1.5 flex-1">
+                                  <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Iconify Icon Name</label>
+                                  <input
+                                    type="text"
+                                    value={badge.icon || ''}
+                                    onChange={(e) => {
+                                      const updated = [...((editingProduct as any).ingredientBadges || [])];
+                                      updated[idx] = { ...updated[idx], icon: e.target.value };
+                                      setEditingProduct({ ...editingProduct, ingredientBadges: updated } as any);
+                                    }}
+                                    placeholder="e.g. lucide:flask-conical-off or solar:leaf-bold-duotone"
+                                    className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
+                                  />
+                                </div>
+                                <div className="w-10 h-10 shrink-0 rounded-lg border border-[#d3c099]/60 bg-[#FAF4E6]/40 flex items-center justify-center text-[#384401]">
+                                  {badge.icon ? (
+                                    <Icon icon={badge.icon} className="w-5 h-5" />
+                                  ) : (
+                                    <span className="text-[10px] text-stone-400">—</span>
+                                  )}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="border border-[#eeddb9]/40 rounded-xl p-3 bg-stone-50/55">
+                                <UploadBox
+                                  accept=".svg,image/svg+xml"
+                                  label="Upload Custom SVG Icon (under 20 KB, viewBox 24x24 recommended)"
+                                  supportedText="Supports SVG files only"
+                                  currentValue={badge.icon || ''}
+                                  onClear={() => {
+                                    const updated = [...((editingProduct as any).ingredientBadges || [])];
+                                    updated[idx] = { ...updated[idx], icon: '' };
+                                    setEditingProduct({ ...editingProduct, ingredientBadges: updated } as any);
+                                  }}
+                                  onFileSelect={async (file) => {
+                                    const isValid = await validateSVGIcon(file);
+                                    if (isValid) {
+                                      const url = await handleFileUpload(file, 'product-images');
+                                      if (url) {
+                                        const updated = [...((editingProduct as any).ingredientBadges || [])];
+                                        updated[idx] = { ...updated[idx], icon: url };
+                                        setEditingProduct({ ...editingProduct, ingredientBadges: updated } as any);
+                                        triggerAlert('Custom SVG icon validated and uploaded!');
+                                      }
+                                    }
+                                  }}
+                                />
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-center py-6 text-stone-450 border border-dashed border-[#eeddb9]/50 rounded-xl bg-stone-50/50">
+                        <p className="text-xs font-medium font-jakarta">No ingredient badges added yet. Click &quot;Add Badge&quot; to begin.</p>
                       </div>
                     )}
                   </div>

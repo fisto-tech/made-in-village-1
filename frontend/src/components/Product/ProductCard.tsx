@@ -165,7 +165,7 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
       {/* Product Image Area */}
       <div className={`w-full relative overflow-hidden bg-[#FAF4E6] flex items-center justify-center ${heroMode ? 'aspect-video' : 'h-[290px] sm:h-[310px]'}`} ref={videoWrapRef}>
         <img
-          src="/images/products/banana-baby-malt-card.webp"
+          src={product.image || '/images/products/banana-baby-malt-card.webp'}
           alt={product.name}
           className="object-cover object-top w-full h-full transition-transform duration-300 hover:scale-105"
         />
@@ -193,7 +193,7 @@ export default function ProductCard({ product, highlighted, heroMode = false }: 
             ? (highlighted ? 'max-h-[220px] max-lg:max-h-[160px] overflow-y-auto mt-1 pr-1 opacity-100' : 'max-h-0 opacity-0 pointer-events-none') 
             : 'mt-0.5'
         }`}>
-          <p className="text-[#333333] font-jakarta text-sm leading-relaxed mb-3">{product.description}</p>
+          <p className="text-[#333333] font-jakarta text-sm leading-relaxed mb-3 line-clamp-2">{product.description}</p>
 
           {/* Rating */}
           <div className="flex items-center gap-1 mb-3">

@@ -421,7 +421,8 @@ function ActiveFilterBar({ searchQuery, selectedCategoryId, selectedCategoryName
   if (filters.inStockOnly) pills.push({ key: 'stock', label: 'In Stock Only', onRemove: onClearInStock });
   if (pills.length === 0) return null;
   return (
-    <div className="px-6 md:px-12 lg:px-18 py-2.5 bg-[#FDFBF7] border-b border-[#eeddb9]/40 flex flex-wrap items-center gap-2">
+    <div className="px-6 md:px-12 lg:px-18 py-2.5 bg-[#FDFBF7] border-b border-[#eeddb9]/40">
+      <div className="max-w-[1360px] mx-auto flex flex-wrap items-center gap-2">
       <span className="text-[11px] font-semibold text-[#A18A6A] font-jakarta uppercase tracking-wider shrink-0">Active:</span>
       {pills.map((pill) => (
         <span key={pill.key} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2E0] border border-[#C9D98A]/60 text-xs font-semibold font-jakarta text-[#384401]">
@@ -436,6 +437,7 @@ function ActiveFilterBar({ searchQuery, selectedCategoryId, selectedCategoryName
       {pills.length > 1 && (
         <button onClick={onClearAll} className="text-[11px] font-semibold text-[#C56C4F] hover:text-[#9e4e37] font-jakarta transition-colors cursor-pointer ml-1">Clear all</button>
       )}
+      </div>
     </div>
   );
 }
@@ -612,6 +614,27 @@ export default function ProductsClientContainer({ initialProducts }: { initialPr
       map[cat.id] = cat.name;
     });
     return map;
+  }, [dynamicCategories]);
+
+  // Apply ?category= and ?search= query parameters from URL (e.g. from Navbar mega-menu / search)
+  useEffect(() => {
+    if (typeof window === 'undefined' || dynamicCategories.length === 0) return;
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('category')?.trim();
+    const searchParam = params.get('search')?.trim();
+
+    if (catParam) {
+      const normalized = catParam.toLowerCase();
+      const matched = dynamicCategories.find(
+        (c) => c.id.toLowerCase() === normalized || c.name.toLowerCase() === normalized
+      );
+      if (matched) {
+        setSelectedCategoryId(matched.id);
+      }
+    }
+    if (searchParam) {
+      setSearchQuery(searchParam);
+    }
   }, [dynamicCategories]);
 
   const matchesCategory = useCallback((product: Product, catId: string): boolean => {

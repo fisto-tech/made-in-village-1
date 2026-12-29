@@ -887,7 +887,9 @@ export default function AdminPage() {
           suitableFor: (editingProduct as any).suitableFor || null,
           recipes: (editingProduct as any).recipes || [],
           howToUse: (editingProduct as any).howToUse || null,
-          descriptionImage: (editingProduct as any).descriptionImage || null
+          descriptionImage: (editingProduct as any).descriptionImage || null,
+          ingredientsText: (editingProduct as any).ingredientsText || null,
+          ingredientBadges: (editingProduct as any).ingredientBadges || []
         })
       });
       const data = await res.json();
@@ -1052,17 +1054,43 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Action Alerts */}
-        {error && (
-          <div className="mb-6 bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs font-semibold flex gap-3 items-center font-jakarta">
-            <Icon icon="lucide:alert-circle" className="w-4 h-4 text-red-500 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-        {successMsg && (
-          <div className="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-2xl text-xs font-semibold flex gap-3 items-center font-jakarta">
-            <Icon icon="lucide:check" className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{successMsg}</span>
+        {/* Floating Top-Right Toast Notifications */}
+        {(error || successMsg) && (
+          <div className="fixed top-20 right-6 z-[9999] flex flex-col gap-2 max-w-[360px] w-auto pointer-events-none">
+            {error && (
+              <div
+                role="alert"
+                className="pointer-events-auto flex items-center gap-2.5 bg-[#2b1414] text-[#fef2f2] border border-red-400/20 px-3.5 py-2.5 rounded-lg shadow-[0_8px_24px_-4px_rgba(0,0,0,0.28)] font-jakarta text-[13px] font-medium leading-tight"
+              >
+                <Icon icon="lucide:circle-x" className="w-4 h-4 text-red-400 shrink-0" />
+                <span className="flex-1 min-w-0">{error}</span>
+                <button
+                  type="button"
+                  onClick={() => setError('')}
+                  aria-label="Dismiss error notification"
+                  className="text-white/40 hover:text-white transition-colors cursor-pointer pl-1 shrink-0"
+                >
+                  <Icon icon="lucide:x" className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+            {successMsg && (
+              <div
+                role="status"
+                className="pointer-events-auto flex items-center gap-2.5 bg-[#1f2409] text-[#faf8f5] border border-white/10 px-3.5 py-2.5 rounded-lg shadow-[0_8px_24px_-4px_rgba(0,0,0,0.24)] font-jakarta text-[13px] font-medium leading-tight"
+              >
+                <Icon icon="lucide:circle-check" className="w-4 h-4 text-[#a3c43a] shrink-0" />
+                <span className="flex-1 min-w-0">{successMsg}</span>
+                <button
+                  type="button"
+                  onClick={() => setSuccessMsg('')}
+                  aria-label="Dismiss success notification"
+                  className="text-white/40 hover:text-white transition-colors cursor-pointer pl-1 shrink-0"
+                >
+                  <Icon icon="lucide:x" className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
           </div>
         )}
 

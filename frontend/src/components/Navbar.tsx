@@ -148,25 +148,59 @@ export default function Navbar({
     };
   }, []);
 
-  const categoryMap = useMemo(() => {
-    const map: Record<string, typeof PRODUCTS> = {};
-    for (const product of PRODUCTS) {
-      const cat = product.category || 'Other';
-      if (!map[cat]) map[cat] = [];
-      map[cat].push(product);
-    }
-    return map;
-  }, []);
-  const categories = useMemo(() => Object.keys(categoryMap), [categoryMap]);
   const {
     cartCount,
     user,
+    products: dbProducts,
+    categories: dbCategories,
     soundOn,
     toggleSound,
     markAllNotificationsAsRead,
     markNotificationAsRead,
     deleteNotification
   } = useApp();
+
+  const allProducts = useMemo(
+    () => (dbProducts && dbProducts.length > 0 ? dbProducts : PRODUCTS),
+    [dbProducts]
+  );
+
+  const categoryMap = useMemo(() => {
+    const map: Record<string, any[]> = {};
+    for (const product of allProducts) {
+      const cat = product.category || 'Other';
+      if (!map[cat]) map[cat] = [];
+      map[cat].push(product);
+    }
+    return map;
+  }, [allProducts]);
+
+  const categories = useMemo(() => {
+    const list = Object.keys(categoryMap);
+    if (dbCategories && dbCategories.length > 0) {
+      return [...list].sort((a, b) => {
+        const idA = a.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const idB = b.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const catA = dbCategories.find((c: any) => c.id === idA || c.name === a);
+        const catB = dbCategories.find((c: any) => c.id === idB || c.name === b);
+        const orderA =
+          catA?.display_order !== undefined
+            ? catA.display_order
+            : catA?.displayOrder !== undefined
+            ? catA.displayOrder
+            : 999;
+        const orderB =
+          catB?.display_order !== undefined
+            ? catB.display_order
+            : catB?.displayOrder !== undefined
+            ? catB.displayOrder
+            : 999;
+        if (orderA !== orderB) return orderA - orderB;
+        return a.localeCompare(b);
+      });
+    }
+    return list;
+  }, [categoryMap, dbCategories]);
   const isAdminAuth = mounted && typeof window !== 'undefined' && sessionStorage.getItem('is_admin_auth') === 'true';
 
   useEffect(() => {
@@ -311,7 +345,7 @@ export default function Navbar({
                         <div
                           data-lenis-prevent
                           onWheel={(e) => e.stopPropagation()}
-                          className="w-[320px] py-3 px-3 border-l border-[#eeddb9]/60 bg-white flex flex-col max-h-[460px] overflow-y-auto overscroll-contain"
+                          className="w-[380px] py-3 px-3 border-l border-[#eeddb9]/60 bg-white flex flex-col max-h-[460px] overflow-y-auto overscroll-contain"
                         >
                           <div className="flex items-center justify-between px-3 pb-2.5 mb-2 border-b border-[#eeddb9]/50">
                             <span className="text-xs uppercase tracking-wider font-bold text-[#384401]">
@@ -333,12 +367,21 @@ export default function Navbar({
                                 onClick={() => setShowProductsMenu(false)}
                                 className="flex items-center justify-between gap-3 px-3 py-2 text-[13.5px] font-medium text-stone-700 hover:bg-[#fef7f1] hover:text-[#384401] rounded-lg transition-colors"
                               >
-                                <span className="truncate capitalize">
-                                  {prod.name.toLowerCase()}
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                  <img
+                                    src={prod.image || '/images/products/banana-baby-malt-card.webp'}
+                                    alt={prod.name}
+                                    className="w-8 h-8 rounded-md object-cover border border-[#eeddb9]/60 bg-[#FAF4E6] shrink-0"
+                                  />
+                                  <span className="capitalize leading-snug">
+                                    {prod.name.toLowerCase()}
+                                  </span>
                                 </span>
                                 <span className="text-[11px] font-medium text-stone-400 shrink-0 whitespace-nowrap">
                                   {prod.weights && prod.weights.length > 0
-                                    ? prod.weights.join(' · ')
+                                    ? prod.weights
+                                        .map((w: any) => (typeof w === 'object' && w !== null ? w.weight : w))
+                                        .join(' · ')
                                     : '250g · 500g · 1kg'}
                                 </span>
                               </Link>

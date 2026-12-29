@@ -12,6 +12,7 @@ import categoriesData from '@/data/categories.json';
 import { Star, Minus, Plus, ArrowLeft, Heart, Share2, Calendar, MessageSquare, ChevronDown, ChevronUp, ThumbsUp, ThumbsDown, ShieldCheck, Pencil, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Category } from '@/types';
 import { useApp } from '@/lib/context/AppContext';
+import { Icon } from '@iconify/react';
 import { getVariantPrice, getVariantOriginalPrice } from '@/lib/variantPrice';
 import MusicToggleButton from '@/components/MusicToggleButton';
 
@@ -505,18 +506,18 @@ export default function ProductDetailPage({
 
           {/* Left Column: Product Image Showcase */}
           <div className="w-full lg:w-[47.5%] flex flex-col">
-            <div className="relative w-full h-full aspect-square sm:aspect-[4/3] lg:aspect-auto min-h-[350px] lg:min-h-0 bg-[#FAF4E6]/20 rounded-[32px] overflow-hidden border border-[#eeddb9]/40 shadow-xs flex-grow flex items-center justify-center" ref={detailVideoWrapRef}>
+            <div className="relative w-full max-h-[620px] bg-[#FAF4E6]/20 rounded-[32px] overflow-hidden border border-[#eeddb9]/40 shadow-xs flex items-center justify-center" ref={detailVideoWrapRef}>
               <img
                 src={product.image || '/images/products/banana-baby-malt-card.webp'}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full max-h-[620px] object-cover object-center block"
               />
             </div>
           </div>
 
           {/* Right Column: Key Details */}
-          <div className="w-full lg:w-[47.5%] flex flex-col">
-            <div className="w-full flex flex-col">
+          <div className="w-full lg:w-[47.5%] flex flex-col py-1">
+            <div className="w-full flex flex-col flex-1 justify-between">
 
               {/* Badge Row & Share Button */}
               <div className="flex justify-between items-start mb-3">
@@ -665,26 +666,26 @@ export default function ProductDetailPage({
               </div>
 
               {/* Value Pros Statement Row */}
-              <div className="flex flex-col sm:flex-row gap-4 sm:gap-2 py-4 border-t border-stone-200 text-stone-700 text-xs font-semibold justify-between items-start sm:items-center">
-                <div className="flex items-center gap-2.5">
-                  <img src="/images/products/details-page/icon-images/carbon_delivery-truck.svg" alt="" className="w-6 h-6 shrink-0 object-contain" />
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-3 py-5 border-t border-stone-200 text-stone-700 text-sm font-semibold justify-between items-start sm:items-center">
+                <div className="flex items-center gap-3">
+                  <img src="/images/products/details-page/icon-images/carbon_delivery-truck.svg" alt="" className="w-8 h-8 shrink-0 object-contain" />
                   <div className="flex flex-col">
-                    <span className="font-bold text-stone-955 text-xs leading-tight">Free Shipping</span>
-                    <span className="text-stone-500 text-[10px] font-normal leading-tight">on orders above ₹499</span>
+                    <span className="font-bold text-stone-955 text-sm leading-tight">Free Shipping</span>
+                    <span className="text-stone-500 text-xs font-normal leading-tight mt-0.5">on orders above ₹499</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5 sm:border-x sm:border-stone-250 sm:px-5">
-                  <img src="/images/products/details-page/icon-images/secure-payment.svg" alt="" className="w-6 h-6 shrink-0 object-contain" />
+                <div className="flex items-center gap-3 sm:border-x sm:border-stone-250 sm:px-5">
+                  <img src="/images/products/details-page/icon-images/secure-payment.svg" alt="" className="w-8 h-8 shrink-0 object-contain" />
                   <div className="flex flex-col">
-                    <span className="font-bold text-stone-955 text-xs leading-tight">Secure Payment</span>
-                    <span className="text-stone-500 text-[10px] font-normal leading-tight">100% secure checkout</span>
+                    <span className="font-bold text-stone-955 text-sm leading-tight">Secure Payment</span>
+                    <span className="text-stone-500 text-xs font-normal leading-tight mt-0.5">100% secure checkout</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <img src="/images/products/details-page/icon-images/easy-returns.svg" alt="" className="w-6 h-6 shrink-0 object-contain" />
+                <div className="flex items-center gap-3">
+                  <img src="/images/products/details-page/icon-images/easy-returns.svg" alt="" className="w-8 h-8 shrink-0 object-contain" />
                   <div className="flex flex-col">
-                    <span className="font-bold text-stone-955 text-xs leading-tight">Easy Returns</span>
-                    <span className="text-stone-500 text-[10px] font-normal leading-tight">7 days return policy</span>
+                    <span className="font-bold text-stone-955 text-sm leading-tight">Easy Returns</span>
+                    <span className="text-stone-500 text-xs font-normal leading-tight mt-0.5">7 days return policy</span>
                   </div>
                 </div>
               </div>
@@ -955,51 +956,104 @@ export default function ProductDetailPage({
                   </div>
                 )}
 
-                <h3 className="text-lg md:text-xl font-bold font-jakarta text-[#384401] mb-3">
-                  Ingredients
-                </h3>
-                <div className="bg-[#EEF2E0] px-3.5 py-2 rounded-md mb-5">
-                  <p className="text-stone-900 text-sm font-medium font-jakarta">
-                    {typeof product.ingredients === 'string' && product.ingredients.trim()
-                      ? product.ingredients
-                      : `Good-quality, natural ${formatTitleCase(product.name)} ingredients - 100%`}
-                  </p>
-                </div>
+                {(() => {
+                  const pAny = product as any;
+                  const ing = product.ingredients as any;
+                  const ingredientsText =
+                    typeof pAny.ingredientsText === 'string' && pAny.ingredientsText.trim()
+                      ? pAny.ingredientsText.trim()
+                      : typeof ing === 'string' && ing.trim()
+                      ? ing.trim()
+                      : Array.isArray(ing) && ing.length > 0
+                      ? ing
+                          .map((i: any) =>
+                            typeof i === 'string' ? i : i?.name || i?.title || ''
+                          )
+                          .filter(Boolean)
+                          .join(', ')
+                      : ing && typeof ing === 'object' && typeof ing.text === 'string' && ing.text.trim()
+                      ? ing.text.trim()
+                      : '';
+                  if (!ingredientsText) return null;
+                  return (
+                    <>
+                      <h3 className="text-lg md:text-xl font-bold font-jakarta text-[#384401] mb-3">
+                        Ingredients
+                      </h3>
+                      <div className="bg-[#EEF2E0] px-3.5 py-2 rounded-md mb-5">
+                        <p className="text-stone-900 text-sm font-medium font-jakarta">
+                          {ingredientsText}
+                        </p>
+                      </div>
+                    </>
+                  );
+                })()}
 
-                {/* 4 Clean Quality Icons */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
-                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
-                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M2 2l20 20" />
-                      <path d="M16.5 7.5 12 3 7.5 7.5" />
-                      <path d="M5 12l7 7 3.5-3.5" />
-                    </svg>
-                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Added<br />Sugar or salt</span>
-                  </div>
-                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
-                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M10 2v7.31L4.89 19.5A1.5 1.5 0 0 0 6.23 22h11.54a1.5 1.5 0 0 0 1.34-2.5L14 9.31V2" />
-                      <path d="M8.5 2h7" />
-                      <path d="M2 2l20 20" />
-                    </svg>
-                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No<br />Preservatives</span>
-                  </div>
-                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
-                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                      <path d="M2 2l20 20" />
-                    </svg>
-                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Artificial<br />Colours</span>
-                  </div>
-                  <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
-                    <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M9 3h6" />
-                      <path d="M10 3v5.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4a1.5 1.5 0 0 0 1.3-2.25L14 8.5V3" />
-                      <path d="M9 15l6 6M15 15l-6 6" />
-                    </svg>
-                    <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Added<br />Chemicals</span>
-                  </div>
-                </div>
+                {/* Quality / Ingredient Badges */}
+                {(() => {
+                  const badges = Array.isArray((product as any).ingredientBadges)
+                    ? (product as any).ingredientBadges
+                    : [];
+                  if (badges.length > 0) {
+                    return (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+                        {badges.map((badge: any, bIdx: number) => {
+                          const iconVal = badge.icon || badge.iconify || '';
+                          const isUrl = typeof iconVal === 'string' && (iconVal.startsWith('http') || iconVal.startsWith('/'));
+                          return (
+                            <div key={bIdx} className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                              {isUrl ? (
+                                <img src={iconVal} alt={badge.label || ''} className="w-6 h-6 object-contain" />
+                              ) : iconVal ? (
+                                <Icon icon={iconVal} className="w-6 h-6 text-[#384401]" />
+                              ) : (
+                                <Icon icon="lucide:check-circle" className="w-6 h-6 text-[#384401]" />
+                              )}
+                              <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">
+                                {badge.label}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+                      <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                        <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M2 2l20 20" />
+                          <path d="M16.5 7.5 12 3 7.5 7.5" />
+                          <path d="M5 12l7 7 3.5-3.5" />
+                        </svg>
+                        <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Added<br />Sugar or salt</span>
+                      </div>
+                      <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                        <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M10 2v7.31L4.89 19.5A1.5 1.5 0 0 0 6.23 22h11.54a1.5 1.5 0 0 0 1.34-2.5L14 9.31V2" />
+                          <path d="M8.5 2h7" />
+                          <path d="M2 2l20 20" />
+                        </svg>
+                        <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No<br />Preservatives</span>
+                      </div>
+                      <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                        <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                          <path d="M2 2l20 20" />
+                        </svg>
+                        <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Artificial<br />Colours</span>
+                      </div>
+                      <div className="flex flex-col items-center text-center px-3 py-2 gap-2">
+                        <svg className="w-6 h-6 text-[#384401]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M9 3h6" />
+                          <path d="M10 3v5.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4a1.5 1.5 0 0 0 1.3-2.25L14 8.5V3" />
+                          <path d="M9 15l6 6M15 15l-6 6" />
+                        </svg>
+                        <span className="text-[11px] font-semibold text-stone-900 font-jakarta leading-tight">No Added<br />Chemicals</span>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Right showcase image */}

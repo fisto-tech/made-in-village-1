@@ -123,6 +123,8 @@ export async function initDb() {
       recipes JSONB,
       how_to_use JSONB,
       description_image VARCHAR(512),
+      ingredients_text TEXT,
+      ingredient_badges JSONB,
       created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     );
 
@@ -138,6 +140,8 @@ export async function initDb() {
     ALTER TABLE products ADD COLUMN IF NOT EXISTS recipes JSONB;
     ALTER TABLE products ADD COLUMN IF NOT EXISTS how_to_use JSONB;
     ALTER TABLE products ADD COLUMN IF NOT EXISTS description_image VARCHAR(512);
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS ingredients_text TEXT;
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS ingredient_badges JSONB;
     ALTER TABLE categories ADD COLUMN IF NOT EXISTS display_order INTEGER DEFAULT 0;
     ALTER TABLE inventory_batches DROP CONSTRAINT IF EXISTS inventory_batches_entry_id_key;
 

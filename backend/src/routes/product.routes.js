@@ -54,7 +54,9 @@ productRouter.get('/', async (req, res, next) => {
       suitableFor: typeof row.suitable_for === 'string' ? JSON.parse(row.suitable_for) : (row.suitable_for || undefined),
       recipes: typeof row.recipes === 'string' ? JSON.parse(row.recipes) : (row.recipes || []),
       howToUse: typeof row.how_to_use === 'string' ? JSON.parse(row.how_to_use) : (row.how_to_use || null),
-      descriptionImage: row.description_image || undefined
+      descriptionImage: row.description_image || undefined,
+      ingredientsText: row.ingredients_text || undefined,
+      ingredientBadges: typeof row.ingredient_badges === 'string' ? JSON.parse(row.ingredient_badges) : (row.ingredient_badges || [])
     }));
 
     return res.status(200).json({
@@ -90,7 +92,7 @@ productRouter.post('/', async (req, res, next) => {
   const {
     id, categoryId, name, description, price, originalPrice, discount,
     weights, badge, stock, purchasePrice, imageUrl, videoUrl, benefits, ingredients, features, faqs,
-    shelfLife, shelfLifeDetails, suitableFor, recipes, howToUse, descriptionImage
+    shelfLife, shelfLifeDetails, suitableFor, recipes, howToUse, descriptionImage, ingredientsText, ingredientBadges
   } = req.body;
 
   if (!id || !categoryId || !name || !price) {
@@ -107,8 +109,8 @@ productRouter.post('/', async (req, res, next) => {
       `INSERT INTO products (
         id, category_id, name, description, price, original_price, discount,
         weights, badge, stock, purchase_price, image_url, video_url, benefits, ingredients, features, faqs,
-        shelf_life, shelf_life_details, suitable_for, recipes, how_to_use, description_image
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)`,
+        shelf_life, shelf_life_details, suitable_for, recipes, how_to_use, description_image, ingredients_text, ingredient_badges
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25)`,
       [
         id,
         categoryId,
@@ -132,7 +134,9 @@ productRouter.post('/', async (req, res, next) => {
         JSON.stringify(suitableFor || null),
         JSON.stringify(recipes || []),
         JSON.stringify(howToUse || null),
-        descriptionImage || null
+        descriptionImage || null,
+        ingredientsText || null,
+        JSON.stringify(ingredientBadges || [])
       ]
     );
 
@@ -151,7 +155,7 @@ productRouter.put('/:id', async (req, res, next) => {
   const {
     categoryId, name, description, price, originalPrice, discount,
     weights, badge, stock, purchasePrice, imageUrl, videoUrl, benefits, ingredients, features, faqs,
-    shelfLife, shelfLifeDetails, suitableFor, recipes, howToUse, descriptionImage
+    shelfLife, shelfLifeDetails, suitableFor, recipes, howToUse, descriptionImage, ingredientsText, ingredientBadges
   } = req.body;
 
   try {
@@ -199,8 +203,8 @@ productRouter.put('/:id', async (req, res, next) => {
            weights = $7, badge = $8, stock = $9, purchase_price = $10, image_url = $11, video_url = $12,
            benefits = $13, ingredients = $14, features = $15, faqs = $16,
            shelf_life = $17, shelf_life_details = $18, suitable_for = $19, recipes = $20,
-           how_to_use = $21, description_image = $22
-       WHERE id = $23`,
+           how_to_use = $21, description_image = $22, ingredients_text = $23, ingredient_badges = $24
+       WHERE id = $25`,
       [
         categoryId,
         name,
@@ -224,6 +228,8 @@ productRouter.put('/:id', async (req, res, next) => {
         JSON.stringify(recipes || []),
         JSON.stringify(howToUse || null),
         descriptionImage || null,
+        ingredientsText || null,
+        JSON.stringify(ingredientBadges || []),
         productId
       ]
     );
