@@ -122,7 +122,7 @@ export default function TestimonialsSection() {
                 }`}
               >
                 <div
-                  className={`relative bg-transparent pb-8 px-6 sm:px-7 transition-transform duration-300 hover:scale-105 flex flex-col justify-between mx-auto select-none cursor-pointer ${rot}`}
+                  className={`relative bg-transparent pb-8 px-6 sm:px-7 transition-transform duration-300 hover:scale-105 flex flex-col justify-between mx-auto select-none ${rot}`}
                   style={{
                     backgroundImage: "url('/images/testimonial-section/testimonial-card-bg.webp')",
                     backgroundSize: '100% 100%',

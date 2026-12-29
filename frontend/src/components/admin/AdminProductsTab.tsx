@@ -773,6 +773,21 @@ export default function AdminProductsTab({
 
               {addActiveTab === 'basic' && (
                 <>
+                  <div className="grid grid-cols-1 gap-4 font-jakarta">
+                    <UploadBox
+                      accept="image/*"
+                      label="Product Banner Image"
+                      currentValue={newProdImage}
+                      isUploading={uploadingImage}
+                      onClear={() => setNewProdImage('')}
+                      onFileSelect={async (file) => {
+                        setUploadingImage(true);
+                        const url = await handleFileUpload(file, 'product-images');
+                        if (url) setNewProdImage(url);
+                        setUploadingImage(false);
+                      }}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-bold text-stone-700">Category</label>
@@ -1057,34 +1072,6 @@ export default function AdminProductsTab({
                       })()}
                     </div>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-jakarta">
-                    <UploadBox
-                      accept="image/*"
-                      label="Product Banner Image"
-                      currentValue={newProdImage}
-                      isUploading={uploadingImage}
-                      onClear={() => setNewProdImage('')}
-                      onFileSelect={async (file) => {
-                        setUploadingImage(true);
-                        const url = await handleFileUpload(file, 'product-images');
-                        if (url) setNewProdImage(url);
-                        setUploadingImage(false);
-                      }}
-                    />
-                    <UploadBox
-                      accept="video/*"
-                      label="Product Video (Optional)"
-                      currentValue={newProdVideo}
-                      isUploading={uploadingVideo}
-                      onClear={() => setNewProdVideo('')}
-                      onFileSelect={async (file) => {
-                        setUploadingVideo(true);
-                        const url = await handleFileUpload(file, 'product-videos');
-                        if (url) setNewProdVideo(url);
-                        setUploadingVideo(false);
-                      }}
-                    />
-                  </div>
                 </>
               )}
 
@@ -1122,120 +1109,6 @@ export default function AdminProductsTab({
                         className="h-11 px-4 bg-white border border-[#d3c099] rounded-xl text-sm focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all"
                       />
                     </div>
-                  </div>
-
-                  {/* Benefits Configuration */}
-                  <div className="border border-[#eeddb9]/60 rounded-xl p-5 bg-[#FAF4E6]/10 space-y-5 font-jakarta shadow-xs">
-                    <div className="flex justify-between items-center border-b border-[#eeddb9]/30 pb-3">
-                      <span className="text-base font-extrabold text-[#384401] uppercase tracking-wider font-jakarta">Benefits Configuration</span>
-                      <button
-                        type="button"
-                        onClick={() => setNewProdBenefits(prev => [...prev, { title: '', description: '' }])}
-                        className="bg-[#384401] hover:bg-[#252d00] text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
-                      >
-                        <Plus className="w-3 h-3" /> Add Benefit
-                      </button>
-                    </div>
-                    {newProdBenefits.length > 0 ? (
-                      <div className="space-y-4">
-                        {newProdBenefits.map((benefit, idx) => (
-                          <div key={idx} className="bg-white border border-[#eeddb9]/40 rounded-xl p-4 space-y-3 relative shadow-xs">
-                            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                              <span className="text-xs font-bold text-amber-850 uppercase tracking-wider font-jakarta">Benefit #{idx + 1}</span>
-                              <button
-                                type="button"
-                                onClick={() => setNewProdBenefits(prev => prev.filter((_, i) => i !== idx))}
-                                className="text-red-500 hover:text-red-700 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" /> Delete
-                              </button>
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Title</label>
-                                <input
-                                  type="text"
-                                  value={benefit.title}
-                                  onChange={(e) => {
-                                    const updated = [...newProdBenefits];
-                                    updated[idx] = { ...updated[idx], title: e.target.value };
-                                    setNewProdBenefits(updated);
-                                  }}
-                                  placeholder="e.g. Traditional Nutrition"
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all"
-                                />
-                              </div>
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Icon</label>
-                                <select
-                                  value={benefit.icon === 'custom_placeholder' || (benefit.icon && !['bowl', 'digest', 'shield', 'leaf'].includes(benefit.icon)) ? 'custom' : (benefit.icon || '')}
-                                  onChange={(e) => {
-                                    const val = e.target.value;
-                                    const updated = [...newProdBenefits];
-                                    updated[idx] = { ...updated[idx], icon: val === 'custom' ? 'custom_placeholder' : val };
-                                    setNewProdBenefits(updated);
-                                  }}
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all cursor-pointer font-bold"
-                                >
-                                  <option value="">Default Indicator (Circle check)</option>
-                                  <option value="bowl">Bowl / Traditional Nutrition</option>
-                                  <option value="digest">Digestive / Easy to Digest</option>
-                                  <option value="shield">Shield / Natural Goodness</option>
-                                  <option value="leaf">Leaf / Sprouted</option>
-                                  <option value="custom">Custom SVG Upload...</option>
-                                </select>
-                              </div>
- 
-                              {(benefit.icon === 'custom_placeholder' || (benefit.icon && !['bowl', 'digest', 'shield', 'leaf'].includes(benefit.icon))) && (
-                                <div className="flex flex-col gap-1.5 md:col-span-3 border border-[#eeddb9]/40 rounded-xl p-3 bg-stone-50/55 animate-fade-in">
-                                  <UploadBox
-                                    accept=".svg,image/svg+xml"
-                                    label="Upload Custom SVG Icon (Required: valid SVG, under 20 KB, viewBox 24x24 recommended)" supportedText="Supports SVG files only"
-                                    currentValue={benefit.icon && benefit.icon !== 'custom_placeholder' ? benefit.icon : ''}
-                                    onClear={() => {
-                                      const updated = [...newProdBenefits];
-                                      updated[idx] = { ...updated[idx], icon: 'custom_placeholder' };
-                                      setNewProdBenefits(updated);
-                                    }}
-                                    onFileSelect={async (file) => {
-                                      const isValid = await validateSVGIcon(file);
-                                      if (isValid) {
-                                        const url = await handleFileUpload(file, 'product-images');
-                                        if (url) {
-                                          const updated = [...newProdBenefits];
-                                          updated[idx] = { ...updated[idx], icon: url };
-                                          setNewProdBenefits(updated);
-                                          triggerAlert('Custom SVG icon validated and uploaded!');
-                                        }
-                                      }
-                                    }}
-                                  />
-                                </div>
-                              )}
-
-                              <div className="flex flex-col gap-1.5 md:col-span-3">
-                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Description</label>
-                                <textarea
-                                  rows={2}
-                                  value={benefit.description}
-                                  onChange={(e) => {
-                                    const updated = [...newProdBenefits];
-                                    updated[idx] = { ...updated[idx], description: e.target.value };
-                                    setNewProdBenefits(updated);
-                                  }}
-                                  placeholder="e.g. Made with ancient grains passed down through generations."
-                                  className="p-2.5 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all resize-none"
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-6 text-stone-450 border border-dashed border-[#eeddb9]/50 rounded-xl bg-stone-50/50">
-                        <p className="text-xs font-medium">No benefits added yet. Click "Add Benefit" to begin.</p>
-                      </div>
-                    )}
                   </div>
 
                   {/* Suitable For Configuration */}
@@ -1666,6 +1539,21 @@ export default function AdminProductsTab({
 
               {editActiveTab === 'basic' && (
                 <>
+                  <div className="grid grid-cols-1 gap-4 font-jakarta">
+                    <UploadBox
+                      accept="image/*"
+                      label="Product Image"
+                      currentValue={editingProduct.image}
+                      isUploading={uploadingImage}
+                      onClear={() => setEditingProduct({ ...editingProduct, image: '' })}
+                      onFileSelect={async (file) => {
+                        setUploadingImage(true);
+                        const url = await handleFileUpload(file, 'product-images');
+                        if (url) setEditingProduct({ ...editingProduct, image: url });
+                        setUploadingImage(false);
+                      }}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-bold text-stone-700">Category</label>
@@ -1963,34 +1851,6 @@ export default function AdminProductsTab({
                       })()}
                     </div>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-jakarta">
-                    <UploadBox
-                      accept="image/*"
-                      label="Product Image"
-                      currentValue={editingProduct.image}
-                      isUploading={uploadingImage}
-                      onClear={() => setEditingProduct({ ...editingProduct, image: '' })}
-                      onFileSelect={async (file) => {
-                        setUploadingImage(true);
-                        const url = await handleFileUpload(file, 'product-images');
-                        if (url) setEditingProduct({ ...editingProduct, image: url });
-                        setUploadingImage(false);
-                      }}
-                    />
-                    <UploadBox
-                      accept="video/*"
-                      label="Product Video"
-                      currentValue={editingProduct.video}
-                      isUploading={uploadingVideo}
-                      onClear={() => setEditingProduct({ ...editingProduct, video: '' })}
-                      onFileSelect={async (file) => {
-                        setUploadingVideo(true);
-                        const url = await handleFileUpload(file, 'product-videos');
-                        if (url) setEditingProduct({ ...editingProduct, video: url });
-                        setUploadingVideo(false);
-                      }}
-                    />
-                  </div>
                 </>
               )}
 
@@ -2028,127 +1888,6 @@ export default function AdminProductsTab({
                         className="h-11 px-4 bg-white border border-[#d3c099] rounded-xl text-sm focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all"
                       />
                     </div>
-                  </div>
-
-                  {/* Benefits Configuration */}
-                  <div className="border border-[#eeddb9]/60 rounded-xl p-5 bg-[#FAF4E6]/10 space-y-5 font-jakarta shadow-xs">
-                    <div className="flex justify-between items-center border-b border-[#eeddb9]/30 pb-3">
-                      <span className="text-base font-extrabold text-[#384401] uppercase tracking-wider font-jakarta">Benefits Configuration</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const prev = editingProduct.benefits || [];
-                          setEditingProduct({ ...editingProduct, benefits: [...prev, { title: '', description: '' }] } as any);
-                        }}
-                        className="bg-[#384401] hover:bg-[#252d00] text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
-                      >
-                        <Plus className="w-3 h-3" /> Add Benefit
-                      </button>
-                    </div>
-                    {editingProduct.benefits && editingProduct.benefits.length > 0 ? (
-                      <div className="space-y-4">
-                        {editingProduct.benefits.map((benefit: any, idx: number) => (
-                          <div key={idx} className="bg-white border border-[#eeddb9]/40 rounded-xl p-4 space-y-3 relative shadow-xs">
-                            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                              <span className="text-xs font-bold text-amber-850 uppercase tracking-wider font-jakarta">Benefit #{idx + 1}</span>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const updated = editingProduct.benefits!.filter((_: any, i: number) => i !== idx);
-                                  setEditingProduct({ ...editingProduct, benefits: updated });
-                                }}
-                                className="text-red-500 hover:text-red-700 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 font-jakarta"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" /> Delete
-                              </button>
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Title</label>
-                                <input
-                                  type="text"
-                                  value={benefit.title || ''}
-                                  onChange={(e) => {
-                                    const updated = [...(editingProduct.benefits as any[])];
-                                    updated[idx] = { ...updated[idx], title: e.target.value };
-                                    setEditingProduct({ ...editingProduct, benefits: updated } as any);
-                                  }}
-                                  placeholder="e.g. Traditional Nutrition"
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all font-jakarta"
-                                />
-                              </div>
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">Icon</label>
-                                <select
-
-                                  value={benefit.icon === 'custom_placeholder' || (benefit.icon && !['bowl', 'digest', 'shield', 'leaf'].includes(benefit.icon)) ? 'custom' : (benefit.icon || '')}
-                                  onChange={(e) => {
-                                    const val = e.target.value;
-                                    const updated = [...(editingProduct.benefits as any[])];
-                                    updated[idx] = { ...updated[idx], icon: val === 'custom' ? 'custom_placeholder' : val };
-                                    setEditingProduct({ ...editingProduct, benefits: updated } as any);
-                                  }}
-                                  className="h-10 px-3 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all cursor-pointer font-bold"
-                                >
-                                  <option value="">Default Indicator (Circle check)</option>
-                                  <option value="bowl">Bowl / Traditional Nutrition</option>
-                                  <option value="digest">Digestive / Easy to Digest</option>
-                                  <option value="shield">Shield / Natural Goodness</option>
-                                  <option value="leaf">Leaf / Sprouted</option>
-                                  <option value="custom">Custom SVG Upload...</option>
-                                </select>
-                              </div>
-
-                              {(benefit.icon === 'custom_placeholder' || (benefit.icon && !['bowl', 'digest', 'shield', 'leaf'].includes(benefit.icon))) && (
-                                <div className="flex flex-col gap-1.5 md:col-span-3 border border-[#eeddb9]/40 rounded-xl p-3 bg-stone-50/55 animate-fade-in">
-                                  <UploadBox
-                                    accept=".svg,image/svg+xml"
-                                    label="Upload Custom SVG Icon (Required: valid SVG, under 20 KB, viewBox 24x24 recommended)" supportedText="Supports SVG files only"
-                                    currentValue={benefit.icon && benefit.icon !== 'custom_placeholder' ? benefit.icon : ''}
-                                    onClear={() => {
-                                      const updated = [...(editingProduct.benefits as any[])];
-                                      updated[idx] = { ...updated[idx], icon: 'custom_placeholder' };
-                                      setEditingProduct({ ...editingProduct, benefits: updated } as any);
-                                    }}
-                                    onFileSelect={async (file) => {
-                                      const isValid = await validateSVGIcon(file);
-                                      if (isValid) {
-                                        const url = await handleFileUpload(file, 'product-images');
-                                        if (url) {
-                                          const updated = [...(editingProduct.benefits as any[])];
-                                          updated[idx] = { ...updated[idx], icon: url };
-                                          setEditingProduct({ ...editingProduct, benefits: updated } as any);
-                                          triggerAlert('Custom SVG icon validated and uploaded!');
-                                        }
-                                      }
-                                    }}
-                                  />
-                                </div>
-                              )}
-
-                              <div className="flex flex-col gap-1.5 md:col-span-3">
-                                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider font-jakarta">Description</label>
-                                <textarea
-                                  rows={2}
-                                  value={benefit.description || ''}
-                                  onChange={(e) => {
-                                    const updated = [...(editingProduct.benefits as any[])];
-                                    updated[idx] = { ...updated[idx], description: e.target.value };
-                                    setEditingProduct({ ...editingProduct, benefits: updated } as any);
-                                  }}
-                                  placeholder="e.g. Made with ancient grains passed down through generations."
-                                  className="p-2.5 bg-stone-50 border border-[#d3c099]/60 rounded-lg text-sm text-stone-900 focus:bg-white focus:border-[#384401] focus:ring-1 focus:ring-[#384401] outline-none transition-all resize-none font-jakarta"
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-6 text-stone-450 border border-dashed border-[#eeddb9]/50 rounded-xl bg-stone-50/50">
-                        <p className="text-xs font-medium font-jakarta">No benefits added yet. Click "Add Benefit" to begin.</p>
-                      </div>
-                    )}
                   </div>
 
                   {/* Suitable For Configuration */}

@@ -43,7 +43,7 @@ export default function Footer() {
     <footer
       id="contact"
       translate="no"
-      className="notranslate w-full relative"
+      className="notranslate w-full relative overflow-hidden"
     >
       {/* Top Village Scenery Banner */}
       <div className="w-full overflow-hidden leading-none">
@@ -70,12 +70,22 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="text-white/95 font-body text-sm leading-relaxed mb-5 max-w-[300px]">
+            <p
+              data-aos="fade-up"
+              data-aos-delay="50"
+              data-aos-duration="500"
+              className="text-white/95 font-body text-sm leading-relaxed mb-5 max-w-[300px]"
+            >
               Authentic South Indian Organic millets, sprouted malts, traditional tiffin mixes, and palm sweeteners crafted with love from our villages to your family table.
             </p>
 
             {/* Contact Info */}
-            <ul className="flex flex-col gap-3.5 mb-6 text-sm font-body text-white/95">
+            <ul
+              data-aos="fade-up"
+              data-aos-delay="150"
+              data-aos-duration="500"
+              className="flex flex-col gap-3.5 mb-6 text-sm font-body text-white/95"
+            >
               <li className="flex items-center gap-2.5">
                 <svg
                   className="w-5 h-5 shrink-0 text-[#c92a2a]"
@@ -105,7 +115,12 @@ export default function Footer() {
             </ul>
 
             {/* Social circles */}
-            <div className="flex items-center gap-3.5">
+            <div
+              data-aos="zoom-in"
+              data-aos-delay="250"
+              data-aos-duration="450"
+              className="flex items-center gap-3.5"
+            >
               <a
                 href="#"
                 className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#1877f2] hover:scale-110 transition-transform"
@@ -151,8 +166,13 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="flex flex-col gap-3.5">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
+              {quickLinks.map((link, idx) => (
+                <li
+                  key={link.label}
+                  data-aos="fade-up"
+                  data-aos-delay={idx * 50}
+                  data-aos-duration="450"
+                >
                   <Link
                     href={link.href}
                     className="text-white/95 font-body text-sm sm:text-[15px] hover:text-[#f4c430] transition-colors"
@@ -170,8 +190,13 @@ export default function Footer() {
               Categories
             </h4>
             <ul className="flex flex-col gap-3.5">
-              {categories.map((link) => (
-                <li key={link.label}>
+              {categories.map((link, idx) => (
+                <li
+                  key={link.label}
+                  data-aos="fade-up"
+                  data-aos-delay={idx * 50}
+                  data-aos-duration="450"
+                >
                   <Link
                     href={link.href}
                     className="text-white/95 font-body text-sm sm:text-[15px] hover:text-[#f4c430] transition-colors"
@@ -189,8 +214,13 @@ export default function Footer() {
               Customer Support
             </h4>
             <ul className="flex flex-col gap-3.5">
-              {supportLinks.map((link) => (
-                <li key={link.label}>
+              {supportLinks.map((link, idx) => (
+                <li
+                  key={link.label}
+                  data-aos="fade-up"
+                  data-aos-delay={idx * 50}
+                  data-aos-duration="450"
+                >
                   <Link
                     href={link.href}
                     className="text-white/95 font-body text-sm sm:text-[15px] hover:text-[#f4c430] transition-colors"
@@ -207,12 +237,23 @@ export default function Footer() {
       {/* Bottom Copyright Bar */}
       <div className="w-full mx-auto max-w-[92%] min-[1700px]:max-w-[85%] border-t border-white/50 py-5">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm font-body text-white/95">
-          <span className="text-center md:text-left">
+          <span
+            data-aos="fade-up"
+            data-aos-delay="50"
+            data-aos-duration="400"
+            className="text-center md:text-left"
+          >
             @ 2026 Organic Malt. All Rights Reserved.
           </span>
           <div className="flex flex-wrap items-center justify-center gap-y-2">
             {policyLinks.map((policy, idx) => (
-              <span key={policy.slug} className="flex items-center">
+              <span
+                key={policy.slug}
+                data-aos="fade-up"
+                data-aos-delay={idx * 50}
+                data-aos-duration="400"
+                className="flex items-center"
+              >
                 <Link
                   href={`/policies/${policy.slug}`}
                   className="hover:text-[#f4c430] transition-colors"

@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+
 const TOP_STEPS = [
   {
     number: '01',
@@ -51,9 +53,64 @@ const ALL_STEPS = [
   BOTTOM_STEPS[2],
 ];
 
+const STEP_ORDER = ['01', '02', '03', '04', '05', '06'];
+
 export default function OurProcessSection() {
+  const sectionRef = useRef(null);
+  const [hasRevealed, setHasRevealed] = useState(false);
+  const [activeStep, setActiveStep] = useState(null);
+  const [hoveredStep, setHoveredStep] = useState(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    let startDelay;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startDelay = setTimeout(() => setHasRevealed(true), 2200);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (startDelay) clearTimeout(startDelay);
+    };
+  }, []);
+
+  const currentIdxRef = useRef(0);
+
+  useEffect(() => {
+    if (!hasRevealed || hoveredStep) return;
+    setActiveStep(STEP_ORDER[currentIdxRef.current]);
+    const interval = setInterval(() => {
+      currentIdxRef.current = (currentIdxRef.current + 1) % STEP_ORDER.length;
+      setActiveStep(STEP_ORDER[currentIdxRef.current]);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, [hasRevealed, hoveredStep]);
+
+  const handleStepEnter = (num) => {
+    const idx = STEP_ORDER.indexOf(num);
+    if (idx !== -1) currentIdxRef.current = idx;
+    setHoveredStep(num);
+    setActiveStep(num);
+  };
+
+  const handleStepLeave = (num) => {
+    const idx = STEP_ORDER.indexOf(num);
+    if (idx !== -1) currentIdxRef.current = (idx + 1) % STEP_ORDER.length;
+    setHoveredStep(null);
+  };
+
+  const isHighlighted = (num) => (hoveredStep ? hoveredStep === num : activeStep === num);
+
   return (
     <section
+      ref={sectionRef}
       id="our-process"
       className="w-full pt-10 pb-6 px-4 sm:px-6 lg:px-8 bg-white text-[#2c1f14] overflow-hidden"
     >
@@ -76,26 +133,61 @@ export default function OurProcessSection() {
         </div>
 
         {/* Desktop Horizontal Staggered Timeline */}
-        <div className="hidden lg:block">
+        <div id="our-process-timeline" className="hidden lg:block">
           {/* Top Row: 01, 03, 05 */}
           <div className="grid grid-cols-3 gap-6 items-end">
-            {TOP_STEPS.map((step) => (
-              <div key={step.number} className="flex flex-col items-start">
-                <div className="w-full h-[195px] flex items-end justify-center mb-2">
+            {TOP_STEPS.map((step, idx) => {
+              const highlighted = isHighlighted(step.number);
+              return (
+              <div
+                key={step.number}
+                onMouseEnter={() => handleStepEnter(step.number)}
+                onMouseLeave={() => handleStepLeave(step.number)}
+                className="flex flex-col items-start cursor-default"
+              >
+                <div
+                  data-aos="zoom-in"
+                  data-aos-anchor="#our-process-timeline"
+                  data-aos-delay={1150 + idx * 200}
+                  data-aos-duration="500"
+                  className="w-full h-[195px] flex items-end justify-center mb-2"
+                >
                   <img
                     src={step.image}
                     alt={step.title}
-                    className="max-h-full max-w-[95%] object-contain"
+                    className={`max-h-full max-w-[95%] object-contain transition-transform duration-500 ease-out ${
+                      highlighted ? 'scale-110' : 'scale-100'
+                    }`}
                   />
                 </div>
                 <div className="flex items-start gap-3 w-full max-w-[330px]">
-                  <div className="flex flex-col items-center shrink-0">
-                    <div className="w-14 h-14 rounded-full bg-[#384401] text-white font-poetsen text-[26px] flex items-center justify-center border-[3px] border-white shadow-[0_4px_12px_rgba(0,0,0,0.22)]">
+                  <div
+                    data-aos="zoom-in"
+                    data-aos-anchor="#our-process-timeline"
+                    data-aos-delay={850 + idx * 200}
+                    data-aos-duration="450"
+                    className="flex flex-col items-center shrink-0"
+                  >
+                    <div
+                      className={`w-14 h-14 rounded-full text-white font-poetsen text-[26px] flex items-center justify-center border-[3px] border-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] transition-all duration-500 ${
+                        highlighted ? 'bg-[#b85a3a] scale-110' : 'bg-[#384401] scale-100'
+                      }`}
+                    >
                       {step.number}
                     </div>
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="font-poetsen text-[#384401] text-lg leading-snug">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-anchor="#our-process-timeline"
+                    data-aos-delay={1400 + idx * 200}
+                    data-aos-duration="500"
+                    className="min-w-0"
+                  >
+                    <h3
+                      className={`font-poetsen text-lg leading-snug transition-colors duration-500 ${
+                        highlighted ? 'text-[#b85a3a]' : 'text-[#384401]'
+                      }`}
+                    >
                       {step.title}
                     </h3>
                     <p className="text-[#474747] font-jakarta text-xs leading-relaxed mt-1">
@@ -104,11 +196,18 @@ export default function OurProcessSection() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Dashed Timeline Connector — aligned directly under circle centers */}
-          <div className="grid grid-cols-3 gap-6 relative h-16 my-1">
+          <div
+            data-aos="fade-right"
+            data-aos-anchor="#our-process-timeline"
+            data-aos-delay="0"
+            data-aos-duration="800"
+            className="grid grid-cols-3 gap-6 relative h-16 my-1"
+          >
             {/* Horizontal dashed line */}
             <div className="absolute left-[28px] right-[calc((100%-48px)/3-134px)] top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#2c1f14]" />
 
@@ -134,16 +233,43 @@ export default function OurProcessSection() {
 
           {/* Bottom Row: 02, 04, 06 */}
           <div className="grid grid-cols-3 gap-6 items-start">
-            {BOTTOM_STEPS.map((step) => (
-              <div key={step.number} className="flex flex-col items-start">
+            {BOTTOM_STEPS.map((step, idx) => {
+              const highlighted = isHighlighted(step.number);
+              return (
+              <div
+                key={step.number}
+                onMouseEnter={() => handleStepEnter(step.number)}
+                onMouseLeave={() => handleStepLeave(step.number)}
+                className="flex flex-col items-start cursor-default"
+              >
                 <div className="flex items-start gap-3 w-full max-w-[330px] mb-3 pl-[106px]">
-                  <div className="flex flex-col items-center shrink-0">
-                    <div className="w-14 h-14 rounded-full bg-[#384401] text-white font-poetsen text-[26px] flex items-center justify-center border-[3px] border-white shadow-[0_4px_12px_rgba(0,0,0,0.22)]">
+                  <div
+                    data-aos="zoom-in"
+                    data-aos-anchor="#our-process-timeline"
+                    data-aos-delay={950 + idx * 200}
+                    data-aos-duration="450"
+                    className="flex flex-col items-center shrink-0"
+                  >
+                    <div
+                      className={`w-14 h-14 rounded-full text-white font-poetsen text-[26px] flex items-center justify-center border-[3px] border-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] transition-all duration-500 ${
+                        highlighted ? 'bg-[#b85a3a] scale-110' : 'bg-[#384401] scale-100'
+                      }`}
+                    >
                       {step.number}
                     </div>
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="font-poetsen text-[#384401] text-lg leading-snug whitespace-nowrap">
+                  <div
+                    data-aos="fade-right"
+                    data-aos-anchor="#our-process-timeline"
+                    data-aos-delay={1500 + idx * 200}
+                    data-aos-duration="500"
+                    className="min-w-0"
+                  >
+                    <h3
+                      className={`font-poetsen text-lg leading-snug whitespace-nowrap transition-colors duration-500 ${
+                        highlighted ? 'text-[#b85a3a]' : 'text-[#384401]'
+                      }`}
+                    >
                       {step.title}
                     </h3>
                     <p className="text-[#474747] font-jakarta text-xs leading-relaxed mt-1">
@@ -151,17 +277,26 @@ export default function OurProcessSection() {
                     </p>
                   </div>
                 </div>
-                <div className="w-full h-[195px] flex items-start justify-center">
+                <div
+                  data-aos="zoom-in"
+                  data-aos-anchor="#our-process-timeline"
+                  data-aos-delay={1250 + idx * 200}
+                  data-aos-duration="500"
+                  className="w-full h-[195px] flex items-start justify-center"
+                >
                   <img
                     src={step.image}
                     alt={step.title}
-                    className={`max-h-full max-w-[95%] object-contain ${
-                      step.number === '02' ? 'scale-110 origin-top' : ''
+                    className={`max-h-full max-w-[95%] object-contain transition-transform duration-500 ease-out ${
+                      step.number === '02'
+                        ? highlighted ? 'scale-[1.18] origin-top' : 'scale-110 origin-top'
+                        : highlighted ? 'scale-110' : 'scale-100'
                     }`}
                   />
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

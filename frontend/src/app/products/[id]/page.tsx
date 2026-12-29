@@ -919,17 +919,40 @@ export default function ProductDetailPage({
                 <p className="text-stone-900 text-sm leading-relaxed mb-3 font-jakarta">
                   {product.description || `${formatTitleCase(product.name)} is a wholesome product prepared from premium ingredients to deliver authentic taste and natural nourishment.`}
                 </p>
-                {((product as any).shelfLifeDetails || (product as any).shelfLife) && (
-                  <p className="text-stone-800 text-sm leading-relaxed mb-2 font-jakarta">
-                    <span className="font-bold text-[#384401]">Shelf Life:</span>{' '}
-                    {(product as any).shelfLifeDetails || `Best before ${(product as any).shelfLife} from the date of manufacturing.`}
-                  </p>
-                )}
-                {Array.isArray((product as any).suitableFor) && (product as any).suitableFor.length > 0 && (
-                  <p className="text-stone-800 text-sm leading-relaxed mb-6 font-jakarta">
-                    <span className="font-bold text-[#384401]">Suitable For:</span>{' '}
-                    {(product as any).suitableFor.map((target: any) => `${target.label} (${target.value})`).join(', ') + '.'}
-                  </p>
+                {(((product as any).shelfLifeDetails || (product as any).shelfLife) || (Array.isArray((product as any).suitableFor) && (product as any).suitableFor.length > 0)) && (
+                  <div className="flex flex-col gap-3 mb-6 mt-4 font-jakarta">
+                    {((product as any).shelfLifeDetails || (product as any).shelfLife) && (
+                      <div className="flex items-start gap-3 border-l-2 border-[#384401] bg-[#F7EFE0]/70 rounded-r-lg px-4 py-2.5">
+                        <div>
+                          <span className="block text-[11px] font-bold uppercase tracking-wider text-[#384401] mb-0.5">
+                            Shelf Life
+                          </span>
+                          <p className="text-stone-800 text-sm leading-snug">
+                            {(product as any).shelfLifeDetails || `Best before ${(product as any).shelfLife} from the date of manufacturing.`}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    {Array.isArray((product as any).suitableFor) && (product as any).suitableFor.length > 0 && (
+                      <div className="flex items-start gap-3 border-l-2 border-[#C56C4F] bg-[#F7EFE0]/70 rounded-r-lg px-4 py-2.5">
+                        <div>
+                          <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9A4B2F] mb-1.5">
+                            Suitable For
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {(product as any).suitableFor.map((target: any, idx: number) => (
+                              <span
+                                key={idx}
+                                className="inline-block bg-white border border-[#E6D3B1] text-stone-800 text-xs font-semibold px-2.5 py-1 rounded-md"
+                              >
+                                {target.label} <span className="text-stone-500 font-normal">({target.value})</span>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 )}
 
                 <h3 className="text-lg md:text-xl font-bold font-jakarta text-[#384401] mb-3">
@@ -996,7 +1019,7 @@ export default function ProductDetailPage({
 
           {/* TAB 2: INGREDIENTS */}
           {activeTab === 'ingredients' && (
-            <div className="w-full font-jakarta text-sm font-semibold text-stone-850 p-6 bg-[#FAF4E6]/25 border border-[#eeddb9]/30 rounded-[24px]">
+            <div className="w-full font-jakarta text-sm font-semibold text-stone-850">
               {(() => {
                 const ing = product.ingredients;
                 if (ing && !Array.isArray(ing) && typeof ing === 'object') {

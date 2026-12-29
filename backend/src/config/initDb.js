@@ -249,32 +249,6 @@ export async function initDb() {
         )
       `);
     }
-    // Create bulk inquiries table for B2B and event orders
-    await query(`
-      CREATE TABLE IF NOT EXISTS bulk_inquiries (
-        id VARCHAR(50) PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        company_name VARCHAR(255),
-        email VARCHAR(255),
-        phone VARCHAR(50) NOT NULL,
-        purpose VARCHAR(100) NOT NULL,
-        needed_by_date VARCHAR(50),
-        city VARCHAR(100),
-        pincode VARCHAR(20),
-        estimated_qty INT DEFAULT 1,
-        selected_products JSONB DEFAULT '[]'::jsonb,
-        customizations JSONB DEFAULT '{}'::jsonb,
-        notes TEXT,
-        quoted_price DECIMAL(10, 2) DEFAULT NULL,
-        admin_notes TEXT,
-        status VARCHAR(50) DEFAULT 'Pending',
-        is_sample_request BOOLEAN DEFAULT FALSE,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      );
-      ALTER TABLE bulk_inquiries ALTER COLUMN email DROP NOT NULL;
-    `);
-
     // Add is_guest column to users table if missing
     await query(`
       ALTER TABLE users ADD COLUMN IF NOT EXISTS is_guest BOOLEAN DEFAULT false;

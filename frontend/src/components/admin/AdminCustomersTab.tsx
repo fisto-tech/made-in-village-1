@@ -498,6 +498,7 @@ export default function AdminCustomersTab({
               <tr className="bg-stone-50 border-b border-[#d3c099] text-stone-700 font-extrabold uppercase tracking-wider text-xs">
                 <th className="p-3.5 pl-5 border border-[#d3c099] w-[60px] text-center">S.No</th>
                 <th className="p-3.5 border border-[#d3c099]">Customer Name</th>
+                <th className="p-3.5 border border-[#d3c099] text-center">Type</th>
                 <th className="p-3.5 border border-[#d3c099]">Registered Number</th>
                 <th className="p-3.5 border border-[#d3c099]">Email Address</th>
                 <th className="p-3.5 border border-[#d3c099] text-center">Total Orders</th>
@@ -509,25 +510,25 @@ export default function AdminCustomersTab({
             <tbody className="divide-y divide-[#d3c099]">
               {paginatedCustomers.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="p-8 text-center text-stone-455 font-medium border border-[#d3c099]">No matching customers found.</td>
+                  <td colSpan={9} className="p-8 text-center text-stone-455 font-medium border border-[#d3c099]">No matching customers found.</td>
                 </tr>
               ) : (
                 paginatedCustomers.map((c, index) => (
                   <tr key={c.id} className="hover:bg-stone-50/40 font-medium">
                     <td className="p-3.5 pl-5 text-center font-bold text-stone-550 border border-[#d3c099]">{startIndex + index + 1}</td>
                     <td className="p-3.5 text-stone-900 font-bold border border-[#d3c099]">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span>{c.name || 'Anonymous Customer'}</span>
-                        {c.is_guest ? (
-                          <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900 rounded-md border border-amber-300 shrink-0">
-                            Guest
-                          </span>
-                        ) : (
-                          <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-[#384401]/10 text-[#384401] rounded-md border border-[#384401]/20 shrink-0">
-                            Member
-                          </span>
-                        )}
-                      </div>
+                      {c.name || 'Anonymous Customer'}
+                    </td>
+                    <td className="p-3.5 text-center border border-[#d3c099]">
+                      {c.is_guest ? (
+                        <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900 rounded-md border border-amber-300 shrink-0">
+                          Guest
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-[#384401]/10 text-[#384401] rounded-md border border-[#384401]/20 shrink-0">
+                          Member
+                        </span>
+                      )}
                     </td>
                     <td className="p-3.5 font-bold text-[#384401] border border-[#d3c099]">{c.mobile || c.phone || 'N/A'}</td>
                     <td className="p-3.5 text-stone-600 border border-[#d3c099]">{c.email || 'No email attached'}</td>

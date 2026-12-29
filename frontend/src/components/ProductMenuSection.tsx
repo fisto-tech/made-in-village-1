@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, LayoutGrid, Star, ShoppingCart, Minus, Plus } from 'lucide-react';
 import { PRODUCTS } from '@/data/products-list';
+import { useApp } from '@/lib/context/AppContext';
 import { getVariantPrice, getVariantOriginalPrice } from '@/lib/variantPrice';
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -50,22 +51,63 @@ const CATEGORY_SUBTITLES: Record<string, string> = {
 
 export default function ProductMenuSection() {
   const router = useRouter();
+  const { products: dbProducts, categories: dbCategories } = useApp();
+  const allProducts = useMemo(
+    () => (dbProducts && dbProducts.length > 0 ? dbProducts : PRODUCTS),
+    [dbProducts]
+  );
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [selectedWeights, setSelectedWeights] = useState<Record<string, string>>({});
 
   const categories = useMemo(() => {
-    const cats = Array.from(new Set(PRODUCTS.map((p) => p.category).filter(Boolean)));
-    return cats.length ? cats : ['Malt'];
+    const cats = Array.from(new Set(allProducts.map((p) => p.category).filter(Boolean)));
+    const list = cats.length ? cats : ['Malt'];
+    if (dbCategories && dbCategories.length > 0) {
+      return [...list].sort((a, b) => {
+        const idA = a.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const idB = b.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const catA = dbCategories.find((c: any) => c.id === idA || c.name === a);
+        const catB = dbCategories.find((c: any) => c.id === idB || c.name === b);
+        const orderA =
+          catA?.display_order !== undefined
+            ? catA.display_order
+            : catA?.displayOrder !== undefined
+            ? catA.displayOrder
+            : 999;
+        const orderB =
+          catB?.display_order !== undefined
+            ? catB.display_order
+            : catB?.displayOrder !== undefined
+            ? catB.displayOrder
+            : 999;
+        if (orderA !== orderB) return orderA - orderB;
+        return a.localeCompare(b);
+      });
+    }
+    return list;
+  }, [allProducts, dbCategories]);
+
+  const [activeCategory, setActiveCategory] = useState<string>('Malt');
+  const sidebarRef = useRef<HTMLElement>(null);
+  const [sidebarInView, setSidebarInView] = useState(false);
+
+  useEffect(() => {
+    const el = sidebarRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setSidebarInView(entry.isIntersecting);
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
-  const [activeCategory, setActiveCategory] = useState<string>(
-    categories.includes('Malt') ? 'Malt' : categories[0]
-  );
-
   const filteredProducts = useMemo(() => {
-    const list = PRODUCTS.filter((p) => p.category === activeCategory);
-    return (list.length ? list : PRODUCTS).slice(0, 3);
-  }, [activeCategory]);
+    const list = allProducts.filter((p) => p.category === activeCategory);
+    return (list.length ? list : allProducts).slice(0, 3);
+  }, [activeCategory, allProducts]);
 
   const handleQtyChange = (productId: string, delta: number) => {
     setQuantities((prev) => ({
@@ -128,33 +170,44 @@ export default function ProductMenuSection() {
         {/* Main 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-stretch">
           {/* Left Sidebar: Shop by Category */}
-          <aside className="relative bg-[#fdf8ee] rounded-[20px] border border-[#eeddb9] shadow-md flex flex-col h-full">
+          <aside ref={sidebarRef} className="relative bg-[#fdf8ee] rounded-[20px] border border-[#eeddb9] shadow-md flex flex-col h-full overflow-hidden">
             <div className="bg-[#384401] text-white px-5 py-3.5 flex items-center gap-2.5 font-jakarta font-bold text-sm sm:text-[15px] rounded-t-[20px] shrink-0">
               <LayoutGrid className="w-4 h-4 shrink-0" />
               <span>Shop by Category</span>
             </div>
 
             <div className="py-3 px-2.5 flex flex-col flex-1 justify-between gap-1">
-              {categories.map((cat) => {
+              {categories.map((cat, idx) => {
                 const isActive = activeCategory === cat;
                 return (
-                  <button
+                  <div
                     key={cat}
-                    type="button"
-                    onClick={() => setActiveCategory(cat)}
-                    className={`w-full h-11 flex items-center gap-4 px-3 rounded-xl text-left text-[14px] font-jakarta font-bold transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[#fde7a5] text-[#2c1f14]'
-                        : 'bg-transparent text-[#3d352e] hover:bg-[#faf0d7]'
+                    style={{
+                      transitionDelay: sidebarInView ? `${idx * 65}ms` : '0ms',
+                    }}
+                    className={`transition-all duration-600 ease-out ${
+                      sidebarInView
+                        ? 'opacity-100 translate-x-0'
+                        : 'opacity-0 translate-x-14'
                     }`}
                   >
-                    <img
-                      src={getCategoryIcon(cat)}
-                      alt={cat}
-                      className="w-9 h-9 scale-[1.45] object-contain shrink-0"
-                    />
-                    <span className="truncate">{cat}</span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveCategory(cat)}
+                      className={`w-full h-11 flex items-center gap-4 px-3 rounded-xl text-left text-[14px] font-jakarta font-bold transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#fde7a5] text-[#2c1f14]'
+                          : 'bg-transparent text-[#3d352e] hover:bg-[#faf0d7]'
+                      }`}
+                    >
+                      <img
+                        src={getCategoryIcon(cat)}
+                        alt={cat}
+                        className="w-9 h-9 scale-[1.45] object-contain shrink-0"
+                      />
+                      <span className="truncate">{cat}</span>
+                    </button>
+                  </div>
                 );
               })}
             </div>
@@ -217,10 +270,31 @@ export default function ProductMenuSection() {
                   weights
                 );
 
+                const cleanW = String(currentWeight).toLowerCase().replace(/\s+/g, '');
+                const matchedVariant = Array.isArray(weights)
+                  ? weights.find(
+                      (w: any) =>
+                        typeof w === 'object' &&
+                        w !== null &&
+                        w.weight &&
+                        String(w.weight).toLowerCase().replace(/\s+/g, '') === cleanW
+                    )
+                  : null;
+                const currentStock =
+                  matchedVariant && typeof matchedVariant.stock === 'number'
+                    ? matchedVariant.stock
+                    : (product as any).stock !== undefined
+                    ? (product as any).stock
+                    : 50;
+
                 return (
                   <div
                     key={product.id}
-                    onClick={() => router.push(`/products/${product.id}`)}
+                    onClick={() =>
+                      router.push(
+                        `/products/${product.id}?weight=${encodeURIComponent(currentWeight)}`
+                      )
+                    }
                     className="bg-[#FAF4E6] rounded-[22px] overflow-hidden border border-[#eeddb9] shadow-sm flex flex-col relative transition-all duration-300 hover:shadow-md cursor-pointer"
                   >
                     {/* Product Image */}
@@ -357,21 +431,29 @@ export default function ProductMenuSection() {
 
                       {/* Action Buttons */}
                       <div className="grid grid-cols-2 gap-2 mt-auto">
-                        <button
-                          type="button"
-                          onClick={(e) => e.stopPropagation()}
-                          className="bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] text-xs font-jakarta font-bold py-2.5 rounded-md shadow-xs transition-colors cursor-pointer"
-                        >
-                          Buy Now
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => e.stopPropagation()}
-                          className="bg-[#384401] hover:bg-[#2b3501] text-white text-xs font-jakarta font-bold py-2.5 rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
-                        >
-                          <ShoppingCart className="w-3.5 h-3.5" />
-                          Add to Cart
-                        </button>
+                        {currentStock === 0 ? (
+                          <div className="col-span-2 bg-stone-200 border border-stone-300 text-stone-500 text-center font-jakarta font-bold text-xs py-2.5 rounded-md select-none">
+                            Out of Stock
+                          </div>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={(e) => e.stopPropagation()}
+                              className="bg-[#f3b63a] hover:bg-[#e5a629] text-[#1a110a] text-xs font-jakarta font-bold py-2.5 rounded-md shadow-xs transition-colors cursor-pointer"
+                            >
+                              Buy Now
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => e.stopPropagation()}
+                              className="bg-[#384401] hover:bg-[#2b3501] text-white text-xs font-jakarta font-bold py-2.5 rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                            >
+                              <ShoppingCart className="w-3.5 h-3.5" />
+                              Add to Cart
+                            </button>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>

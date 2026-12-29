@@ -2,11 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
-import { 
-  BarChart3, Users, ShoppingBag, DollarSign, Package, 
-  Check, AlertCircle, RefreshCw, ShieldCheck, Sparkles, FolderOpen,
-  Layers, Settings, MessageSquare, Boxes
-} from 'lucide-react';
+import { Icon } from '@iconify/react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useApp } from '@/lib/context/AppContext';
@@ -32,7 +28,6 @@ import AdminBannersTab from '@/components/admin/AdminBannersTab';
 import AdminMediaTab from '@/components/admin/AdminMediaTab';
 import AdminProfileTab from '@/components/admin/AdminProfileTab';
 import AdminReviewsTab from '@/components/admin/AdminReviewsTab';
-import AdminBulkInquiriesTab from '@/components/admin/AdminBulkInquiriesTab';
 
 export default function AdminPage() {
   const { loginUser, showConfirm, user, updateUserProfile, logoutUser, products, fetchProducts, categories, fetchCategories } = useApp();
@@ -1041,7 +1036,7 @@ export default function AdminPage() {
               onClick={handleSync}
               className="flex items-center gap-2 bg-white border border-[#eeddb9] hover:bg-[#FAF4E6]/50 text-stone-850 text-xs font-bold py-2.5 px-4 rounded-xl shadow-2xs transition-colors cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <Icon icon="solar:refresh-bold-duotone" className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Sync Data</span>
             </button>
             <button
@@ -1060,13 +1055,13 @@ export default function AdminPage() {
         {/* Action Alerts */}
         {error && (
           <div className="mb-6 bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs font-semibold flex gap-3 items-center font-jakarta">
-            <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+            <Icon icon="lucide:alert-circle" className="w-4 h-4 text-red-500 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {successMsg && (
           <div className="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-2xl text-xs font-semibold flex gap-3 items-center font-jakarta">
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <Icon icon="lucide:check" className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -1076,31 +1071,20 @@ export default function AdminPage() {
           
           {/* Sidebar Nav controls */}
           <nav className="flex flex-row lg:flex-col gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 scrollbar-none select-none lg:fixed lg:left-0 lg:top-[64px] lg:bottom-0 lg:w-[260px] lg:z-40 lg:bg-[#FAF8F5] lg:border-r lg:border-[#d3c099]/50 lg:p-6 lg:rounded-none lg:shadow-none justify-start">
-            {/* Top Branding Section on Desktop */}
-            <div className="hidden lg:flex flex-col gap-1.5 px-2 mb-4">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5.5 h-5.5 text-[#384401]" />
-                <span className="font-poetsen text-lg text-[#3E2C1C]">Made in Village</span>
-              </div>
-              <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider">Admin Workspace</span>
-            </div>
-
             {/* Nav Links list container */}
-            <div className="flex flex-row lg:flex-col gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-y-auto lg:overflow-x-hidden flex-grow w-full scrollbar-none pr-1 lg:max-h-[calc(100vh-340px)]">
+            <div className="flex flex-row lg:flex-col gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-y-auto lg:overflow-x-hidden flex-1 min-h-0 w-full scrollbar-none pr-1">
               {[
-                { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
-                { id: 'inventory', label: 'Inventory', icon: Layers },
-                { id: 'customers', label: 'Customers', icon: Users },
-                { id: 'products', label: 'Products', icon: Package },
-                { id: 'orders', label: 'Orders', icon: ShoppingBag },
-                { id: 'bulk-inquiries', label: 'Bulk Orders', icon: Boxes },
-                { id: 'sales', label: 'Sales', icon: DollarSign },
-                { id: 'reviews', label: 'Reviews', icon: MessageSquare },
-                { id: 'banners', label: 'Banners', icon: Sparkles },
-                { id: 'media', label: 'Media', icon: FolderOpen },
-                { id: 'admin-profile', label: 'Profile', icon: Settings }
+                { id: 'dashboard', label: 'Dashboard', icon: 'solar:widget-5-bold-duotone' },
+                { id: 'inventory', label: 'Inventory', icon: 'solar:layers-bold-duotone' },
+                { id: 'customers', label: 'Customers', icon: 'solar:users-group-rounded-bold-duotone' },
+                { id: 'products', label: 'Products', icon: 'solar:box-bold-duotone' },
+                { id: 'orders', label: 'Orders', icon: 'solar:bag-4-bold-duotone' },
+                { id: 'sales', label: 'Sales', icon: 'ri:money-rupee-circle-fill' },
+                { id: 'reviews', label: 'Reviews', icon: 'solar:chat-round-like-bold-duotone' },
+                { id: 'banners', label: 'Banners', icon: 'solar:gallery-wide-bold-duotone' },
+                { id: 'media', label: 'Media', icon: 'solar:folder-with-files-bold-duotone' },
+                { id: 'admin-profile', label: 'Profile', icon: 'solar:settings-bold-duotone' }
               ].map((tab) => {
-                const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
                   <button
@@ -1112,7 +1096,7 @@ export default function AdminPage() {
                         : 'bg-white lg:bg-transparent border border-[#eeddb9]/65 lg:border-none text-stone-600 hover:bg-[#FAF4E6]/75 hover:text-[#384401] hover:pl-5.5 hover:scale-[1.01]'
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 transition-all duration-300 ${isActive ? 'text-white scale-110' : 'text-[#384401]/60'}`} />
+                    <Icon icon={tab.icon} className={`w-4 h-4 lg:w-5 lg:h-5 shrink-0 transition-all duration-300 ${isActive ? 'text-white scale-110' : 'text-[#384401]/70'}`} />
                     <span className="transition-all duration-300">{tab.label}</span>
                   </button>
                 );
@@ -1120,12 +1104,12 @@ export default function AdminPage() {
             </div>
 
             {/* Bottom Actions Section on Desktop */}
-            <div className="hidden lg:flex flex-col gap-2 pt-4 border-t border-[#eeddb9]/50 w-full">
+            <div className="hidden lg:flex flex-col gap-2 pt-4 pb-8 mt-auto shrink-0 border-t border-[#eeddb9]/50 w-full">
               <button
                 onClick={handleSync}
                 className="flex items-center gap-2.5 bg-white border border-[#eeddb9] hover:bg-[#FAF4E6]/50 text-stone-850 text-xs font-bold py-2.5 px-4 rounded-xl shadow-3xs transition-colors cursor-pointer w-full"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <Icon icon="solar:refresh-bold-duotone" className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
                 <span>Sync Data</span>
               </button>
               <button
@@ -1276,10 +1260,6 @@ export default function AdminPage() {
                 orderSearch={orderSearch}
                 setOrderSearch={setOrderSearch}
               />
-            )}
-
-            {activeTab === 'bulk-inquiries' && (
-              <AdminBulkInquiriesTab />
             )}
 
             {activeTab === 'sales' && (

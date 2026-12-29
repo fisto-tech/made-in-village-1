@@ -25,9 +25,12 @@ export default function CertificationSection() {
         </h2>
 
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 md:gap-12 mb-8">
-          {CERTIFICATIONS.map((cert) => (
+          {CERTIFICATIONS.map((cert, idx) => (
             <div
               key={cert.name}
+              data-aos="zoom-in"
+              data-aos-delay={idx * 150}
+              data-aos-duration="500"
               className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105"
             >
               <img

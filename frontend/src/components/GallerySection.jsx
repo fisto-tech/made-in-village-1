@@ -136,7 +136,7 @@ export default function GallerySection() {
         <div
           ref={scrollRef}
           onScroll={updateScrollButtons}
-          className="flex overflow-x-auto gap-6 scroll-smooth snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] py-2 px-1"
+          className="flex overflow-x-auto gap-6 scroll-smooth snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] py-6 px-1"
         >
           {displayItems.map((item, idx) => {
             const cardKey = item.id ?? idx;
@@ -152,6 +152,10 @@ export default function GallerySection() {
             return (
               <div
                 key={cardKey}
+                data-aos="fade-up"
+                data-aos-delay={(idx % 4) * 100}
+                data-aos-duration="650"
+                data-aos-once="true"
                 onMouseEnter={() => setHoveredId(cardKey)}
                 onMouseLeave={() => setHoveredId((prev) => (prev === cardKey ? null : prev))}
                 onClick={() =>
